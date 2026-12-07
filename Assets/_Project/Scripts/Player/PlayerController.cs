@@ -17,13 +17,17 @@ namespace Shal
         private Vector2 moveInput;
         private Vector2 lastDirection = Vector2.down;
         private SpeedMode speedMode = SpeedMode.Walk;
-        private bool controlEnabled = true;
+        // Три независимых запрета: каждый снимает только тот, кто его поставил.
+        private bool controlEnabled = true; // внешний выключатель SetControlEnabled
+        private bool inCutscene;
+        private bool isDead;
 
         public FacingDirection Facing { get; private set; } = FacingDirection.Down;
 
-        // Двигаться можно, если управление включено и игра не на паузе.
+        // Двигаться можно, только если нет ни одного запрета и игра не на паузе.
         private bool CanMove =>
-            controlEnabled && !(GameManager.Instance != null && GameManager.Instance.IsPaused);
+            controlEnabled && !inCutscene && !isDead &&
+            !(GameManager.Instance != null && GameManager.Instance.IsPaused);
 
         private float CurrentSpeed
         {
@@ -56,12 +60,16 @@ namespace Shal
             moveAction = InputSystem.actions.FindAction("Player/Move", true);
             GameEvents.OnCutsceneStart += HandleCutsceneStart;
             GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
+            GameEvents.OnPlayerDied += HandlePlayerDied;
+            GameEvents.OnPlayerRestored += HandlePlayerRestored;
         }
 
         private void OnDisable()
         {
             GameEvents.OnCutsceneStart -= HandleCutsceneStart;
             GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
+            GameEvents.OnPlayerDied -= HandlePlayerDied;
+            GameEvents.OnPlayerRestored -= HandlePlayerRestored;
             Stop();
         }
 
@@ -140,8 +148,20 @@ namespace Shal
             animator.SetFloat("Speed", moveInput.magnitude * CurrentSpeed);
         }
 
-        private void HandleCutsceneStart(string cutsceneId) => SetControlEnabled(false);
+        private void HandleCutsceneStart(string cutsceneId)
+        {
+            inCutscene = true;
+            Stop();
+        }
 
-        private void HandleCutsceneEnd(string cutsceneId) => SetControlEnabled(true);
+        private void HandleCutsceneEnd(string cutsceneId) => inCutscene = false;
+
+        private void HandlePlayerDied()
+        {
+            isDead = true;
+            Stop();
+        }
+
+        private void HandlePlayerRestored() => isDead = false;
     }
 }
