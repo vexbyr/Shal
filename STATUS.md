@@ -12,13 +12,14 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** Inventory
-**Меняю файлы/системы:** Scripts/Core, Scripts/Player, Data/Items, InputSystem_Actions, CH_Kasym, Test_Role1
-**Занял общие файлы:** Scripts/Core/GameEvents.cs, docs/GDD.md, Data/Balance/BalanceConfig.cs
+**Сейчас:** —
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы:**
 - нет
 
 **Сделано (новые сверху):**
+- 2026-12-08 · Инвентарь (5 ячеек), ItemData и 6 ассетов в Data/Items, Pickup; из карты Player убраны Look, Crouch, Jump, Previous, Next, Sprint (пока в ветке feature/role1-player, не в main: PR #2 слит раньше, нового PR нет) · Инвентарь брать только через GameEvents: `GetItemCount(id)`, `AddItem(id, count)` → сколько добавлено, `RemoveItem(id, count)` → false, если не хватает (тогда ничего не убирается), `UseInventorySlot(index 0–4)` → `OnItemUsed(id)` (предмет сам не тратится, тратит слушатель через RemoveItem), `GetInventorySlots()` (только читать). Обновлять UI по `OnInventoryChanged` и при своём включении; «Нет места» — по `OnInventoryFull(id)`. Роль 3: предмет на земле = объект с компонентом Pickup (item, amount, promptKey = LOC_Act_Take), коллайдер не нужен; иконки ITEM_ нарисовать в Art/Items и вписать в поле icon ассетов Data/Items. Инвентарь не переносится между сценами: на новом уровне снова только нож и кремень. GameEvents.cs, docs/GDD.md, BalanceConfig.cs свободны (в BalanceConfig новая строка inventorySlots)
 - 2026-12-08 · Кнопка «Действие»: Interactable (Scripts/Core) + PlayerInteractor на CH_Kasym; добавлено действие Dodge, касание экрана больше не атака; камера без полос и без дрожания (пока в ветке feature/role1-player, PR не открыт) · Новые события `OnInteractTargetChanged(string promptKey)` ("" = рядом ничего) и `OnInteractHoldProgress(float 0..1)`; GameEvents.cs и GDD свободны. Роль 4: кнопку «Действие» показывать по OnInteractTargetChanged (в начале скрыта), шкалу — по OnInteractHoldProgress; экранные кнопки имитируют `<Gamepad>/buttonNorth` (Действие), `buttonWest` (Атака), `buttonEast` (Уклон). Роли 2–3: свои объекты наследуют Interactable и переопределяют `Interact()` (если нужны OnEnable/OnDisable — override и вызвать base); promptKey и holdSeconds задаются в инспекторе, у Tombstone holdSeconds = 2. Атаку и уклон читать из действий Player/Attack и Player/Dodge
 - 2026-12-08 · Камера: префаб CameraRig в Prefabs/Characters (пока в ветке feature/role1-player; PlayerController уже в main, PR #1) · Роль 3: ставить один CameraRig на сцену уровня вместо Main Camera, Касыма он находит сам. Границы камеры по уровню — позже (CinemachineConfiner2D). Роль 4: в риге есть AudioListener, второй не добавлять
 - 2026-12-08 · PlayerController (клавиатура и геймпад), префаб CH_Kasym в Prefabs/Characters (пока в ветке feature/role1-player, не в main; спрайт временный) · В BalanceConfig добавлен блок Kasym, файл свободен (роль 3: остальные числа добавлять ниже; лучше после слияния ветки, чтобы не было конфликта). Катсцены выключают управление: роль 4 вызывает `GameEvents.CutsceneStart(id)` и `GameEvents.CutsceneEnd(id)`. Экранный стик роли 4 должен имитировать `<Gamepad>/leftStick`
@@ -60,7 +61,8 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
-- нет
+- [ ] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ)
+- [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 
 **Сделано (новые сверху):**
 - —
