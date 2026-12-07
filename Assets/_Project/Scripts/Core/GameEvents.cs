@@ -20,6 +20,10 @@ namespace Shal
         public static event Action<int> OnPlayerDamaged;
         public static event Action OnPlayerDied;
         public static event Action<float> OnColdChanged;
+        public static event Action OnPlayerRestored; // здоровье и холод сброшены (чекпоинт)
+
+        // Погода: от неё зависит, как быстро растёт холод
+        public static event Action<WeatherType> OnWeatherChanged;
 
         // Инвентарь
         public static event Action OnInventoryChanged;
@@ -51,6 +55,18 @@ namespace Shal
         public static void PlayerDamaged(int hp) => OnPlayerDamaged?.Invoke(hp);
         public static void PlayerDied() => OnPlayerDied?.Invoke();
         public static void ColdChanged(float value) => OnColdChanged?.Invoke(value);
+        // Вызывают уровни (роль 3) или катсцена CS_03 (роль 4).
+        public static void WeatherChanged(WeatherType weather) => OnWeatherChanged?.Invoke(weather);
+
+        // Запросы к здоровью. Поля заполняет только PlayerHealth.
+        public static Action<int> DamagePlayerRequest;
+        public static Func<int> PlayerHealthRequest;
+
+        // Без игрока в сцене ничего не ломается: урон пропадает, здоровье = 0.
+        public static void DamagePlayer(int amount) => DamagePlayerRequest?.Invoke(amount);
+        public static int GetPlayerHealth() => PlayerHealthRequest?.Invoke() ?? 0;
+        // Полное здоровье и холод 0: сигнал получают и PlayerHealth, и ColdSystem.
+        public static void RestorePlayer() => OnPlayerRestored?.Invoke();
 
         public static void InventoryChanged() => OnInventoryChanged?.Invoke();
         public static void ItemUsed(string itemId) => OnItemUsed?.Invoke(itemId);

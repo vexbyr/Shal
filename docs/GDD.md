@@ -488,6 +488,10 @@ Assets/
 | `OnSheepLost / OnSheepReturned(int index)` | FlockController (2) | UIManager (4): ICON\_Alert |
 | `OnPlayerDamaged(int hp)` / `OnPlayerDied()` | PlayerHealth (1) | UIManager (4), LevelController (3) |
 | `OnColdChanged(float value)` | ColdSystem (1) | UIManager (4) |
+| `OnWeatherChanged(WeatherType weather)` | LevelController (3), CS\_03 (4) | ColdSystem (1) |
+| `DamagePlayer(int amount)` (запрос) | WolfAI / CombatSystem (2), ColdSystem (1) | PlayerHealth (1) |
+| `RestorePlayer()` (запрос) → событие `OnPlayerRestored()` | Checkpoint / LevelController (3) | PlayerHealth (1), ColdSystem (1) |
+| `GetPlayerHealth()` → int, 0 без игрока (запрос) | UIManager (4), LevelController (3) | PlayerHealth (1) |
 | `OnInventoryChanged()` | Inventory (1) | UIManager (4) |
 | `OnItemUsed(string itemId)` | Inventory (1) | CombatSystem (2), LevelController (3) |
 | `OnInventoryFull(string itemId)` | Inventory (1) | UIManager (4) |
