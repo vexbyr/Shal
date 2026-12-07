@@ -12,9 +12,9 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** Inventory
+**Меняю файлы/системы:** Scripts/Core, Scripts/Player, Data/Items, InputSystem_Actions, CH_Kasym, Test_Role1
+**Занял общие файлы:** Scripts/Core/GameEvents.cs, docs/GDD.md, Data/Balance/BalanceConfig.cs
 **Входящие запросы:**
 - нет
 
