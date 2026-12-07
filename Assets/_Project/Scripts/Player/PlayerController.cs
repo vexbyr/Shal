@@ -56,12 +56,16 @@ namespace Shal
             moveAction = InputSystem.actions.FindAction("Player/Move", true);
             GameEvents.OnCutsceneStart += HandleCutsceneStart;
             GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
+            GameEvents.OnPlayerDied += HandlePlayerDied;
+            GameEvents.OnPlayerRestored += HandlePlayerRestored;
         }
 
         private void OnDisable()
         {
             GameEvents.OnCutsceneStart -= HandleCutsceneStart;
             GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
+            GameEvents.OnPlayerDied -= HandlePlayerDied;
+            GameEvents.OnPlayerRestored -= HandlePlayerRestored;
             Stop();
         }
 
@@ -143,5 +147,9 @@ namespace Shal
         private void HandleCutsceneStart(string cutsceneId) => SetControlEnabled(false);
 
         private void HandleCutsceneEnd(string cutsceneId) => SetControlEnabled(true);
+
+        private void HandlePlayerDied() => SetControlEnabled(false);
+
+        private void HandlePlayerRestored() => SetControlEnabled(true);
     }
 }

@@ -8,6 +8,7 @@ namespace Shal
         [SerializeField] private BalanceConfig balance;
 
         private float invulnerableUntil;
+        private bool inCutscene; // во время катсцены урон не проходит
 
         public int Health { get; private set; }
         public bool IsDead => Health <= 0;
@@ -23,11 +24,15 @@ namespace Shal
             GameEvents.DamagePlayerRequest = TakeDamage;
             GameEvents.PlayerHealthRequest = GetHealth;
             GameEvents.OnPlayerRestored += Restore;
+            GameEvents.OnCutsceneStart += HandleCutsceneStart;
+            GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
         }
 
         private void OnDisable()
         {
             GameEvents.OnPlayerRestored -= Restore;
+            GameEvents.OnCutsceneStart -= HandleCutsceneStart;
+            GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
 
             // Если уже появился другой Касым (новый уровень), его подключение не трогаем.
             if (GameEvents.PlayerHealthRequest?.Target != (object)this)
@@ -44,7 +49,7 @@ namespace Shal
 
         public void TakeDamage(int amount)
         {
-            if (amount <= 0 || IsDead || IsInvulnerable)
+            if (amount <= 0 || IsDead || IsInvulnerable || inCutscene)
             {
                 return;
             }
@@ -68,5 +73,9 @@ namespace Shal
         }
 
         private int GetHealth() => Health;
+
+        private void HandleCutsceneStart(string cutsceneId) => inCutscene = true;
+
+        private void HandleCutsceneEnd(string cutsceneId) => inCutscene = false;
     }
 }
