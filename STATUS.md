@@ -12,9 +12,9 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** PlayerHealth + ColdSystem
+**Меняю файлы/системы:** Scripts/Player, Scripts/Core, CH_Kasym
+**Занял общие файлы:** GameEvents.cs, BalanceConfig.cs, docs/GDD.md
 **Входящие запросы:**
 - нет
 
