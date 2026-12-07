@@ -1,0 +1,26 @@
+# Одинаковые переводы строк на Windows и Mac
+* text=auto
+
+# Unity YAML — текст, конфликты сливать не построчно, а звать владельца файла
+*.unity    text eol=lf
+*.prefab   text eol=lf
+*.asset    text eol=lf
+*.meta     text eol=lf
+*.anim     text eol=lf
+*.controller text eol=lf
+*.mat      text eol=lf
+*.playable text eol=lf
+*.cs       text eol=lf
+*.md       text eol=lf
+
+# Бинарные файлы
+*.png  binary
+*.jpg  binary
+*.psd  binary
+*.aseprite binary
+*.wav  binary
+*.ogg  binary
+*.mp3  binary
+*.ttf  binary
+*.otf  binary
+*.pdf  binary
