@@ -12,9 +12,9 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** Interactable + PlayerInteractor, кнопки управления, камера без полос
+**Меняю файлы/системы:** Scripts/Core/Interactable, Scripts/Player, InputSystem_Actions, CH_Kasym, CameraRig, Test_Role1
+**Занял общие файлы:** Scripts/Core/GameEvents.cs, docs/GDD.md
 **Входящие запросы:**
 - нет
 
