@@ -12,13 +12,14 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** PlayerController
-**Меняю файлы/системы:** Scripts/Player, Prefabs/Characters, Test_Role1
-**Занял общие файлы:** BalanceConfig.cs
+**Сейчас:** —
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы:**
 - нет
 
 **Сделано (новые сверху):**
+- 2026-12-08 · PlayerController (клавиатура и геймпад), префаб CH_Kasym в Prefabs/Characters (пока в ветке feature/role1-player, не в main; спрайт временный) · В BalanceConfig добавлен блок Kasym, файл свободен (роль 3: остальные числа добавлять ниже; лучше после слияния ветки, чтобы не было конфликта). Катсцены выключают управление: роль 4 вызывает `GameEvents.CutsceneStart(id)` и `GameEvents.CutsceneEnd(id)`. Экранный стик роли 4 должен имитировать `<Gamepad>/leftStick`
 - 2026-12-08 · Проверил скелет: Console без ошибок, из SCN_Persistent в Play загружается SCN_Menu, платформа Android · Платформа не хранится в Git: каждый переключает у себя (File → Build Profiles → Android → Switch Platform). Скелет готов, подключайтесь
 - 2026-12-07 · Скелет: папки, GameManager, GameData, GameEvents, BalanceConfig, сцены SCN_* и Test_Role1–4, пакеты Cinemachine, Localization и MCP for Unity (по git URL, нужен установленный Git) · События вызывать методами без «On» (например `GameEvents.PlayerDied()`). Роль 3: BalanceConfig пустой, лежит в Data/Balance. Роли 2 и 3: в событии OnSheepMarked нет номера овцы, нужно решить вместе
 - 2026-12-05 · Создан Unity-проект и документы · Все клонируют репозиторий, ставят Unity той же версии (см. SETUP.md)
