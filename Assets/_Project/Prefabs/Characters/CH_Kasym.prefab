@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 4514223098525112553}
   - component: {fileID: 66296573826236021}
   - component: {fileID: 5849006676740444800}
+  - component: {fileID: 1108668597706684707}
   m_Layer: 0
   m_Name: CH_Kasym
   m_TagString: Untagged
@@ -238,3 +239,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.ColdSystem
   balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
   startWeather: 0
+--- !u!95 &1108668597706684707
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7386846293701707838}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5916385cd5115424085493d99938665c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
