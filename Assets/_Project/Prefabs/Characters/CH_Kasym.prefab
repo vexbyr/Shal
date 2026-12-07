@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 1666965102552009579}
   - component: {fileID: 4235884449256068124}
   - component: {fileID: 4514223098525112553}
+  - component: {fileID: 66296573826236021}
+  - component: {fileID: 5849006676740444800}
   m_Layer: 0
   m_Name: CH_Kasym
   m_TagString: Untagged
@@ -209,3 +211,30 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b261a59c70e552d448d26fcf733c0aa9, type: 2}
   - {fileID: 11400000, guid: 9679fc3f8d250914aaa7eeaf85326674, type: 2}
   - {fileID: 11400000, guid: 834347e497ac6f74189a829690a016ff, type: 2}
+--- !u!114 &66296573826236021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7386846293701707838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0abf021b5639abe47b946ed57bf5fcd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.PlayerHealth
+  balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
+--- !u!114 &5849006676740444800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7386846293701707838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 123fcce089cb7b2408bbe752c033f6f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.ColdSystem
+  balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
+  startWeather: 0
