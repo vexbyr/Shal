@@ -10,6 +10,7 @@ namespace Shal
 
         private InputAction interactAction;
         private bool controlEnabled = true;
+        private bool isDead;
         private string shownPromptKey = "";
 
         // Удержание: копится только с нового нажатия и только на одной цели.
@@ -18,20 +19,25 @@ namespace Shal
 
         public Interactable CurrentTarget { get; private set; }
 
+        // Действовать можно, если нет катсцены, смерти и игра не на паузе.
         private bool CanAct =>
-            controlEnabled && !(GameManager.Instance != null && GameManager.Instance.IsPaused);
+            controlEnabled && !isDead && !(GameManager.Instance != null && GameManager.Instance.IsPaused);
 
         private void OnEnable()
         {
             interactAction = InputSystem.actions.FindAction("Player/Interact", true);
             GameEvents.OnCutsceneStart += HandleCutsceneStart;
             GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
+            GameEvents.OnPlayerDied += HandlePlayerDied;
+            GameEvents.OnPlayerRestored += HandlePlayerRestored;
         }
 
         private void OnDisable()
         {
             GameEvents.OnCutsceneStart -= HandleCutsceneStart;
             GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
+            GameEvents.OnPlayerDied -= HandlePlayerDied;
+            GameEvents.OnPlayerRestored -= HandlePlayerRestored;
             SetTarget(null);
         }
 
@@ -147,5 +153,13 @@ namespace Shal
         }
 
         private void HandleCutsceneEnd(string cutsceneId) => controlEnabled = true;
+
+        private void HandlePlayerDied()
+        {
+            isDead = true;
+            SetTarget(null);
+        }
+
+        private void HandlePlayerRestored() => isDead = false;
     }
 }
