@@ -12,9 +12,9 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** PlayerController
+**Меняю файлы/системы:** Scripts/Player, Prefabs/Characters, Test_Role1
+**Занял общие файлы:** BalanceConfig.cs
 **Входящие запросы:**
 - нет
 
