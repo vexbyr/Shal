@@ -1,0 +1,62 @@
+using System;
+using UnityEngine;
+
+namespace Shal
+{
+    // Все события игры в одном месте (docs/GDD.md, таблица «События»).
+    // Слушать:  GameEvents.OnPlayerDied += MyMethod;   (в OnEnable)
+    // Отписаться: GameEvents.OnPlayerDied -= MyMethod; (в OnDisable)
+    // Вызвать:  GameEvents.PlayerDied();
+    public static class GameEvents
+    {
+        // Овцы
+        public static event Action<int, string> OnSheepMarked;
+        public static event Action<int> OnSheepDied;
+        public static event Action<int> OnSheepLost;
+        public static event Action<int> OnSheepReturned;
+
+        // Касым
+        public static event Action<int> OnPlayerDamaged;
+        public static event Action OnPlayerDied;
+        public static event Action<float> OnColdChanged;
+
+        // Инвентарь
+        public static event Action OnInventoryChanged;
+        public static event Action<string> OnItemUsed;
+
+        // Уровни и огонь
+        public static event Action<string> OnObjectiveDone;
+        public static event Action<int> OnLevelComplete;
+        public static event Action<Vector2> OnFireLit;
+
+        // Катсцены, облачка, язык
+        public static event Action<string> OnCutsceneStart;
+        public static event Action<string> OnCutsceneEnd;
+        public static event Action<Transform, BubbleType, string[], string> OnShowBubble;
+        public static event Action<string> OnLanguageChanged;
+
+        // C# разрешает вызывать событие только внутри его класса,
+        // поэтому у каждого события есть метод для вызова.
+        public static void SheepMarked(int index, string name) => OnSheepMarked?.Invoke(index, name);
+        public static void SheepDied(int index) => OnSheepDied?.Invoke(index);
+        public static void SheepLost(int index) => OnSheepLost?.Invoke(index);
+        public static void SheepReturned(int index) => OnSheepReturned?.Invoke(index);
+
+        public static void PlayerDamaged(int hp) => OnPlayerDamaged?.Invoke(hp);
+        public static void PlayerDied() => OnPlayerDied?.Invoke();
+        public static void ColdChanged(float value) => OnColdChanged?.Invoke(value);
+
+        public static void InventoryChanged() => OnInventoryChanged?.Invoke();
+        public static void ItemUsed(string itemId) => OnItemUsed?.Invoke(itemId);
+
+        public static void ObjectiveDone(string id) => OnObjectiveDone?.Invoke(id);
+        public static void LevelComplete(int level) => OnLevelComplete?.Invoke(level);
+        public static void FireLit(Vector2 position) => OnFireLit?.Invoke(position);
+
+        public static void CutsceneStart(string cutsceneId) => OnCutsceneStart?.Invoke(cutsceneId);
+        public static void CutsceneEnd(string cutsceneId) => OnCutsceneEnd?.Invoke(cutsceneId);
+        public static void ShowBubble(Transform who, BubbleType type, string[] icons, string beepId) =>
+            OnShowBubble?.Invoke(who, type, icons, beepId);
+        public static void LanguageChanged(string language) => OnLanguageChanged?.Invoke(language);
+    }
+}

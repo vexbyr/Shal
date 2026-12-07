@@ -6,8 +6,26 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/_Project/Scenes/SCN_Persistent.unity
+    guid: b175d71e3b8dfe341a291f77e6fdf3c8
+  - enabled: 1
+    path: Assets/_Project/Scenes/SCN_Menu.unity
+    guid: 399eff9c5c812a047b71c0167ea9797c
+  - enabled: 1
+    path: Assets/_Project/Scenes/SCN_Prologue.unity
+    guid: a7681fc72b6e96b4b8cfd9acd3b3adc1
+  - enabled: 1
+    path: Assets/_Project/Scenes/SCN_L1_Aul.unity
+    guid: 517860cd5818f9f4a8cc3429c91ec98f
+  - enabled: 1
+    path: Assets/_Project/Scenes/SCN_L2_Mazar.unity
+    guid: f78735aadf319e94d9df85e33d351ad6
+  - enabled: 1
+    path: Assets/_Project/Scenes/SCN_L3_Revenge.unity
+    guid: 211a332bd989c0544bd618a7f524534b
+  - enabled: 1
+    path: Assets/_Project/Scenes/SCN_L4_FireCircle.unity
+    guid: fec8d7a4153610f4784e6add45180ca9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
