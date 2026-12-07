@@ -12,13 +12,14 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** спрайты Касыма
-**Меняю файлы/системы:** Art/Characters, Animations/Characters, CH_Kasym, PlayerController, KasymSpriteImporter (при необходимости); README.md (строка лицензии)
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - нет
 
 **Сделано (новые сверху):**
+- 2026-12-08 · Касым со спрайтами и анимацией Idle/Walk (3 направления, влево — отражение); конец катсцены больше не оживляет мёртвого Касыма, а RestorePlayer не включает управление посреди катсцены (в ветке feature/role1-player, PR не открыт) · Роль 4: посмотреть и утвердить спрайты как эталон (Art/Characters; спорное — пятна на груди, узкий вид сбоку, разное лицо в idle и walk). Общие файлы не менялись
 - 2026-12-08 · Анимации Касыма готовы к спрайтам: AC_Kasym на CH_Kasym, 6 пустых клипов; после смерти Касым стоит, в катсцене урон не проходит (в ветке feature/role1-player; PR #4 уже слит, для этих коммитов нужен новый PR) · Спрайты: положить SPR_Kasym_Idle.png (64×72) и SPR_Kasym_Walk.png (96×72) в Art/Characters и нажать Shal → Import Kasym Sprites. `OnPlayerRestored` снова включает управление — роль 3: после смерти вызывать `GameEvents.RestorePlayer()`. Общие файлы не менялись
 - 2026-12-08 · PlayerHealth и ColdSystem на CH_Kasym (пока в ветке feature/role1-player, PR ещё не открыт; PR #3 с инвентарём уже в main) · Роль 2: урон Касыму — `GameEvents.DamagePlayer(int)` (0,8 с после удара урон не проходит). Роль 3: погода — `GameEvents.WeatherChanged(WeatherType.Calm / FogOrWind / NightOrBlizzard)`, вызывать не раньше Start (или поле Start Weather на Касыме в сцене); чекпоинт — `GameEvents.RestorePlayer()` (здоровье 10, холод 0); смерть — слушать `OnPlayerDied` (Касым сам не останавливается). Костёр греет после `GameEvents.FireLit(позиция)`. Роль 4: сердечки — `OnPlayerDamaged(hp)` (приходит и на старте, и при восстановлении — звук удара только если hp уменьшился), при своём включении брать `GetPlayerHealth()`; шкала — `OnColdChanged(value)`, максимум — BalanceConfig.coldMax. GameEvents.cs, BalanceConfig.cs, docs/GDD.md свободны (в BalanceConfig новый блок Cold)
 - 2026-12-08 · Инвентарь (5 ячеек), ItemData и 6 ассетов в Data/Items, Pickup; из карты Player убраны Look, Crouch, Jump, Previous, Next, Sprint (пока в ветке feature/role1-player, не в main: PR #2 слит раньше, нового PR нет) · Инвентарь брать только через GameEvents: `GetItemCount(id)`, `AddItem(id, count)` → сколько добавлено, `RemoveItem(id, count)` → false, если не хватает (тогда ничего не убирается), `UseInventorySlot(index 0–4)` → `OnItemUsed(id)` (предмет сам не тратится, тратит слушатель через RemoveItem), `GetInventorySlots()` (только читать). Обновлять UI по `OnInventoryChanged` и при своём включении; «Нет места» — по `OnInventoryFull(id)`. Роль 3: предмет на земле = объект с компонентом Pickup (item, amount, promptKey = LOC_Act_Take), коллайдер не нужен; иконки ITEM_ нарисовать в Art/Items и вписать в поле icon ассетов Data/Items. Инвентарь не переносится между сценами: на новом уровне снова только нож и кремень. GameEvents.cs, docs/GDD.md, BalanceConfig.cs свободны (в BalanceConfig новая строка inventorySlots)
@@ -65,6 +66,7 @@
 **Входящие запросы:**
 - [ ] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ)
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
+- [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
 
 **Сделано (новые сверху):**
 - —
