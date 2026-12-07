@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4877635991774761058}
   - component: {fileID: 2529203300223886792}
   - component: {fileID: 1666965102552009579}
+  - component: {fileID: 4235884449256068124}
   m_Layer: 0
   m_Name: CH_Kasym
   m_TagString: Untagged
@@ -170,4 +171,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 701da7d92bac99f42a6624aa7f44280c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.PlayerController
+  balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
+--- !u!114 &4235884449256068124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7386846293701707838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa0d31603d3495478e2537a2e016e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.PlayerInteractor
   balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
