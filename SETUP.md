@@ -6,25 +6,25 @@
 
 1. **Unity Hub** → Installs → Install Editor → **Unity 6.3 LTS**. У всех **одинаковый номер** (`6000.3.x fx`): капитан пишет номер в чат, остальные ставят ровно его (вкладка Archive, если в списке другой).
 2. Модуль **Android Build Support** (галочки OpenJDK и Android SDK & NDK Tools).
-3. **Git** (на Windows — Git for Windows, нужен Claude Code и Codex) и **GitHub Desktop**; войти в GitHub.
+3. **Git** (на Windows — Git for Windows, он нужен ИИ-агентам) и **GitHub Desktop**; войти в GitHub.
 4. В GitHub Desktop → Settings → Git: своё имя и почта — так коммиты будут подписаны вами.
 5. Редактор кода: Visual Studio или VS Code (расширение C# / Unity).
 6. ИИ-агент:
-   - роли 1–3 — **Claude Code** (входит в Claude Pro), вход своим аккаунтом;
+   - какой агент у какой роли — в таблице «Команда» в `README.md`;
    - роль 4 — **Codex** локально (CLI или расширение для VS Code) с аккаунтом ChatGPT Plus. Codex в облаке тоже можно, но тогда статус правится на сайте (AGENTS.md, раздел 8).
 7. Для арта: Aseprite или Pixelorama, аккаунт PixelLab.
 
 ## Шаг 2. Роль 1 создаёт проект и репозиторий
 
 1. Unity Hub → New project → шаблон **Universal 2D**, имя **Shal**, любая папка. Дождаться открытия, затем **закрыть Unity**.
-2. Скопировать в корень папки `Shal` (рядом с `Assets/`) все файлы из архива: `AGENTS.md`, `CLAUDE.md`, `SETUP.md`, `STATUS.md`, `TASKS.md`, `DECISIONS.md`, `README.md`, `.gitignore`, `.gitattributes`, папку `docs/`.
+2. Скопировать в корень папки `Shal` (рядом с `Assets/`) все файлы из архива: `AGENTS.md`, файл правил агента, `SETUP.md`, `STATUS.md`, `TASKS.md`, `DECISIONS.md`, `README.md`, `.gitignore`, `.gitattributes`, папку `docs/`.
 3. GitHub Desktop → File → Add local repository → выбрать папку `Shal` → «create a repository» → Git ignore: **None** (наш `.gitignore` уже лежит) → Create.
 4. Проверить список файлов для первого коммита: **не должно быть** `Library/`, `Temp/`, `Logs/`. Если есть — `.gitignore` не в корне, исправить.
 5. Commit «Initial Unity project and docs» → **Publish repository** → Private.
 6. На github.com → Settings → Collaborators → добавить троих. Спросить преподавателя: сделать репозиторий публичным или добавить его.
 7. Открыть проект снова: Build Profiles → **Android** → Switch Platform. Package Manager: проверить **Input System, Cinemachine, Timeline, Localization**. Project Settings → Editor: Asset Serialization **Force Text**, Version Control **Visible Meta Files** (обычно уже так).
-8. Скелет (это единственная работа, которая идёт сразу в `main`, до того как подключатся остальные). Запустить Claude Code в папке `Shal`:
-   > Прочитай CLAUDE.md. Я роль 1, меня зовут ___. Сейчас особый случай: делаем скелет проекта прямо в main — папки из GDD, GameManager, GameData, GameEvents со всеми событиями из таблицы «События», BalanceConfig как пустой ScriptableObject, пустые сцены SCN_*. Объясни каждый файл.
+8. Скелет (это единственная работа, которая идёт сразу в `main`, до того как подключатся остальные). Запустить своего ИИ-агента в папке `Shal`:
+   > Прочитай AGENTS.md. Я роль 1, меня зовут ___. Сейчас особый случай: делаем скелет проекта прямо в main — папки из GDD, GameManager, GameData, GameEvents со всеми событиями из таблицы «События», BalanceConfig как пустой ScriptableObject, пустые сцены SCN_*. Объясни каждый файл.
 9. Проверить в Unity, что нет красных ошибок в Console → Commit → Push. Написать в чат: «Скелет готов, подключайтесь». Цель — за 2–3 часа.
 
 ## Шаг 3. Остальные подключаются (после «скелет готов»)
@@ -38,7 +38,7 @@
    ```
    Роль 1 делает то же самое у себя после того, как переключится на свою ветку.
 5. Запустить своего агента в папке `Shal`:
-   - Claude Code: «Прочитай CLAUDE.md. Я роль 2, меня зовут ___. Начинаем.»
+   - роли 1–3: «Прочитай AGENTS.md. Я роль 2, меня зовут ___. Начинаем.»
    - Codex: «Прочитай AGENTS.md. Я роль 4, меня зовут ___. Начинаем.»
 6. Агент сам создаст ветку, прочитает статус, объявит начало и возьмёт первую задачу из `TASKS.md`.
 
