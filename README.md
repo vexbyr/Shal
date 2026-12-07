@@ -9,12 +9,12 @@
 | --- | --- | --- | --- | --- |
 | 1 | Player + controls | Балтабай Алмасбек | Claude Code (Claude Pro) | `feature/role1-player` |
 | 2 | Enemies + AI | Мейрам Даниял | Claude Code (Claude Pro) | `feature/role2-ai` |
-| 3 | Levels + balance + saves | Айтқали Ұлықпвн | Claude Code (Claude Pro) | `feature/role3-levels` |
+| 3 | Levels + balance + saves | Айтқали Ұлықпан | Claude Code (Claude Pro) | `feature/role3-levels` |
 | 4 | Sound + UI + languages | Zhogibek Dariya | Codex + ChatGPT (ChatGPT Plus) | `feature/role4-ui` |
 
 Claude Code сам читает `CLAUDE.md`, Codex сам читает `AGENTS.md` — правила одни и те же.
 
-Капитан: [ИМЯ]. Команда: [НАЗВАНИЕ].
+Капитан: Балтабай Алмасбек. Команда: Daniel Game Corporation.
 
 ## Версия и платформа
 
