@@ -12,8 +12,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** спрайты Касыма
+**Меняю файлы/системы:** Art/Characters, Animations/Characters, CH_Kasym, PlayerController, KasymSpriteImporter (при необходимости); README.md (строка лицензии)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - нет
