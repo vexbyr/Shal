@@ -16,5 +16,6 @@ namespace Shal
         public float dodgeCooldown = 1f;
         public float invulnerabilityTime = 0.8f;
         public float interactRadius = 1.2f;
+        public int inventorySlots = 5;
     }
 }
