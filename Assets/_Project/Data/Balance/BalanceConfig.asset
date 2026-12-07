@@ -12,3 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9849bdce4dbde8498574af6ca63e2a2, type: 3}
   m_Name: BalanceConfig
   m_EditorClassIdentifier: Assembly-CSharp::Shal.BalanceConfig
+  playerMaxHealth: 10
+  walkSpeed: 3
+  deepSnowSpeed: 2
+  sorrowSpeed: 1.5
+  dodgeDistance: 1.5
+  dodgeCooldown: 1
+  invulnerabilityTime: 0.8
+  interactRadius: 1.2
