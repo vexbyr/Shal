@@ -490,6 +490,8 @@ Assets/
 | `OnColdChanged(float value)` | ColdSystem (1) | UIManager (4) |
 | `OnInventoryChanged()` | Inventory (1) | UIManager (4) |
 | `OnItemUsed(string itemId)` | Inventory (1) | CombatSystem (2), LevelController (3) |
+| `OnInteractTargetChanged(string promptKey)` | PlayerInteractor (1) | UIManager (4) |
+| `OnInteractHoldProgress(float progress)` | PlayerInteractor (1) | UIManager (4) |
 | `OnObjectiveDone(string id)` / `OnLevelComplete(int level)` | ObjectiveManager (3) | UIManager (4), GameManager (1) |
 | `OnFireLit(Vector2 pos)` | SparkGame / IgniteGame (3) | FireSource (2), ColdSystem (1) |
 | `OnCutsceneStart / OnCutsceneEnd(string csId)` | CutsceneDirector (4) | PlayerController (1), WolfPack (2) |

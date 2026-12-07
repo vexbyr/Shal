@@ -24,6 +24,10 @@ namespace Shal
         public static event Action OnInventoryChanged;
         public static event Action<string> OnItemUsed;
 
+        // Кнопка «Действие»
+        public static event Action<string> OnInteractTargetChanged;
+        public static event Action<float> OnInteractHoldProgress;
+
         // Уровни и огонь
         public static event Action<string> OnObjectiveDone;
         public static event Action<int> OnLevelComplete;
@@ -48,6 +52,9 @@ namespace Shal
 
         public static void InventoryChanged() => OnInventoryChanged?.Invoke();
         public static void ItemUsed(string itemId) => OnItemUsed?.Invoke(itemId);
+
+        public static void InteractTargetChanged(string promptKey) => OnInteractTargetChanged?.Invoke(promptKey);
+        public static void InteractHoldProgress(float progress) => OnInteractHoldProgress?.Invoke(progress);
 
         public static void ObjectiveDone(string id) => OnObjectiveDone?.Invoke(id);
         public static void LevelComplete(int level) => OnLevelComplete?.Invoke(level);
