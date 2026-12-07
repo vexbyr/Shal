@@ -1,0 +1,146 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+namespace Shal
+{
+    // Меню Shal → Import Kasym Sprites: настраивает листы Касыма и вставляет кадры в клипы.
+    public static class KasymSpriteImporter
+    {
+        private const string ArtFolder = "Assets/_Project/Art/Characters/";
+        private const string AnimFolder = "Assets/_Project/Animations/Characters/";
+        private const int FrameWidth = 16;
+        private const int FrameHeight = 24;
+        private const int PixelsPerUnit = 16;
+
+        // Порядок строк на листе сверху вниз (GDD «Экспорт в Unity»).
+        private static readonly string[] Directions = { "Down", "Up", "Side" };
+
+        [MenuItem("Shal/Import Kasym Sprites")]
+        public static void Import()
+        {
+            ImportSheet("Idle", 4, 4f);
+            ImportSheet("Walk", 6, 8f);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void ImportSheet(string action, int frames, float frameRate)
+        {
+            string path = ArtFolder + "SPR_Kasym_" + action + ".png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+            {
+                Debug.Log("Касым: файла " + path + " пока нет, пропускаю " + action + ".");
+                return;
+            }
+
+            ApplyImportSettings(importer);
+
+            // Размер самой картинки, а не импортированной текстуры (та может быть уменьшена).
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            if (width != frames * FrameWidth || height != Directions.Length * FrameHeight)
+            {
+                Debug.LogWarning("Касым: " + path + " имеет размер " + width + "×" + height +
+                    ", а нужен " + frames * FrameWidth + "×" + Directions.Length * FrameHeight +
+                    " (" + frames + " кадров в строке, 3 строки). Клипы " + action + " не менялись.");
+                return;
+            }
+
+            Slice(importer, "SPR_Kasym_" + action, frames);
+
+            Dictionary<string, Sprite> sprites = AssetDatabase.LoadAllAssetsAtPath(path)
+                .OfType<Sprite>()
+                .ToDictionary(s => s.name);
+
+            foreach (string direction in Directions)
+            {
+                FillClip(action, direction, frames, frameRate, sprites);
+            }
+
+            Debug.Log("Касым: " + action + " готов — по " + frames + " кадров на Down, Up, Side.");
+        }
+
+        private static void ApplyImportSettings(TextureImporter importer)
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = PixelsPerUnit;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            // Иначе Unity растянет картинку до степени двойки и пиксели поплывут.
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.SaveAndReimport();
+        }
+
+        // Режет лист сеткой 16×24, имена кадров: SPR_Kasym_Walk_Down_0 и т.д.
+        private static void Slice(TextureImporter importer, string sheetName, int frames)
+        {
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider provider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            provider.InitSpriteEditorDataProvider();
+
+            // Повторный запуск сохраняет ID кадров, чтобы ссылки на них не ломались.
+            Dictionary<string, GUID> oldIds = provider.GetSpriteRects()
+                .GroupBy(r => r.name)
+                .ToDictionary(g => g.Key, g => g.First().spriteID);
+
+            var rects = new List<SpriteRect>();
+            for (int row = 0; row < Directions.Length; row++)
+            {
+                for (int column = 0; column < frames; column++)
+                {
+                    string name = sheetName + "_" + Directions[row] + "_" + column;
+                    // В Unity координата y идёт снизу вверх, поэтому верхняя строка — самая высокая.
+                    int y = (Directions.Length - 1 - row) * FrameHeight;
+
+                    rects.Add(new SpriteRect
+                    {
+                        name = name,
+                        spriteID = oldIds.TryGetValue(name, out GUID id) ? id : GUID.Generate(),
+                        rect = new Rect(column * FrameWidth, y, FrameWidth, FrameHeight),
+                        alignment = SpriteAlignment.BottomCenter,
+                        pivot = new Vector2(0.5f, 0f)
+                    });
+                }
+            }
+
+            provider.SetSpriteRects(rects.ToArray());
+            provider.GetDataProvider<ISpriteNameFileIdDataProvider>()
+                .SetNameFileIdPairs(rects.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
+            provider.Apply();
+            importer.SaveAndReimport();
+        }
+
+        // Клип — это список «в момент времени показать этот спрайт».
+        private static void FillClip(string action, string direction, int frames, float frameRate,
+            Dictionary<string, Sprite> sprites)
+        {
+            string clipPath = AnimFolder + "ANM_Kasym_" + action + "_" + direction + ".anim";
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+            if (clip == null)
+            {
+                Debug.LogWarning("Касым: нет клипа " + clipPath);
+                return;
+            }
+
+            var keys = new ObjectReferenceKeyframe[frames];
+            for (int i = 0; i < frames; i++)
+            {
+                keys[i] = new ObjectReferenceKeyframe
+                {
+                    time = i / frameRate,
+                    value = sprites["SPR_Kasym_" + action + "_" + direction + "_" + i]
+                };
+            }
+
+            clip.frameRate = frameRate;
+            AnimationUtility.SetObjectReferenceCurve(clip,
+                EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"), keys);
+            EditorUtility.SetDirty(clip);
+        }
+    }
+}
