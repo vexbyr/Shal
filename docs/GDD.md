@@ -490,6 +490,12 @@ Assets/
 | `OnColdChanged(float value)` | ColdSystem (1) | UIManager (4) |
 | `OnInventoryChanged()` | Inventory (1) | UIManager (4) |
 | `OnItemUsed(string itemId)` | Inventory (1) | CombatSystem (2), LevelController (3) |
+| `OnInventoryFull(string itemId)` | Inventory (1) | UIManager (4) |
+| `GetItemCount(string id)` → int (запрос) | MiniGames (3), FireSource / CombatSystem (2), UIManager (4) | Inventory (1) |
+| `AddItem(string id, int count)` → int, сколько добавлено (запрос) | Pickup (1), MiniGames (3), FireSource / CombatSystem (2) | Inventory (1) |
+| `RemoveItem(string id, int count)` → bool (запрос) | MiniGames (3), FireSource / CombatSystem (2) | Inventory (1) |
+| `UseInventorySlot(int index)` (запрос) | UIManager (4) | Inventory (1) |
+| `GetInventorySlots()` → список ячеек (запрос) | UIManager (4) | Inventory (1) |
 | `OnInteractTargetChanged(string promptKey)` | PlayerInteractor (1) | UIManager (4) |
 | `OnInteractHoldProgress(float progress)` | PlayerInteractor (1) | UIManager (4) |
 | `OnObjectiveDone(string id)` / `OnLevelComplete(int level)` | ObjectiveManager (3) | UIManager (4), GameManager (1) |

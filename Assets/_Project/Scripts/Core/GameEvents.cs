@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Shal
@@ -23,6 +24,7 @@ namespace Shal
         // Инвентарь
         public static event Action OnInventoryChanged;
         public static event Action<string> OnItemUsed;
+        public static event Action<string> OnInventoryFull; // не всё поместилось
 
         // Кнопка «Действие»
         public static event Action<string> OnInteractTargetChanged;
@@ -52,6 +54,23 @@ namespace Shal
 
         public static void InventoryChanged() => OnInventoryChanged?.Invoke();
         public static void ItemUsed(string itemId) => OnItemUsed?.Invoke(itemId);
+        public static void InventoryFull(string itemId) => OnInventoryFull?.Invoke(itemId);
+
+        // Запросы к инвентарю: это не события, у них есть ответ.
+        // Поля заполняет только Inventory, все остальные вызывают методы ниже.
+        public static Func<string, int> ItemCountRequest;
+        public static Func<string, int, int> AddItemRequest;
+        public static Func<string, int, bool> RemoveItemRequest;
+        public static Action<int> UseSlotRequest;
+        public static Func<IReadOnlyList<InventorySlot>> SlotsRequest;
+
+        // Если инвентаря в сцене нет, методы ничего не ломают: 0, false или пустой список.
+        public static int GetItemCount(string id) => ItemCountRequest?.Invoke(id) ?? 0;
+        public static int AddItem(string id, int count) => AddItemRequest?.Invoke(id, count) ?? 0;
+        public static bool RemoveItem(string id, int count) => RemoveItemRequest?.Invoke(id, count) ?? false;
+        public static void UseInventorySlot(int index) => UseSlotRequest?.Invoke(index);
+        public static IReadOnlyList<InventorySlot> GetInventorySlots() =>
+            SlotsRequest?.Invoke() ?? Array.Empty<InventorySlot>();
 
         public static void InteractTargetChanged(string promptKey) => OnInteractTargetChanged?.Invoke(promptKey);
         public static void InteractHoldProgress(float progress) => OnInteractHoldProgress?.Invoke(progress);
