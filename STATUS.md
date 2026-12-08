@@ -37,8 +37,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** FireSource (костёр, головня) + CombatSystem (взмах головнёй, уклон) — ветка feature/role2-ai
+**Меняю файлы/системы:** Scripts/Combat, Art/VFX, Test_Role2
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу → сделано в префабе AN_Sheep (ветка feature/role2-ai, PR); на уровнях 2–3 без мини-игры CanInteract() = false, можно не убирать
