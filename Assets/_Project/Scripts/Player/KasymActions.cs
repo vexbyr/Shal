@@ -53,6 +53,7 @@ namespace Shal
         {
             isBusy = true;
             controller.SetControlEnabled(false);
+            controller.FaceDown(); // поклон нарисован только лицом вниз
             animator.SetTrigger(Kneel);
 
             // Ждём столько, сколько длится клип: поменяют кадры — код менять не надо.

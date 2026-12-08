@@ -103,6 +103,18 @@ namespace Shal
             }
         }
 
+        // Повернуть лицом к камере (для анимаций, нарисованных только вниз).
+        public void FaceDown()
+        {
+            Facing = FacingDirection.Down;
+            lastDirection = Vector2.down;
+
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.flipX = false;
+            }
+        }
+
         private void Stop()
         {
             moveInput = Vector2.zero;
