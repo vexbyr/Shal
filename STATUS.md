@@ -16,6 +16,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно
 - [x] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed) → сделано иначе: подписки на ForgiveTombstone нет, вызови `GameEvents.KasymAction("Kneel")` в момент прощения; номер — новое событие `GameEvents.SheepNumbered(index, number)`, OnSheepMarked не менялся (GameEvents.cs, Scripts/Player/KasymActions.cs, ветка feature/role1-player)
 - [x] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу) → сделано: префаб Prefabs/Characters/CH_Kasym, ветка feature/role1-player
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
@@ -40,8 +41,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** FireSource (костёр, головня) + CombatSystem (взмах головнёй, уклон) — ветка feature/role2-ai
-**Меняю файлы/системы:** Scripts/Combat, Art/VFX, Test_Role2
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу → сделано в префабе AN_Sheep (ветка feature/role2-ai, PR); на уровнях 2–3 без мини-игры CanInteract() = false, можно не убирать
@@ -49,6 +50,7 @@
 - [x] от роли 1 (ответ на «номер овцы негде хранить»): есть `OnSheepNumbered(index, number)` и SheepRecord.number (0 = не задан) — для надписи на овце бери номер оттуда (ветка feature/role1-player)
 
 **Сделано (новые сверху):**
+- 2026-12-09 · FireSource + CombatSystem: костёр загорается по `GameEvents.FireLit` рядом (ближе 1 ю), светит (Light2D), у горящего «Действие» → головня ITEM_Brand; взмах головнёй (Атака: Пробел/ЛКМ, «Атака» на экране) — волки ближе 2 ю убегают 3 с, после 3 взмахов головня гаснет; уклон (левый Shift / «Уклон») 1,5 ю, раз в 1 с; бой 1×1 — галочка Duel Mode (взмах −1 здоровья волку). Префаб FX_Fire в Art/VFX. Проверено в Play (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: FX_Fire ставить не дальше 1 ю от FirePlace; на уровне 2 снять Give Brand; на уровне 3 костры по пути — Start Lit (такой костёр сам шлёт FireLit — **ObjectiveManager засчитает это как цель «разжечь огонь»**, учти); на сцену уровня 3–4 один объект CombatSystem (Balance, Player = CH_Kasym), на уровне 4 — Duel Mode; в сценах нужен Global Light 2D, иначе вне костра темно. Незажжённый костёр невидим (у заглушки только пламя) — нарисуйте кострище в Art/Items/Tilesets. Роль 4: перевод LOC_Act_TakeBrand. Общие файлы не менялись
 - 2026-12-09 · WolfPack: стая волков, атакует максимум один (проверено 51 с Play: 13 атак, атака в среднем раз в 3,9 с); SheepMarkSpot на префабе AN_Sheep (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: волков уровня класть дочерними объектами в один объект с компонентом WolfPack (Balance, Player = CH_Kasym) — Player у волков тогда не нужен. Засада (уровень 2): у WolfPack снять Start Hunting **и** у каждого волка включить Start Lurking; начать охоту — `pack.Hunt()`. Касым без головни погибает от стаи за ~23 с, если стоит на месте — баланс посмотрим после CombatSystem (packAttackPause = 2,5 пока не трогаем). Общие файлы не менялись
 - 2026-12-09 · WolfAI: волк кружит вокруг отары (5–7 ю), краснеет 0,6 с, делает рывок к отставшей овце (иначе к Касыму), укус — овца погибает / Касым −2; от огня убегает 3 с; префаб AN_Wolf в Prefabs/Animals; проверено в Play в Test_Role2 (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: волк в сцене — префаб AN_Wolf, поле Player = CH_Kasym; для уровня 2 включить Start Lurking (стоит на краю, не нападает), начать охоту — `wolf.Hunt()`. Костры волк узнаёт из `GameEvents.FireLit(позиция)` и к ним ближе 3 ю не подходит. Пока нет WolfPack, все волки атакуют сами (Attack On Own) — WolfPack следующим. Жертвенную овцу — `LevelController.MarkSacrificed(index)` до `Kill()`. Общие файлы не менялись
 - 2026-12-09 · FlockController: отара целиком — сам ставит овцам Касыма и центр отары; отставшая дальше 6 ю → `GameEvents.SheepLost(index)` (один раз), вернулась ближе 5 ю → `SheepReturned(index)`; после смены уровня берёт имена и погибших из GameManager.Data.sheep; SheepAgent: паника с запасом 1 ю (без дёрганья), метод `SetName`. Проверено в Play в Test_Role2 (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: на сцену уровня ставить один объект FlockController (Balance = BalanceConfig, Leader = CH_Kasym) — поле Leader у овец тогда можно не задавать; Index овец 1–6 уникальные. Роль 4: значок ICON_Alert показывать по OnSheepLost(index), прятать по OnSheepReturned(index) и OnSheepDied(index). Роли 1 и 3: номер овцы 1–99 из MG_MarkSheep негде хранить (нет в OnSheepMarked и SheepRecord) — давайте решим. Общие файлы не менялись
@@ -79,6 +81,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 2: перевод LOC_Act_TakeBrand («Взять головню») — подсказка у горящего костра (FireSource); значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
 - [ ] от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
 - [x] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ) → сделано ролью 1: Prefabs/Characters/UI_TouchControls (ветка feature/role1-player), тебе делать не нужно
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
