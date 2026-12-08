@@ -12,9 +12,9 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** запросы ролей 2–3 (тег Player, OnLevelFailed, номер овцы, поклон) — ветка feature/role1-player
+**Меняю файлы/системы:** Scripts/Core, Scripts/Player, Prefabs/Characters, Animations/Characters
+**Занял общие файлы:** GameEvents.cs, GameData.cs (+ SheepRecord.cs), docs/GDD.md
 **Входящие запросы:**
 - [ ] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed)
 - [ ] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу)
