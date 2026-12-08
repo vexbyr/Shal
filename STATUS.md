@@ -12,8 +12,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** экранные кнопки (стик, Действие, Атака, Уклон) — ветка feature/role1-player
-**Меняю файлы/системы:** Scripts/Player, Prefabs/Characters (UI_TouchControls), Test_Role1
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed) → сделано иначе: подписки на ForgiveTombstone нет, вызови `GameEvents.KasymAction("Kneel")` в момент прощения; номер — новое событие `GameEvents.SheepNumbered(index, number)`, OnSheepMarked не менялся (GameEvents.cs, Scripts/Player/KasymActions.cs, ветка feature/role1-player)
@@ -21,6 +21,7 @@
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Экранные кнопки: префаб UI_TouchControls в Prefabs/Characters (стик под пальцем в левой половине; Действие, Атака, Уклон справа; Safe Area); поклон ждёт ещё кадр; проверено виртуальными касаниями и в Device Simulator, на настоящем телефоне не проверено (ветка feature/role1-player, PR не открыт) · Роль 3: поставить один UI_TouchControls в SCN_Persistent (forceShowInEditor не включать) — сам прячется в меню, в катсценах и на ПК; EventSystem в сцены добавлять не нужно, он создаёт сам. Роль 4: стик и кнопки уже сделаны ролью 1 — запрос про кнопку «Действие» закрыт; нужны только иконки и вызов `TouchControls.SetButtonScale(SettingsData.buttonScale)` из настроек (0,8–1,5). Sort order этих кнопок = 10: окнам паузы и мини-игр и нажимаемым элементам HUD ставить больше 10, иначе стик и кнопки перехватят касания. Общие файлы не менялись
 - 2026-12-09 · Поклон Касыма с кадрами (SPR_Kasym_Kneel, 3 кадра, 0,5 с), всегда лицом к камере; main влит в ветку, конфликт в DECISIONS.md решён (ветка feature/role1-player, PR не открыт) · Роль 3: в момент прощения вызвать `GameEvents.KasymAction("Kneel")`. Роль 4: посмотреть кадры поклона (в 3-м не видно лица, 1-й мало отличается от Idle). Общие файлы не менялись
 - 2026-12-09 · Тег Player на CH_Kasym, события OnLevelFailed, OnSheepNumbered, OnKasymAction, поклон Касыма (KasymActions + состояние Kneel), номер овцы в SheepRecord.number; проверено в Play (ветка feature/role1-player, PR не открыт; при слиянии с main конфликт только в DECISIONS.md — нужны обе записи) · Роль 3: `GameEvents.KasymAction("Kneel")` в момент прощения; `GameEvents.SheepNumbered(index, number)` после ввода номера в MarkSheepGame; `GameEvents.LevelFailed(level)` при поражении. Роль 2: номер для надписи на овце — из OnSheepNumbered, после смены уровня — из GameManager.Data.sheep (поле number, 0 = не задан). Роль 4: экран «Попробовать снова» — по OnLevelFailed (после того как роль 3 начнёт его вызывать). Кадры поклона: SPR_Kasym_Kneel.png 48×24 в Art/Characters → Shal → Import Kasym Sprites (пока клип пустой, 1 с). GameEvents.cs, GameData.cs, SheepRecord.cs, docs/GDD.md свободны
 - 2026-12-08 · Мёртвый Касым не нажимает «Действие»: PlayerInteractor получил отдельный флаг isDead (OnPlayerDied/OnPlayerRestored), подсказка прячется при смерти (в ветке feature/role1-player, коммит e272172) · Роля 2–3: ничего не менять, Interactable работает как раньше
@@ -79,7 +80,7 @@
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
-- [ ] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ)
+- [x] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ) → сделано ролью 1: Prefabs/Characters/UI_TouchControls (ветка feature/role1-player), тебе делать не нужно
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 - [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
 
