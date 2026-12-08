@@ -72,5 +72,11 @@ namespace Shal
         public float sheepWanderSpeedFactor = 0.5f; // в Wander и в загоне овца идёт вдвое медленнее
         public float sheepReturnDistance = 1.5f;   // Касым подошёл ближе — отставшая возвращается
         public float sheepSeparation = 0.6f;       // овцы не подходят друг к другу ближе этого
+
+        [Header("Mini-games (роль 3)")]
+        public int sparkHitsToFire = 3;            // MG_Spark: столько попаданий = огонь
+        public float sparkMarkerSpeed = 1.2f;      // бегунок проходит шкалу столько раз в секунду
+        public float sparkZoneWidth = 0.2f;        // ширина зелёной зоны, доля шкалы (0–1)
+        public int sticksForFire = 6;              // уровень 2: 6 палок = костёр
     }
 }
