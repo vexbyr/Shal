@@ -622,6 +622,53 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0bd0aeb3fbc363945b52a80c497e08db, type: 3}
+--- !u!1 &1773284341
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1773284343}
+  - component: {fileID: 1773284342}
+  m_Layer: 0
+  m_Name: FlockController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1773284342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773284341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 100d4484b6da1cf42837169601d3e387, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.FlockController
+  balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
+  leader: {fileID: 1382425174}
+  logEvents: 1
+--- !u!4 &1773284343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773284341}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2011191454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -630,6 +677,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1089724241291586974, guid: 9d85ea5d7f0084b448fb59253213fcb8, type: 3}
+      propertyPath: field of view
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1089724241291586974, guid: 9d85ea5d7f0084b448fb59253213fcb8, type: 3}
+      propertyPath: far clip plane
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 1089724241291586974, guid: 9d85ea5d7f0084b448fb59253213fcb8, type: 3}
+      propertyPath: near clip plane
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1089724241291586974, guid: 9d85ea5d7f0084b448fb59253213fcb8, type: 3}
+      propertyPath: orthographic size
+      value: 8.359375
+      objectReference: {fileID: 0}
     - target: {fileID: 4945586043148829985, guid: 9d85ea5d7f0084b448fb59253213fcb8, type: 3}
       propertyPath: m_Name
       value: CameraRig
@@ -691,3 +754,4 @@ SceneRoots:
   - {fileID: 102895294}
   - {fileID: 872453067}
   - {fileID: 131759818}
+  - {fileID: 1773284343}

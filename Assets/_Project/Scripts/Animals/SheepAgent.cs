@@ -22,6 +22,9 @@ namespace Shal
         private const float PanicCenterWeight = 0.5f;
         // Скорость по X меньше этой не разворачивает спрайт (чтобы не мигал).
         private const float FlipSpeed = 0.05f;
+        // Паника проходит, только когда волк ушёл на столько дальше радиуса паники.
+        // Без этого запаса овца дёргалась бы на границе. В GDD этого числа нет.
+        private const float PanicExitMargin = 1f;
 
         [SerializeField] private BalanceConfig balance;
         [SerializeField] private int index = 1;
@@ -65,6 +68,8 @@ namespace Shal
         private float Speed => isLame ? balance.sheepSpeed * balance.lameSpeedMultiplier : balance.sheepSpeed;
 
         private float SlowSpeed => Speed * balance.sheepWanderSpeedFactor;
+
+        private float PanicExitRadius => balance.sheepPanicWolfDistance + PanicExitMargin;
 
         private void Awake()
         {
@@ -135,6 +140,13 @@ namespace Shal
             }
         }
 
+        // Дать овце имя: из мини-игры с краской или из сохранения.
+        public void SetName(string newName)
+        {
+            SheepName = newName;
+            RefreshLabelText();
+        }
+
         public void Kill()
         {
             if (State == SheepState.Dead)
@@ -179,8 +191,9 @@ namespace Shal
                 return;
             }
 
-            // Волк важнее всего остального.
-            if (Threats.TryGetNearest(transform.position, balance.sheepPanicWolfDistance, out _))
+            // Волк важнее всего остального. Уже паникующая овца видит его дальше.
+            float panicRadius = State == SheepState.Panic ? PanicExitRadius : balance.sheepPanicWolfDistance;
+            if (Threats.TryGetNearest(transform.position, panicRadius, out _))
             {
                 State = SheepState.Panic;
                 return;
@@ -308,7 +321,7 @@ namespace Shal
         private Vector2 PanicVelocity()
         {
             Vector2 position = transform.position;
-            if (!Threats.TryGetNearest(position, balance.sheepPanicWolfDistance, out Vector2 wolf))
+            if (!Threats.TryGetNearest(position, PanicExitRadius, out Vector2 wolf))
             {
                 return Vector2.zero;
             }
@@ -367,8 +380,7 @@ namespace Shal
         {
             if (markedIndex == index)
             {
-                SheepName = sheepName;
-                RefreshLabelText();
+                SetName(sheepName);
             }
         }
 
