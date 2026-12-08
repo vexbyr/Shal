@@ -36,8 +36,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** FlockController (отара, отставшие → OnSheepLost/OnSheepReturned) — ветка feature/role2-ai
+**Меняю файлы/системы:** Scripts/Animals, Test_Role2
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
