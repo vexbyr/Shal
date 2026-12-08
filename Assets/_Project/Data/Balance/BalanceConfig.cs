@@ -28,5 +28,40 @@ namespace Shal
         // При полной шкале Касым теряет coldDamage здоровья раз в coldDamageInterval секунд.
         public int coldDamage = 1;
         public float coldDamageInterval = 3f;
+
+        [Header("Torch")]
+        public int torchSwings = 3;            // взмахов до угасания головни
+        public float torchSwingTime = 0.6f;    // один взмах, с
+        public float wolfFleeTime = 3f;        // столько волк убегает после взмаха, с
+        public int torchDamage = 1;            // урон головни в бою уровня 4
+
+        [Header("Wolves")]
+        public int wolfHealth = 4;             // только бой уровня 4
+        public float wolfRunSpeed = 4f;
+        public float wolfLungeSpeed = 9f;
+        public int wolfBiteDamage = 2;
+        public float wolfTelegraphTime = 0.6f; // красный контур перед рывком, с
+        public float packAttackPause = 2.5f;   // пауза между атаками стаи, с
+        public float wolfCircleRadiusMin = 5f;
+        public float wolfCircleRadiusMax = 7f;
+        public float wolfFearTorchRadius = 2f; // волк боится головни ближе этого
+        public float wolfFearFireRadius = 3f;  // и костра ближе этого
+
+        [Header("Sheep")]
+        public float sheepSpeed = 3f;
+        public float lameSpeedMultiplier = 0.7f;     // хромая: 3 × 0,7 = 2,1
+        public float sheepLostDistance = 6f;         // дальше от Касыма — отстала
+        public float sheepWanderChance = 0.02f;      // шанс уйти в Wander, в секунду (2%)
+        public float lameWanderMultiplier = 2f;      // хромая: 4%
+        public float fogWanderMultiplier = 2f;       // в тумане шанс ×2
+        public float sheepPanicWolfDistance = 4f;    // паника, если волк ближе
+
+        [Header("Levels")]
+        public float duskTime = 120f;          // уровень 2: сумерки, с (только подгоняют)
+        public float dangerFillTime = 60f;     // уровень 3: шкала «Опасность» полная, с
+        public float sacrificeAutoTime = 10f;  // уровень 3: «Оставить» срабатывает сама, с
+        public float sorrowDuration = 15f;     // после жертвы Касым идёт медленно, с
+        public int sheepDeathsToLose = 2;      // уровень 3: столько погибших овец = поражение
+        public float wolfJumpDelay = 30f;      // уровень 4: первый прыжок волка после поджига, с
     }
 }
