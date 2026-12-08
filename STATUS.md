@@ -36,22 +36,22 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** SheepAgent (состояния овцы), потом FlockController — ветка feature/role2-ai
-**Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
-**Занял общие файлы:** Data/Balance/BalanceConfig.cs — добавляю блок Sheep в конец (роль 3: свои числа пишите ниже него)
+**Сейчас:** FlockController (отара, отставшие → OnSheepLost/OnSheepReturned) — ветка feature/role2-ai
+**Меняю файлы/системы:** Scripts/Animals, Test_Role2
+**Занял общие файлы:** —
 **Входящие запросы:**
-- [ ] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels
+- [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
 
 **Сделано (новые сверху):**
-- —
+- 2026-12-09 · SheepAgent: овца с состояниями Follow, Graze, Wander, Panic, Enclosed, Dead, хромая (isLame); префаб AN_Sheep в Prefabs/Animals; Test_Role2 с Касымом, 5 овцами и тестовым волком; проверено в Play (ветка feature/role2-ai, PR ждёт ревью) · BalanceConfig.cs: в конец добавлен блок «Sheep AI (роль 2)» (sheepFollowMin/Max, sheepGrazeDelay, sheepNameShowDistance, sheepWanderSpeedFactor, sheepReturnDistance, sheepSeparation), файл свободен. Роль 3: в сцене у каждой овцы задать Index и поле Leader = CH_Kasym (позже это будет делать FlockController); загон — `sheep.Enclose(центр, радиус)` / `Release()`, убить — `sheep.Kill()` (сама вызовет GameEvents.SheepDied). Волки для паники — компонент ThreatMarker на объекте. Имя над овцой: дочерний TMP-текст в поле Name Label, имя приходит из OnSheepMarked
 
 ---
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** первая подписанная сборка Android (APK + AAB) — ветка feature/role3-levels
+**Меняю файлы/системы:** Scripts/Levels/Editor
+**Занял общие файлы:** ProjectSettings/ProjectSettings.asset — Landscape, имя пакета, keystore (путь, без паролей)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [ ] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
 
