@@ -12,10 +12,11 @@ namespace Shal
         [SerializeField] private string nextScene = "";          // например SCN_L2_Mazar
         [SerializeField] private WeatherType startWeather = WeatherType.Calm;
         [SerializeField] private ObjectiveManager objectives;
+        [SerializeField] private BalanceConfig balance;
 
         [Header("Поражение")]
-        // Сколько погибших овец = поражение (уровень 3: 2). 0 — овцы не влияют.
-        [SerializeField] private int sheepDeathsToLose = 0;
+        // Галочка только в уровне 3: там balance.sheepDeathsToLose погибших овец = поражение.
+        [SerializeField] private bool loseOnSheepDeaths = false;
 
         private readonly HashSet<int> sacrificedSheep = new HashSet<int>();
         private int sheepDeaths;
@@ -108,7 +109,7 @@ namespace Shal
             }
 
             sheepDeaths++;
-            if (sheepDeathsToLose > 0 && sheepDeaths >= sheepDeathsToLose)
+            if (loseOnSheepDeaths && sheepDeaths >= balance.sheepDeathsToLose)
             {
                 Lose();
             }
