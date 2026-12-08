@@ -49,13 +49,14 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** Checkpoint + SaveSystem — ветка feature/role3-levels
-**Меняю файлы/системы:** Scripts/Levels
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [ ] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Checkpoint + SaveSystem в Scripts/Levels: сохранение в PlayerPrefs (JSON), битое сохранение → игра с нуля и предупреждение в лог; «Попробовать снова» возвращает к последнему чекпоинту (ветка feature/role3-levels, тот же PR) · Роль 4: настройки — `SaveSystem.LoadSettings()` → SettingsData (musicVolume, sfxVolume 0..1, language kz/ru/en, vibration, buttonScale), после изменения `SaveSystem.SaveSettings(settings)`; «Продолжить» в меню — показывать, если `SaveSystem.HasSave`, уровень — `GameManager.Instance.Data.unlockedLevel`; «Новая игра» — `SaveSystem.DeleteGame()`; «С чекпоинта» и «Попробовать снова» — `LevelController.Retry()`. Роль 1: GameManager и GameData не менялись, прохождение подгружается в GameManager.Data само при запуске. Чекпоинт тоже узнаёт Касыма по тегу Player (запрос выше). Общие файлы не менялись
 - 2026-12-09 · BalanceConfig: все числа из раздела «Баланс» GDD — блоки Torch, Wolves, Sheep, Levels (ветка feature/role3-levels, PR ждёт ревью) · Роль 2: волки — wolfRunSpeed, wolfLungeSpeed, wolfBiteDamage, wolfTelegraphTime, packAttackPause, wolfCircleRadiusMin/Max, wolfFearTorchRadius/FireRadius, wolfHealth; головня — torchSwings, torchSwingTime, wolfFleeTime, torchDamage; овцы — sheepSpeed, lameSpeedMultiplier (0,7), sheepLostDistance, sheepWanderChance (0,02 = 2%), lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance. Таймеры уровней — блок Levels. Блоки Kasym и Cold не менялись. BalanceConfig.cs свободен (свои числа дописывать в конец)
 - 2026-12-08 · ObjectiveManager + LevelController в Scripts/Levels, компилируется без ошибок (ветка feature/role3-levels, PR ещё не открыт) · Цель продвигать: `ObjectiveManager.AddProgress(id)` / `Complete(id)`; авто-цели сами считают OnSheepMarked, OnFireLit и предметы в инвентаре. Выполненная цель → `GameEvents.ObjectiveDone(id)`, все цели → `GameEvents.LevelComplete(level)` и загрузка следующей сцены. Роль 4: список целей — `ObjectiveManager.Objectives` (id, textKey LOC_, progress/required); поражение пока ловить через `LevelController.LevelLost`, кнопка «Попробовать снова» → `LevelController.Retry()`. Роль 2: перед гибелью жертвенной овцы вызвать `LevelController.MarkSacrificed(index)`. Общие файлы не менялись
 
