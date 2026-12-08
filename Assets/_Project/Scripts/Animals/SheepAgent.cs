@@ -254,8 +254,15 @@ namespace Shal
             Vector2 toLeader = (Vector2)(leader.position - transform.position);
 
             // 0 на расстоянии Min и ближе, 1 на расстоянии Max и дальше, между — плавно.
-            float pace = Mathf.InverseLerp(balance.sheepFollowMin, balance.sheepFollowMax, toLeader.magnitude);
+            float distance = toLeader.magnitude;
+            float pace = Mathf.InverseLerp(balance.sheepFollowMin, balance.sheepFollowMax, distance);
             Vector2 move = toLeader.normalized * pace + Separation();
+
+            // Ближе Min овца отходит от Касыма, а не толкает его.
+            if (distance < balance.sheepFollowMin)
+            {
+                move -= toLeader.normalized * (1f - distance / balance.sheepFollowMin);
+            }
 
             return Vector2.ClampMagnitude(move, 1f) * Speed;
         }
