@@ -28,5 +28,31 @@ namespace Shal
         // При полной шкале Касым теряет coldDamage здоровья раз в coldDamageInterval секунд.
         public int coldDamage = 1;
         public float coldDamageInterval = 3f;
+
+        [Header("Sheep")]
+        public float sheepSpeed = 3f;
+        // Хромая овца идёт медленнее: 3 × 0,7 = 2,1.
+        public float sheepLameSpeedFactor = 0.7f;
+        // Дальше этого от Касыма овца считается отставшей.
+        public float sheepLostDistance = 6f;
+        // Шанс уйти в сторону (Wander) в секунду: 0,02 = 2%.
+        public float sheepWanderChance = 0.02f;
+        public float sheepLameWanderMultiplier = 2f;
+        public float sheepFogWanderMultiplier = 2f;
+        // Волк ближе этого — овца паникует.
+        public float sheepPanicRadius = 4f;
+        // Следование: ближе Min овца стоит, дальше Max идёт на полной скорости.
+        public float sheepFollowMin = 1f;
+        public float sheepFollowMax = 2f;
+        // Сколько секунд Касым должен стоять, чтобы овцы начали пастись.
+        public float sheepGrazeDelay = 3f;
+        // Имя над овцой видно, когда Касым ближе этого.
+        public float sheepNameShowDistance = 2f;
+        // В Wander и в загоне овца идёт медленнее.
+        public float sheepWanderSpeedFactor = 0.5f;
+        // Касым подошёл ближе этого — отставшая овца возвращается.
+        public float sheepReturnDistance = 1.5f;
+        // Овцы стараются не подходить друг к другу ближе этого.
+        public float sheepSeparation = 0.6f;
     }
 }
