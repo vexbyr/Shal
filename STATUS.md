@@ -49,11 +49,11 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** первая подписанная сборка Android (APK + AAB) — ветка feature/role3-levels
-**Меняю файлы/системы:** Scripts/Levels/Editor
-**Занял общие файлы:** ProjectSettings/ProjectSettings.asset — Landscape, имя пакета, keystore (путь, без паролей)
+**Сейчас:** мини-игры MiniGameBase, MarkSheepGame (MG_MarkSheep), SparkGame (MG_Spark), надгробие (MG_Forgive) — ветка feature/role3-levels; сборка APK/AAB на паузе — ждёт keystore
+**Меняю файлы/системы:** Scripts/MiniGames
+**Занял общие файлы:** Data/Balance/BalanceConfig.cs — новый блок MiniGames в конце (ProjectSettings освободил)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
-- [ ] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
+- [x] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
 
 **Сделано (новые сверху):**
 - 2026-12-09 · Checkpoint + SaveSystem в Scripts/Levels: сохранение в PlayerPrefs (JSON), битое сохранение → игра с нуля и предупреждение в лог; «Попробовать снова» возвращает к последнему чекпоинту (ветка feature/role3-levels, тот же PR) · Роль 4: настройки — `SaveSystem.LoadSettings()` → SettingsData (musicVolume, sfxVolume 0..1, language kz/ru/en, vibration, buttonScale), после изменения `SaveSystem.SaveSettings(settings)`; «Продолжить» в меню — показывать, если `SaveSystem.HasSave`, уровень — `GameManager.Instance.Data.unlockedLevel`; «Новая игра» — `SaveSystem.DeleteGame()`; «С чекпоинта» и «Попробовать снова» — `LevelController.Retry()`. Роль 1: GameManager и GameData не менялись, прохождение подгружается в GameManager.Data само при запуске. Чекпоинт тоже узнаёт Касыма по тегу Player (запрос выше). Общие файлы не менялись
