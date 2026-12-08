@@ -37,14 +37,15 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** WolfAI (Lurk, Circle, Telegraph, Lunge, Bite, Flee, Dead) — ветка feature/role2-ai
-**Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу
 - [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
 
 **Сделано (новые сверху):**
+- 2026-12-09 · WolfAI: волк кружит вокруг отары (5–7 ю), краснеет 0,6 с, делает рывок к отставшей овце (иначе к Касыму), укус — овца погибает / Касым −2; от огня убегает 3 с; префаб AN_Wolf в Prefabs/Animals; проверено в Play в Test_Role2 (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: волк в сцене — префаб AN_Wolf, поле Player = CH_Kasym; для уровня 2 включить Start Lurking (стоит на краю, не нападает), начать охоту — `wolf.Hunt()`. Костры волк узнаёт из `GameEvents.FireLit(позиция)` и к ним ближе 3 ю не подходит. Пока нет WolfPack, все волки атакуют сами (Attack On Own) — WolfPack следующим. Жертвенную овцу — `LevelController.MarkSacrificed(index)` до `Kill()`. Общие файлы не менялись
 - 2026-12-09 · FlockController: отара целиком — сам ставит овцам Касыма и центр отары; отставшая дальше 6 ю → `GameEvents.SheepLost(index)` (один раз), вернулась ближе 5 ю → `SheepReturned(index)`; после смены уровня берёт имена и погибших из GameManager.Data.sheep; SheepAgent: паника с запасом 1 ю (без дёрганья), метод `SetName`. Проверено в Play в Test_Role2 (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: на сцену уровня ставить один объект FlockController (Balance = BalanceConfig, Leader = CH_Kasym) — поле Leader у овец тогда можно не задавать; Index овец 1–6 уникальные. Роль 4: значок ICON_Alert показывать по OnSheepLost(index), прятать по OnSheepReturned(index) и OnSheepDied(index). Роли 1 и 3: номер овцы 1–99 из MG_MarkSheep негде хранить (нет в OnSheepMarked и SheepRecord) — давайте решим. Общие файлы не менялись
 - 2026-12-09 · SheepAgent: овца с состояниями Follow, Graze, Wander, Panic, Enclosed, Dead, хромая (isLame); префаб AN_Sheep в Prefabs/Animals; Test_Role2 с Касымом, 5 овцами и тестовым волком; проверено в Play (ветка feature/role2-ai, PR ждёт ревью) · BalanceConfig.cs: в конец добавлен блок «Sheep AI (роль 2)» (sheepFollowMin/Max, sheepGrazeDelay, sheepNameShowDistance, sheepWanderSpeedFactor, sheepReturnDistance, sheepSeparation), файл свободен. Роль 3: в сцене у каждой овцы задать Index и поле Leader = CH_Kasym (позже это будет делать FlockController); загон — `sheep.Enclose(центр, радиус)` / `Release()`, убить — `sheep.Kill()` (сама вызовет GameEvents.SheepDied). Волки для паники — компонент ThreatMarker на объекте. Имя над овцой: дочерний TMP-текст в поле Name Label, имя приходит из OnSheepMarked
 
