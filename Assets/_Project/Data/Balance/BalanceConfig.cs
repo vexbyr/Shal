@@ -29,30 +29,48 @@ namespace Shal
         public int coldDamage = 1;
         public float coldDamageInterval = 3f;
 
+        [Header("Torch")]
+        public int torchSwings = 3;            // взмахов до угасания головни
+        public float torchSwingTime = 0.6f;    // один взмах, с
+        public float wolfFleeTime = 3f;        // столько волк убегает после взмаха, с
+        public int torchDamage = 1;            // урон головни в бою уровня 4
+
+        [Header("Wolves")]
+        public int wolfHealth = 4;             // только бой уровня 4
+        public float wolfRunSpeed = 4f;
+        public float wolfLungeSpeed = 9f;
+        public int wolfBiteDamage = 2;
+        public float wolfTelegraphTime = 0.6f; // красный контур перед рывком, с
+        public float packAttackPause = 2.5f;   // пауза между атаками стаи, с
+        public float wolfCircleRadiusMin = 5f;
+        public float wolfCircleRadiusMax = 7f;
+        public float wolfFearTorchRadius = 2f; // волк боится головни ближе этого
+        public float wolfFearFireRadius = 3f;  // и костра ближе этого
+
         [Header("Sheep")]
         public float sheepSpeed = 3f;
-        // Хромая овца идёт медленнее: 3 × 0,7 = 2,1.
-        public float sheepLameSpeedFactor = 0.7f;
-        // Дальше этого от Касыма овца считается отставшей.
-        public float sheepLostDistance = 6f;
-        // Шанс уйти в сторону (Wander) в секунду: 0,02 = 2%.
-        public float sheepWanderChance = 0.02f;
-        public float sheepLameWanderMultiplier = 2f;
-        public float sheepFogWanderMultiplier = 2f;
-        // Волк ближе этого — овца паникует.
-        public float sheepPanicRadius = 4f;
-        // Следование: ближе Min овца стоит, дальше Max идёт на полной скорости.
-        public float sheepFollowMin = 1f;
-        public float sheepFollowMax = 2f;
-        // Сколько секунд Касым должен стоять, чтобы овцы начали пастись.
-        public float sheepGrazeDelay = 3f;
-        // Имя над овцой видно, когда Касым ближе этого.
-        public float sheepNameShowDistance = 2f;
-        // В Wander и в загоне овца идёт медленнее.
-        public float sheepWanderSpeedFactor = 0.5f;
-        // Касым подошёл ближе этого — отставшая овца возвращается.
-        public float sheepReturnDistance = 1.5f;
-        // Овцы стараются не подходить друг к другу ближе этого.
-        public float sheepSeparation = 0.6f;
+        public float lameSpeedMultiplier = 0.7f;     // хромая: 3 × 0,7 = 2,1
+        public float sheepLostDistance = 6f;         // дальше от Касыма — отстала
+        public float sheepWanderChance = 0.02f;      // шанс уйти в Wander, в секунду (2%)
+        public float lameWanderMultiplier = 2f;      // хромая: 4%
+        public float fogWanderMultiplier = 2f;       // в тумане шанс ×2
+        public float sheepPanicWolfDistance = 4f;    // паника, если волк ближе
+
+        [Header("Levels")]
+        public float duskTime = 120f;          // уровень 2: сумерки, с (только подгоняют)
+        public float dangerFillTime = 60f;     // уровень 3: шкала «Опасность» полная, с
+        public float sacrificeAutoTime = 10f;  // уровень 3: «Оставить» срабатывает сама, с
+        public float sorrowDuration = 15f;     // после жертвы Касым идёт медленно, с
+        public int sheepDeathsToLose = 2;      // уровень 3: столько погибших овец = поражение
+        public float wolfJumpDelay = 30f;      // уровень 4: первый прыжок волка после поджига, с
+
+        [Header("Sheep AI (роль 2)")]
+        public float sheepFollowMin = 1f;          // ближе к Касыму овца стоит
+        public float sheepFollowMax = 2f;          // дальше — идёт на полной скорости
+        public float sheepGrazeDelay = 3f;         // Касым стоит столько секунд — овцы пасутся
+        public float sheepNameShowDistance = 2f;   // имя над овцой видно ближе этого
+        public float sheepWanderSpeedFactor = 0.5f; // в Wander и в загоне овца идёт вдвое медленнее
+        public float sheepReturnDistance = 1.5f;   // Касым подошёл ближе — отставшая возвращается
+        public float sheepSeparation = 0.6f;       // овцы не подходят друг к другу ближе этого
     }
 }

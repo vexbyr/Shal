@@ -62,7 +62,7 @@ namespace Shal
         public float DistanceToLeader =>
             leader != null ? Vector2.Distance(transform.position, leader.position) : float.PositiveInfinity;
 
-        private float Speed => isLame ? balance.sheepSpeed * balance.sheepLameSpeedFactor : balance.sheepSpeed;
+        private float Speed => isLame ? balance.sheepSpeed * balance.lameSpeedMultiplier : balance.sheepSpeed;
 
         private float SlowSpeed => Speed * balance.sheepWanderSpeedFactor;
 
@@ -180,7 +180,7 @@ namespace Shal
             }
 
             // Волк важнее всего остального.
-            if (Threats.TryGetNearest(transform.position, balance.sheepPanicRadius, out _))
+            if (Threats.TryGetNearest(transform.position, balance.sheepPanicWolfDistance, out _))
             {
                 State = SheepState.Panic;
                 return;
@@ -212,8 +212,8 @@ namespace Shal
             wanderRollTimer = 0f;
 
             float chance = balance.sheepWanderChance;
-            if (isLame) chance *= balance.sheepLameWanderMultiplier;
-            if (weather == WeatherType.FogOrWind) chance *= balance.sheepFogWanderMultiplier;
+            if (isLame) chance *= balance.lameWanderMultiplier;
+            if (weather == WeatherType.FogOrWind) chance *= balance.fogWanderMultiplier;
 
             if (Random.value < chance)
             {
@@ -308,7 +308,7 @@ namespace Shal
         private Vector2 PanicVelocity()
         {
             Vector2 position = transform.position;
-            if (!Threats.TryGetNearest(position, balance.sheepPanicRadius, out Vector2 wolf))
+            if (!Threats.TryGetNearest(position, balance.sheepPanicWolfDistance, out Vector2 wolf))
             {
                 return Vector2.zero;
             }
@@ -387,7 +387,7 @@ namespace Shal
             }
 
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, balance.sheepPanicRadius);
+            Gizmos.DrawWireSphere(transform.position, balance.sheepPanicWolfDistance);
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(transform.position, balance.sheepFollowMin);
             Gizmos.DrawWireSphere(transform.position, balance.sheepFollowMax);
