@@ -31,11 +31,17 @@
 
 (пишите ниже)
 
+### 2026-12-09 · Роль 3 · Ұлықпан
+Задача: BalanceConfig со всеми числами из раздела «Баланс» GDD.
+Что просил у ИИ (Claude Code, Opus): дописать блоки Torch, Wolves, Sheep, Levels в конец BalanceConfig.cs, не меняя блоки Kasym и Cold роли 1.
+Что ИИ сделал не так: в коде ошибок не нашли. Числа мини-игр (MG_Ignite: 2,5 с, +8, −10/с) не добавляли — они в разделе «Мини-игры», а не «Баланс»; добавим вместе с IgniteGame.
+Решения: хромая овца — множитель 0,7 (3 × 0,7 = 2,1), а не отдельная скорость, чтобы совпадало с TASKS.md. Шанс Wander в долях (0,02 = 2%). Ассет BalanceConfig.asset руками не правили: новые поля берут значения по умолчанию из кода.
+
 ### 2026-12-08 · Роль 3 · Ұлықпан
 Задача: ObjectiveManager + LevelController (цели уровня, победа, поражение, переход на следующую сцену).
 Что просил у ИИ (Claude Code, Opus): по GDD написать скрипты в Scripts/Levels, не трогая общие файлы; проверить компиляцию в Unity.
-Что ИИ сделал не так: сначала склонировал проект внутрь чужого Unity-проекта (Pirate Bombs) — перенесли в отдельную папку UnityProjects\Shal. Пушить через встроенный в GitHub Desktop git не получилось (нет логина) — пушим через GitHub Desktop.
-Решения: BalanceConfig занят ролью 2, поэтому «2 погибшие овцы = поражение» пока поле sheepDeathsToLose на LevelController; перенести в BalanceConfig, когда файл освободится. В GameEvents нет события поражения — временно статическое LevelController.LevelLost(int level), попросили роль 1 добавить OnLevelFailed. OnLevelComplete вызывает LevelController (а не ObjectiveManager, как в таблице GDD): ObjectiveManager только сообщает «все цели выполнены», а номер уровня и следующую сцену знает LevelController. Касыма зона ObjectiveTrigger узнаёт по тегу Player — попросили роль 1 поставить тег на CH_Kasym. Цели идут одновременно, не по очереди; выполненная цель не откатывается.
+Что пошло не так: проект сначала оказался склонирован внутрь другого Unity-проекта (Pirate Bombs); ИИ перенёс работу в отдельный клон C:\Users\ulikp\Shal. Без Git for Windows не ставился пакет MCP for Unity и не работал push — установили Git. Ошибок компиляции в коде не было (проверено в Unity 6000.3.30f1).
+Решения: «2 погибшие овцы = поражение» сначала было полем на LevelController (BalanceConfig был занят ролью 2), потом перенесли в BalanceConfig.sheepDeathsToLose, а на LevelController осталась только галочка loseOnSheepDeaths (ставится в уровне 3). В GameEvents нет события поражения — временно статическое LevelController.LevelLost(int level), попросили роль 1 добавить OnLevelFailed. OnLevelComplete вызывает LevelController (а не ObjectiveManager, как в таблице GDD): ObjectiveManager только сообщает «все цели выполнены», а номер уровня и следующую сцену знает LevelController. Касыма зона ObjectiveTrigger узнаёт по тегу Player — попросили роль 1 поставить тег на CH_Kasym. Цели идут одновременно, не по очереди; выполненная цель не откатывается.
 
 ### 2026-12-08 · Роль 1 · Алмасбек
 Задача: спрайты Касыма (Idle и Walk), раздельные запреты управления в PlayerController.
