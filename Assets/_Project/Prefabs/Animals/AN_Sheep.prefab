@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 5886497415169492992}
   - component: {fileID: 426023932560186693}
   - component: {fileID: 4010959093018339894}
+  - component: {fileID: 6717434198593876275}
   m_Layer: 0
   m_Name: AN_Sheep
   m_TagString: Untagged
@@ -206,3 +207,17 @@ MonoBehaviour:
   isLame: 0
   leader: {fileID: 0}
   nameLabel: {fileID: 0}
+--- !u!114 &6717434198593876275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100872762315390172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eba46553daaba064c9afa9d4f53959ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.SheepMarkSpot
+  promptKey: LOC_Act_Mark
+  holdSeconds: 0
