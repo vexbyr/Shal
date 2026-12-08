@@ -53,6 +53,13 @@ namespace Shal
             set => player = value;
         }
 
+        // WolfPack ставит false: тогда волк атакует только по приказу стаи.
+        public bool AttackOnOwn
+        {
+            get => attackOnOwn;
+            set => attackOnOwn = value;
+        }
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
