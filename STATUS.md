@@ -49,13 +49,14 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** BalanceConfig со всеми числами из GDD — ветка feature/role3-levels
-**Меняю файлы/системы:** Data/Balance, Scripts/Levels
-**Занял общие файлы:** Data/Balance/BalanceConfig.cs — дописываю блоки Torch, Wolves, Sheep, Levels в конец
+**Сейчас:** —
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - нет
 
 **Сделано (новые сверху):**
+- 2026-12-09 · BalanceConfig: все числа из раздела «Баланс» GDD — блоки Torch, Wolves, Sheep, Levels (ветка feature/role3-levels, PR ждёт ревью) · Роль 2: волки — wolfRunSpeed, wolfLungeSpeed, wolfBiteDamage, wolfTelegraphTime, packAttackPause, wolfCircleRadiusMin/Max, wolfFearTorchRadius/FireRadius, wolfHealth; головня — torchSwings, torchSwingTime, wolfFleeTime, torchDamage; овцы — sheepSpeed, lameSpeedMultiplier (0,7), sheepLostDistance, sheepWanderChance (0,02 = 2%), lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance. Таймеры уровней — блок Levels. Блоки Kasym и Cold не менялись. BalanceConfig.cs свободен (свои числа дописывать в конец)
 - 2026-12-08 · ObjectiveManager + LevelController в Scripts/Levels, компилируется без ошибок (ветка feature/role3-levels, PR ещё не открыт) · Цель продвигать: `ObjectiveManager.AddProgress(id)` / `Complete(id)`; авто-цели сами считают OnSheepMarked, OnFireLit и предметы в инвентаре. Выполненная цель → `GameEvents.ObjectiveDone(id)`, все цели → `GameEvents.LevelComplete(level)` и загрузка следующей сцены. Роль 4: список целей — `ObjectiveManager.Objectives` (id, textKey LOC_, progress/required); поражение пока ловить через `LevelController.LevelLost`, кнопка «Попробовать снова» → `LevelController.Retry()`. Роль 2: перед гибелью жертвенной овцы вызвать `LevelController.MarkSacrificed(index)`. Общие файлы не менялись
 
 ---
