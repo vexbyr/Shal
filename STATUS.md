@@ -12,8 +12,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** UI_HUD (роль 1 берёт HUD) — ветка feature/role1-player
+**Меняю файлы/системы:** Scripts/UI (HUD), Prefabs/UI/UI_HUD, Test_Role1
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно
@@ -87,6 +87,7 @@
 - [x] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ) → сделано ролью 1: Prefabs/Characters/UI_TouchControls (ветка feature/role1-player), тебе делать не нужно
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 - [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
+- [ ] от роли 1: UI_HUD (сердечки, холод, инвентарь) делает роль 1 — не начинай его, нужны только иконки и шрифт
 
 **Сделано (новые сверху):**
 - —
