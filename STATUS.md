@@ -35,9 +35,9 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** SheepAgent (состояния овцы), потом FlockController — ветка feature/role2-ai
+**Сейчас:** пауза: SheepAgent ещё не начат (ТЗ готово), дальше FlockController
 **Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
-**Занял общие файлы:** Data/Balance/BalanceConfig.cs — добавляю блок Sheep в конец (роль 3: свои числа пишите ниже него)
+**Занял общие файлы:** —
 **Входящие запросы:**
 - нет
 
