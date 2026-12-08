@@ -12,15 +12,16 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** запросы ролей 2–3 (тег Player, OnLevelFailed, номер овцы, поклон) — ветка feature/role1-player
-**Меняю файлы/системы:** Scripts/Core, Scripts/Player, Prefabs/Characters, Animations/Characters
-**Занял общие файлы:** GameEvents.cs, GameData.cs (+ SheepRecord.cs), docs/GDD.md
+**Сейчас:** —
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы:**
-- [ ] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed)
-- [ ] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу)
-- [ ] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost)
+- [x] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed) → сделано иначе: подписки на ForgiveTombstone нет, вызови `GameEvents.KasymAction("Kneel")` в момент прощения; номер — новое событие `GameEvents.SheepNumbered(index, number)`, OnSheepMarked не менялся (GameEvents.cs, Scripts/Player/KasymActions.cs, ветка feature/role1-player)
+- [x] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу) → сделано: префаб Prefabs/Characters/CH_Kasym, ветка feature/role1-player
+- [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Тег Player на CH_Kasym, события OnLevelFailed, OnSheepNumbered, OnKasymAction, поклон Касыма (KasymActions + состояние Kneel), номер овцы в SheepRecord.number; проверено в Play (ветка feature/role1-player, PR не открыт; при слиянии с main конфликт только в DECISIONS.md — нужны обе записи) · Роль 3: `GameEvents.KasymAction("Kneel")` в момент прощения; `GameEvents.SheepNumbered(index, number)` после ввода номера в MarkSheepGame; `GameEvents.LevelFailed(level)` при поражении. Роль 2: номер для надписи на овце — из OnSheepNumbered, после смены уровня — из GameManager.Data.sheep (поле number, 0 = не задан). Роль 4: экран «Попробовать снова» — по OnLevelFailed (после того как роль 3 начнёт его вызывать). Кадры поклона: SPR_Kasym_Kneel.png 48×24 в Art/Characters → Shal → Import Kasym Sprites (пока клип пустой, 1 с). GameEvents.cs, GameData.cs, SheepRecord.cs, docs/GDD.md свободны
 - 2026-12-08 · Мёртвый Касым не нажимает «Действие»: PlayerInteractor получил отдельный флаг isDead (OnPlayerDied/OnPlayerRestored), подсказка прячется при смерти (в ветке feature/role1-player, коммит e272172) · Роля 2–3: ничего не менять, Interactable работает как раньше
 - 2026-12-08 · Касым со спрайтами и анимацией Idle/Walk (3 направления, влево — отражение); конец катсцены больше не оживляет мёртвого Касыма, а RestorePlayer не включает управление посреди катсцены (в ветке feature/role1-player, PR не открыт) · Роль 4: посмотреть и утвердить спрайты как эталон (Art/Characters; спорное — пятна на груди, узкий вид сбоку, разное лицо в idle и walk). Общие файлы не менялись
 - 2026-12-08 · Анимации Касыма готовы к спрайтам: AC_Kasym на CH_Kasym, 6 пустых клипов; после смерти Касым стоит, в катсцене урон не проходит (в ветке feature/role1-player; PR #4 уже слит, для этих коммитов нужен новый PR) · Спрайты: положить SPR_Kasym_Idle.png (64×72) и SPR_Kasym_Walk.png (96×72) в Art/Characters и нажать Shal → Import Kasym Sprites. `OnPlayerRestored` снова включает управление — роль 3: после смерти вызывать `GameEvents.RestorePlayer()`. Общие файлы не менялись
@@ -43,6 +44,7 @@
 **Входящие запросы:**
 - [x] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу → сделано в префабе AN_Sheep (ветка feature/role2-ai, PR); на уровнях 2–3 без мини-игры CanInteract() = false, можно не убирать
 - [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
+- [x] от роли 1 (ответ на «номер овцы негде хранить»): есть `OnSheepNumbered(index, number)` и SheepRecord.number (0 = не задан) — для надписи на овце бери номер оттуда (ветка feature/role1-player)
 
 **Сделано (новые сверху):**
 - 2026-12-09 · WolfPack: стая волков, атакует максимум один (проверено 51 с Play: 13 атак, атака в среднем раз в 3,9 с); SheepMarkSpot на префабе AN_Sheep (ветка feature/role2-ai, PR ждёт ревью) · Роль 3: волков уровня класть дочерними объектами в один объект с компонентом WolfPack (Balance, Player = CH_Kasym) — Player у волков тогда не нужен. Засада (уровень 2): у WolfPack снять Start Hunting **и** у каждого волка включить Start Lurking; начать охоту — `pack.Hunt()`. Касым без головни погибает от стаи за ~23 с, если стоит на месте — баланс посмотрим после CombatSystem (packAttackPause = 2,5 пока не трогаем). Общие файлы не менялись
