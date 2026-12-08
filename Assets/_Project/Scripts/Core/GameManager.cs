@@ -33,6 +33,7 @@ namespace Shal
         private void OnEnable()
         {
             GameEvents.OnSheepMarked += HandleSheepMarked;
+            GameEvents.OnSheepNumbered += HandleSheepNumbered;
             GameEvents.OnSheepDied += HandleSheepDied;
             GameEvents.OnLevelComplete += HandleLevelComplete;
         }
@@ -40,6 +41,7 @@ namespace Shal
         private void OnDisable()
         {
             GameEvents.OnSheepMarked -= HandleSheepMarked;
+            GameEvents.OnSheepNumbered -= HandleSheepNumbered;
             GameEvents.OnSheepDied -= HandleSheepDied;
             GameEvents.OnLevelComplete -= HandleLevelComplete;
         }
@@ -85,6 +87,8 @@ namespace Shal
         }
 
         private void HandleSheepMarked(int index, string sheepName) => Data.MarkSheep(index, sheepName);
+
+        private void HandleSheepNumbered(int index, int number) => Data.SetSheepNumber(index, number);
 
         private void HandleSheepDied(int index) => Data.KillSheep(index);
 
