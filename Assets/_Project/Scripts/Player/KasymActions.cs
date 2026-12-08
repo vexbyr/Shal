@@ -58,6 +58,7 @@ namespace Shal
 
             // Ждём столько, сколько длится клип: поменяют кадры — код менять не надо.
             yield return new WaitForSeconds(ClipLength(KneelClip));
+            yield return null; // ещё кадр: иначе последний кадр поклона успевает отразиться
 
             Finish();
         }
