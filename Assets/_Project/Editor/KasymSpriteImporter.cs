@@ -17,16 +17,19 @@ namespace Shal
 
         // Порядок строк на листе сверху вниз (GDD «Экспорт в Unity»).
         private static readonly string[] Directions = { "Down", "Up", "Side" };
+        // Поклон нарисован только лицом вниз: на листе одна строка.
+        private static readonly string[] DownOnly = { "Down" };
 
         [MenuItem("Shal/Import Kasym Sprites")]
         public static void Import()
         {
-            ImportSheet("Idle", 4, 4f);
-            ImportSheet("Walk", 6, 8f);
+            ImportSheet("Idle", 4, 4f, Directions);
+            ImportSheet("Walk", 6, 8f, Directions);
+            ImportSheet("Kneel", 3, 6f, DownOnly);
             AssetDatabase.SaveAssets();
         }
 
-        private static void ImportSheet(string action, int frames, float frameRate)
+        private static void ImportSheet(string action, int frames, float frameRate, string[] directions)
         {
             string path = ArtFolder + "SPR_Kasym_" + action + ".png";
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -40,26 +43,31 @@ namespace Shal
 
             // Размер самой картинки, а не импортированной текстуры (та может быть уменьшена).
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
-            if (width != frames * FrameWidth || height != Directions.Length * FrameHeight)
+            if (width != frames * FrameWidth || height != directions.Length * FrameHeight)
             {
                 Debug.LogWarning("Касым: " + path + " имеет размер " + width + "×" + height +
-                    ", а нужен " + frames * FrameWidth + "×" + Directions.Length * FrameHeight +
-                    " (" + frames + " кадров в строке, 3 строки). Клипы " + action + " не менялись.");
+                    ", а нужен " + frames * FrameWidth + "×" + directions.Length * FrameHeight +
+                    " (кадров в строке: " + frames + ", строк: " + directions.Length +
+                    "). Клипы " + action + " не менялись.");
                 return;
             }
 
-            Slice(importer, "SPR_Kasym_" + action, frames);
+            Slice(importer, "SPR_Kasym_" + action, frames, directions);
 
             Dictionary<string, Sprite> sprites = AssetDatabase.LoadAllAssetsAtPath(path)
                 .OfType<Sprite>()
                 .ToDictionary(s => s.name);
 
-            foreach (string direction in Directions)
+            foreach (string direction in directions)
             {
-                FillClip(action, direction, frames, frameRate, sprites);
+                // Если направление одно, в имени клипа его нет: ANM_Kasym_Kneel.
+                string clipName = "ANM_Kasym_" + action + (directions.Length > 1 ? "_" + direction : "");
+                string spriteName = "SPR_Kasym_" + action + "_" + direction + "_";
+                FillClip(clipName, spriteName, frames, frameRate, sprites);
             }
 
-            Debug.Log("Касым: " + action + " готов — по " + frames + " кадров на Down, Up, Side.");
+            Debug.Log("Касым: " + action + " готов — по " + frames + " кадров на " +
+                string.Join(", ", directions) + ".");
         }
 
         private static void ApplyImportSettings(TextureImporter importer)
@@ -76,7 +84,7 @@ namespace Shal
         }
 
         // Режет лист сеткой 16×24, имена кадров: SPR_Kasym_Walk_Down_0 и т.д.
-        private static void Slice(TextureImporter importer, string sheetName, int frames)
+        private static void Slice(TextureImporter importer, string sheetName, int frames, string[] directions)
         {
             var factory = new SpriteDataProviderFactories();
             factory.Init();
@@ -89,13 +97,13 @@ namespace Shal
                 .ToDictionary(g => g.Key, g => g.First().spriteID);
 
             var rects = new List<SpriteRect>();
-            for (int row = 0; row < Directions.Length; row++)
+            for (int row = 0; row < directions.Length; row++)
             {
                 for (int column = 0; column < frames; column++)
                 {
-                    string name = sheetName + "_" + Directions[row] + "_" + column;
+                    string name = sheetName + "_" + directions[row] + "_" + column;
                     // В Unity координата y идёт снизу вверх, поэтому верхняя строка — самая высокая.
-                    int y = (Directions.Length - 1 - row) * FrameHeight;
+                    int y = (directions.Length - 1 - row) * FrameHeight;
 
                     rects.Add(new SpriteRect
                     {
@@ -116,10 +124,10 @@ namespace Shal
         }
 
         // Клип — это список «в момент времени показать этот спрайт».
-        private static void FillClip(string action, string direction, int frames, float frameRate,
+        private static void FillClip(string clipName, string spriteName, int frames, float frameRate,
             Dictionary<string, Sprite> sprites)
         {
-            string clipPath = AnimFolder + "ANM_Kasym_" + action + "_" + direction + ".anim";
+            string clipPath = AnimFolder + clipName + ".anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
             if (clip == null)
             {
@@ -133,7 +141,7 @@ namespace Shal
                 keys[i] = new ObjectReferenceKeyframe
                 {
                     time = i / frameRate,
-                    value = sprites["SPR_Kasym_" + action + "_" + direction + "_" + i]
+                    value = sprites[spriteName + i]
                 };
             }
 

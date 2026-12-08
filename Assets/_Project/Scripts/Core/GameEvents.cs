@@ -15,12 +15,14 @@ namespace Shal
         public static event Action<int> OnSheepDied;
         public static event Action<int> OnSheepLost;
         public static event Action<int> OnSheepReturned;
+        public static event Action<int, int> OnSheepNumbered; // индекс овцы, номер 1–99
 
         // Касым
         public static event Action<int> OnPlayerDamaged;
         public static event Action OnPlayerDied;
         public static event Action<float> OnColdChanged;
         public static event Action OnPlayerRestored; // здоровье и холод сброшены (чекпоинт)
+        public static event Action<string> OnKasymAction; // разовая анимация: "Kneel"
 
         // Погода: от неё зависит, как быстро растёт холод
         public static event Action<WeatherType> OnWeatherChanged;
@@ -37,6 +39,7 @@ namespace Shal
         // Уровни и огонь
         public static event Action<string> OnObjectiveDone;
         public static event Action<int> OnLevelComplete;
+        public static event Action<int> OnLevelFailed;
         public static event Action<Vector2> OnFireLit;
 
         // Катсцены, облачка, язык
@@ -51,10 +54,12 @@ namespace Shal
         public static void SheepDied(int index) => OnSheepDied?.Invoke(index);
         public static void SheepLost(int index) => OnSheepLost?.Invoke(index);
         public static void SheepReturned(int index) => OnSheepReturned?.Invoke(index);
+        public static void SheepNumbered(int index, int number) => OnSheepNumbered?.Invoke(index, number);
 
         public static void PlayerDamaged(int hp) => OnPlayerDamaged?.Invoke(hp);
         public static void PlayerDied() => OnPlayerDied?.Invoke();
         public static void ColdChanged(float value) => OnColdChanged?.Invoke(value);
+        public static void KasymAction(string action) => OnKasymAction?.Invoke(action);
         // Вызывают уровни (роль 3) или катсцена CS_03 (роль 4).
         public static void WeatherChanged(WeatherType weather) => OnWeatherChanged?.Invoke(weather);
 
@@ -93,6 +98,7 @@ namespace Shal
 
         public static void ObjectiveDone(string id) => OnObjectiveDone?.Invoke(id);
         public static void LevelComplete(int level) => OnLevelComplete?.Invoke(level);
+        public static void LevelFailed(int level) => OnLevelFailed?.Invoke(level);
         public static void FireLit(Vector2 position) => OnFireLit?.Invoke(position);
 
         public static void CutsceneStart(string cutsceneId) => OnCutsceneStart?.Invoke(cutsceneId);

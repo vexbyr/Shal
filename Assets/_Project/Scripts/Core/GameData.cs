@@ -16,6 +16,11 @@ namespace Shal
             GetOrAddSheep(index).name = name;
         }
 
+        public void SetSheepNumber(int index, int number)
+        {
+            GetOrAddSheep(index).number = number;
+        }
+
         public void KillSheep(int index)
         {
             GetOrAddSheep(index).isAlive = false;
