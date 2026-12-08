@@ -59,6 +59,12 @@ namespace Shal
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
             hitbox = GetComponent<Collider2D>();
+            // Волк проходит сквозь овец и Касыма: иначе овцы вокруг Касыма
+            // останавливают рывок и укус никогда не достаёт.
+            if (hitbox != null)
+            {
+                hitbox.isTrigger = true;
+            }
 
             if (body == null)
             {
@@ -277,18 +283,9 @@ namespace Shal
             }
         }
 
-        // Достал, если близко или уже ткнулся в цель коллайдером:
-        // два круглых тела не дают центрам подойти ближе суммы радиусов.
-        private bool ReachedTarget()
-        {
-            if (Vector2.Distance(transform.position, target.position) <= BiteRange)
-            {
-                return true;
-            }
-
-            Collider2D other = target.GetComponent<Collider2D>();
-            return hitbox != null && other != null && hitbox.IsTouching(other);
-        }
+        // Достал, если подлетел к цели ближе BiteRange.
+        private bool ReachedTarget() =>
+            Vector2.Distance(transform.position, target.position) <= BiteRange;
 
         private void Bite()
         {
