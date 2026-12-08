@@ -63,5 +63,14 @@ namespace Shal
         public float sorrowDuration = 15f;     // после жертвы Касым идёт медленно, с
         public int sheepDeathsToLose = 2;      // уровень 3: столько погибших овец = поражение
         public float wolfJumpDelay = 30f;      // уровень 4: первый прыжок волка после поджига, с
+
+        [Header("Sheep AI (роль 2)")]
+        public float sheepFollowMin = 1f;          // ближе к Касыму овца стоит
+        public float sheepFollowMax = 2f;          // дальше — идёт на полной скорости
+        public float sheepGrazeDelay = 3f;         // Касым стоит столько секунд — овцы пасутся
+        public float sheepNameShowDistance = 2f;   // имя над овцой видно ближе этого
+        public float sheepWanderSpeedFactor = 0.5f; // в Wander и в загоне овца идёт вдвое медленнее
+        public float sheepReturnDistance = 1.5f;   // Касым подошёл ближе — отставшая возвращается
+        public float sheepSeparation = 0.6f;       // овцы не подходят друг к другу ближе этого
     }
 }
