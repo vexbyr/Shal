@@ -16,7 +16,8 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
-- нет
+- [ ] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу)
+- [ ] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost)
 
 **Сделано (новые сверху):**
 - 2026-12-08 · Мёртвый Касым не нажимает «Действие»: PlayerInteractor получил отдельный флаг isDead (OnPlayerDied/OnPlayerRestored), подсказка прячется при смерти (в ветке feature/role1-player, коммит e272172) · Роля 2–3: ничего не менять, Interactable работает как раньше
@@ -35,9 +36,9 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** пауза: SheepAgent ещё не начат (ТЗ готово), дальше FlockController
+**Сейчас:** SheepAgent (состояния овцы), потом FlockController — ветка feature/role2-ai
 **Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
-**Занял общие файлы:** —
+**Занял общие файлы:** Data/Balance/BalanceConfig.cs — добавляю блок Sheep в конец (роль 3: свои числа пишите ниже него)
 **Входящие запросы:**
 - нет
 
@@ -55,7 +56,8 @@
 - нет
 
 **Сделано (новые сверху):**
-- —
+- 2026-12-09 · BalanceConfig: все числа из раздела «Баланс» GDD — блоки Torch, Wolves, Sheep, Levels (ветка feature/role3-levels, PR ждёт ревью) · Роль 2: волки — wolfRunSpeed, wolfLungeSpeed, wolfBiteDamage, wolfTelegraphTime, packAttackPause, wolfCircleRadiusMin/Max, wolfFearTorchRadius/FireRadius, wolfHealth; головня — torchSwings, torchSwingTime, wolfFleeTime, torchDamage; овцы — sheepSpeed, lameSpeedMultiplier (0,7), sheepLostDistance, sheepWanderChance (0,02 = 2%), lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance. Таймеры уровней — блок Levels. Блоки Kasym и Cold не менялись. BalanceConfig.cs свободен (свои числа дописывать в конец)
+- 2026-12-08 · ObjectiveManager + LevelController в Scripts/Levels, компилируется без ошибок (ветка feature/role3-levels, PR ещё не открыт) · Цель продвигать: `ObjectiveManager.AddProgress(id)` / `Complete(id)`; авто-цели сами считают OnSheepMarked, OnFireLit и предметы в инвентаре. Выполненная цель → `GameEvents.ObjectiveDone(id)`, все цели → `GameEvents.LevelComplete(level)` и загрузка следующей сцены. Роль 4: список целей — `ObjectiveManager.Objectives` (id, textKey LOC_, progress/required); поражение пока ловить через `LevelController.LevelLost`, кнопка «Попробовать снова» → `LevelController.Retry()`. Роль 2: перед гибелью жертвенной овцы вызвать `LevelController.MarkSacrificed(index)`. Общие файлы не менялись
 
 ---
 
