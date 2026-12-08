@@ -51,6 +51,40 @@ namespace Shal
         {
             // Погоду задаём в Start, а не раньше: так ColdSystem уже подписан.
             GameEvents.WeatherChanged(startWeather);
+            MovePlayerToSavedCheckpoint();
+        }
+
+        // После «Попробовать снова» Касым появляется у последнего чекпоинта этого уровня.
+        // Если чекпоинт из другого уровня или его нет — Касым стоит там, где его поставили в сцене.
+        private void MovePlayerToSavedCheckpoint()
+        {
+            string savedId = GameManager.Instance != null ? GameManager.Instance.Data.checkpointId : "";
+            if (string.IsNullOrEmpty(savedId))
+            {
+                return;
+            }
+
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player == null)
+            {
+                return;
+            }
+
+            foreach (Checkpoint checkpoint in FindObjectsByType<Checkpoint>(FindObjectsSortMode.None))
+            {
+                if (checkpoint.Id != savedId)
+                {
+                    continue;
+                }
+
+                Vector2 position = checkpoint.transform.position;
+                if (player.TryGetComponent(out Rigidbody2D body))
+                {
+                    body.position = position;
+                }
+                player.transform.position = position;
+                return;
+            }
         }
 
         // Хромая овца из уровня 3 не считается погибшей.
@@ -66,6 +100,13 @@ namespace Shal
             IsFinished = true;
 
             GameEvents.LevelComplete(levelNumber);
+
+            // GameManager уже открыл следующий уровень; чекпоинт нового уровня ещё не пройден.
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.Data.checkpointId = "";
+                SaveSystem.SaveGame(GameManager.Instance.Data);
+            }
 
             if (!string.IsNullOrEmpty(nextScene) && GameManager.Instance != null)
             {
@@ -85,12 +126,17 @@ namespace Shal
             LevelLost?.Invoke(levelNumber);
         }
 
-        // Кнопка «Попробовать снова»: уровень заново, Касым здоров.
-        // Позже здесь будет загрузка чекпоинта (SaveSystem).
+        // Кнопки «Попробовать снова» и «С чекпоинта»: вернуть данные на момент
+        // последнего чекпоинта (живые овцы и т.д.) и загрузить уровень заново.
+        // Касым в новой сцене снова здоров и появится у чекпоинта (см. Start).
         public void Retry()
         {
             if (GameManager.Instance != null && !string.IsNullOrEmpty(GameManager.Instance.CurrentScene))
             {
+                if (SaveSystem.HasSave)
+                {
+                    GameManager.Instance.Data = SaveSystem.LoadGame();
+                }
                 GameManager.Instance.LoadScene(GameManager.Instance.CurrentScene);
             }
             else
