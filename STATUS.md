@@ -12,9 +12,9 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** запросы ролей 2–3 (тег Player, OnLevelFailed, номер овцы, поклон) — ветка feature/role1-player
+**Меняю файлы/системы:** Scripts/Core, Scripts/Player, Prefabs/Characters, Animations/Characters
+**Занял общие файлы:** GameEvents.cs, GameData.cs (+ SheepRecord.cs), docs/GDD.md
 **Входящие запросы:**
 - [ ] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed)
 - [ ] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу)
@@ -37,8 +37,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** WolfPack (атакует не больше одного волка) + SheepMarkSpot на AN_Sheep — ветка feature/role2-ai
+**Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу
