@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Playables;
 
 namespace Shal
 {
@@ -13,6 +14,8 @@ namespace Shal
         [SerializeField] private WeatherType startWeather = WeatherType.Calm;
         [SerializeField] private ObjectiveManager objectives;
         [SerializeField] private BalanceConfig balance;
+        // Катсцена после победы (например CS_05_Sleep, префаб роли 4). Пусто — сразу следующий уровень.
+        [SerializeField] private PlayableDirector endCutscene;
 
         [Header("Поражение")]
         // Галочка только в уровне 3: там balance.sheepDeathsToLose погибших овец = поражение.
@@ -108,6 +111,26 @@ namespace Shal
                 SaveSystem.SaveGame(GameManager.Instance.Data);
             }
 
+            if (endCutscene != null)
+            {
+                // Следующий уровень — когда катсцена доиграет (или её пропустят).
+                endCutscene.stopped += HandleEndCutsceneStopped;
+                endCutscene.Play();
+            }
+            else
+            {
+                LoadNextScene();
+            }
+        }
+
+        private void HandleEndCutsceneStopped(PlayableDirector director)
+        {
+            director.stopped -= HandleEndCutsceneStopped;
+            LoadNextScene();
+        }
+
+        private void LoadNextScene()
+        {
             if (!string.IsNullOrEmpty(nextScene) && GameManager.Instance != null)
             {
                 GameManager.Instance.LoadScene(nextScene);

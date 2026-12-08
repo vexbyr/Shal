@@ -4,11 +4,15 @@ namespace Shal
 {
     // ТОЛЬКО ДЛЯ ПРОВЕРКИ в Test_Role3: временные кнопки вместо окон роли 4.
     // Нажми Play — слева панель MG_Spark, справа панель MG_MarkSheep.
-    // В настоящие сцены SCN_* не ставить: там будут окна UI_MG_Spark и UI_NameSheep.
+    // В сцене уровня — только с fakeInventory = false и пока нет окон роли 4 (UI_MG_Spark, UI_NameSheep).
+    // Пустая ссылка на мини-игру — её панель не рисуется.
     public class MiniGameTester : MonoBehaviour
     {
         [SerializeField] private SparkGame spark;
         [SerializeField] private MarkSheepGame markSheep;
+        // true — притворяемся, что предметы есть (тестовая сцена без инвентаря).
+        // false — настоящий инвентарь Касыма (сцена уровня).
+        [SerializeField] private bool fakeInventory = true;
 
         // Инвентаря (роль 1) в тестовой сцене нет — притворяемся, что предметы есть.
         private bool hasPaint = true;
@@ -21,10 +25,16 @@ namespace Shal
 
         private void OnEnable()
         {
-            GameEvents.ItemCountRequest = FakeItemCount;
+            if (fakeInventory)
+            {
+                GameEvents.ItemCountRequest = FakeItemCount;
+            }
             GameEvents.OnFireLit += HandleFireLit;
             GameEvents.OnSheepMarked += HandleSheepMarked;
-            spark.OnFail += HandleSparkFail;
+            if (spark != null)
+            {
+                spark.OnFail += HandleSparkFail;
+            }
         }
 
         private void OnDisable()
@@ -35,7 +45,10 @@ namespace Shal
             }
             GameEvents.OnFireLit -= HandleFireLit;
             GameEvents.OnSheepMarked -= HandleSheepMarked;
-            spark.OnFail -= HandleSparkFail;
+            if (spark != null)
+            {
+                spark.OnFail -= HandleSparkFail;
+            }
         }
 
         private int FakeItemCount(string itemId)
@@ -64,15 +77,32 @@ namespace Shal
             float scale = Screen.width / 960f;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
-            GUI.Label(new Rect(20, 10, 920, 30), message);
-            DrawSparkPanel(new Rect(20, 50, 440, 470));
-            DrawMarkPanel(new Rect(500, 50, 440, 470));
+            // В сцене уровня (без подмены инвентаря) панель видна, только пока мини-игра открыта:
+            // открывает её сам уровень — место костра или овца.
+            bool sparkVisible = spark != null && (fakeInventory || spark.IsOpen);
+            bool markVisible = markSheep != null && (fakeInventory || markSheep.IsOpen);
+
+            if (fakeInventory || sparkVisible || markVisible)
+            {
+                GUI.Label(new Rect(20, 10, 920, 30), message);
+            }
+            if (sparkVisible)
+            {
+                DrawSparkPanel(new Rect(20, 50, 440, 470));
+            }
+            if (markVisible)
+            {
+                DrawMarkPanel(new Rect(500, 50, 440, 470));
+            }
         }
 
         private void DrawSparkPanel(Rect area)
         {
             GUILayout.BeginArea(area, "MG_Spark (искра)", GUI.skin.window);
-            hasKnifeAndFlint = GUILayout.Toggle(hasKnifeAndFlint, " Есть нож и кремень");
+            if (fakeInventory)
+            {
+                hasKnifeAndFlint = GUILayout.Toggle(hasKnifeAndFlint, " Есть нож и кремень");
+            }
 
             if (!spark.IsOpen)
             {
@@ -109,7 +139,10 @@ namespace Shal
         private void DrawMarkPanel(Rect area)
         {
             GUILayout.BeginArea(area, "MG_MarkSheep (метка овцы)", GUI.skin.window);
-            hasPaint = GUILayout.Toggle(hasPaint, " Есть ведро краски");
+            if (fakeInventory)
+            {
+                hasPaint = GUILayout.Toggle(hasPaint, " Есть ведро краски");
+            }
 
             if (!markSheep.IsOpen)
             {
