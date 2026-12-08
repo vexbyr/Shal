@@ -16,6 +16,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed)
 - [ ] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу)
 - [ ] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost)
 
@@ -40,6 +41,7 @@
 **Меняю файлы/системы:** Scripts/Animals, Test_Role2
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу
 - [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
 
 **Сделано (новые сверху):**
@@ -49,13 +51,14 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** мини-игры MiniGameBase, MarkSheepGame (MG_MarkSheep), SparkGame (MG_Spark), надгробие (MG_Forgive) — ветка feature/role3-levels; сборка APK/AAB на паузе — ждёт keystore
-**Меняю файлы/системы:** Scripts/MiniGames
-**Занял общие файлы:** Data/Balance/BalanceConfig.cs — новый блок MiniGames в конце (ProjectSettings освободил)
+**Сейчас:** пауза: сборка APK/AAB ждёт keystore; дальше — сцены SCN_*
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
 
 **Сделано (новые сверху):**
+- 2026-12-09 — мини-игры (ветка feature/role3-levels, PR скоро): `MiniGameBase` (Open/Close, события Opened, Closed, OnSuccess, OnFail; игра на паузе), `MarkSheepGame` (OpenFor(index), RandomName(), Submit(номер, имя) → GameEvents.SheepMarked), `SheepMarkSpot` (ставится на овцу), `SparkGame` (MarkerPosition, ZoneStart/ZoneEnd, Hits, Tap(); 3 попадания → GameEvents.FireLit), `FirePlace` (6 палок → MG_Spark), `ForgiveTombstone` (удержание 2 с, событие ForgiveTombstone.Forgiven). В BalanceConfig новый блок «Mini-games». Там же Editor-меню Shal/Build и Android-настройки (Landscape, com.shalgame.shal).
 - 2026-12-09 · Checkpoint + SaveSystem в Scripts/Levels: сохранение в PlayerPrefs (JSON), битое сохранение → игра с нуля и предупреждение в лог; «Попробовать снова» возвращает к последнему чекпоинту (ветка feature/role3-levels, тот же PR) · Роль 4: настройки — `SaveSystem.LoadSettings()` → SettingsData (musicVolume, sfxVolume 0..1, language kz/ru/en, vibration, buttonScale), после изменения `SaveSystem.SaveSettings(settings)`; «Продолжить» в меню — показывать, если `SaveSystem.HasSave`, уровень — `GameManager.Instance.Data.unlockedLevel`; «Новая игра» — `SaveSystem.DeleteGame()`; «С чекпоинта» и «Попробовать снова» — `LevelController.Retry()`. Роль 1: GameManager и GameData не менялись, прохождение подгружается в GameManager.Data само при запуске. Чекпоинт тоже узнаёт Касыма по тегу Player (запрос выше). Общие файлы не менялись
 - 2026-12-09 · BalanceConfig: все числа из раздела «Баланс» GDD — блоки Torch, Wolves, Sheep, Levels (ветка feature/role3-levels, PR ждёт ревью) · Роль 2: волки — wolfRunSpeed, wolfLungeSpeed, wolfBiteDamage, wolfTelegraphTime, packAttackPause, wolfCircleRadiusMin/Max, wolfFearTorchRadius/FireRadius, wolfHealth; головня — torchSwings, torchSwingTime, wolfFleeTime, torchDamage; овцы — sheepSpeed, lameSpeedMultiplier (0,7), sheepLostDistance, sheepWanderChance (0,02 = 2%), lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance. Таймеры уровней — блок Levels. Блоки Kasym и Cold не менялись. BalanceConfig.cs свободен (свои числа дописывать в конец)
 - 2026-12-08 · ObjectiveManager + LevelController в Scripts/Levels, компилируется без ошибок (ветка feature/role3-levels, PR ещё не открыт) · Цель продвигать: `ObjectiveManager.AddProgress(id)` / `Complete(id)`; авто-цели сами считают OnSheepMarked, OnFireLit и предметы в инвентаре. Выполненная цель → `GameEvents.ObjectiveDone(id)`, все цели → `GameEvents.LevelComplete(level)` и загрузка следующей сцены. Роль 4: список целей — `ObjectiveManager.Objectives` (id, textKey LOC_, progress/required); поражение пока ловить через `LevelController.LevelLost`, кнопка «Попробовать снова» → `LevelController.Retry()`. Роль 2: перед гибелью жертвенной овцы вызвать `LevelController.MarkSacrificed(index)`. Общие файлы не менялись
@@ -68,6 +71,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
 - [ ] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ)
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 - [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
