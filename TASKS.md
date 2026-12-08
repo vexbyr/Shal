@@ -24,9 +24,9 @@
 
 ## Роль 2 — Enemies + AI
 
-- [ ] `SheepAgent`: состояния Follow, Graze, Wander, Panic, Enclosed, Dead; имя и номер над головой (Животные)
-- [ ] `FlockController`: отара следует за Касымом, учёт отставших → `OnSheepLost/OnSheepReturned`
-- [ ] Хромая овца (`isLame`): скорость ×0,7, Wander ×2
+- [ ] `SheepAgent`: состояния Follow, Graze, Wander, Panic, Enclosed, Dead; имя и номер над головой (Животные) — состояния в main (PR #8), осталась надпись над головой (ждём шрифт с казахскими буквами от роли 4)
+- [x] `FlockController`: отара следует за Касымом, учёт отставших → `OnSheepLost/OnSheepReturned`
+- [x] Хромая овца (`isLame`): скорость ×0,7, Wander ×2
 - [ ] `FireSource`: тепло, Light2D, граница для волков
 - [ ] `WolfAI`: Lurk, Circle, Telegraph (красный контур 0,6 с), Lunge, Bite, Flee, Dead
 - [ ] `WolfPack`: 2–4 волка, атакует не больше одного
@@ -39,7 +39,7 @@
 - [x] `BalanceConfig` со всеми числами из раздела «Баланс»
 - [x] `ObjectiveManager` + `LevelController`: цели уровня, победа и поражение, переход между уровнями
 - [x] `Checkpoint` + `SaveSystem` (PlayerPrefs, JSON): уровень, чекпоинт, овцы, настройки; битый файл → начать заново без падения
-- [ ] `MiniGameBase` + `MarkSheepGame` (MG_MarkSheep), `SparkGame` (MG_Spark), удержание у надгробия (MG_Forgive)
+- [x] `MiniGameBase` + `MarkSheepGame` (MG_MarkSheep), `SparkGame` (MG_Spark), удержание у надгробия (MG_Forgive)
 - [ ] Каждый день: слить готовые PR после ревью, расставить в сценах префабы других ролей (запросы в своей секции STATUS.md)
 - [ ] Сцена `SCN_L2_Mazar` целиком (6–7 дек)
 - [ ] Сцены `SCN_L1_Aul` и `SCN_L3_Revenge` (жертва хромой овцы, шкала «Опасность»)

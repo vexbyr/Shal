@@ -37,8 +37,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** WolfAI (Lurk, Circle, Telegraph, Lunge, Bite, Flee, Dead) — ветка feature/role2-ai
+**Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу
@@ -52,8 +52,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** пауза: сборка APK/AAB ждёт keystore; дальше — сцены SCN_*
-**Меняю файлы/системы:** —
+**Сейчас:** сцена SCN_L2_Mazar (цели уровня, палки, загон для овец, костёр, сумерки) — ветка feature/role3-levels; сборка ждёт keystore
+**Меняю файлы/системы:** Scenes/SCN_L2_Mazar, Scripts/Levels, Prefabs/Props
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
