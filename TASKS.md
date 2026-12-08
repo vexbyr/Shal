@@ -36,9 +36,9 @@
 
 ## Роль 3 — Levels + balance + saves
 
-- [ ] `BalanceConfig` со всеми числами из раздела «Баланс»
-- [ ] `ObjectiveManager` + `LevelController`: цели уровня, победа и поражение, переход между уровнями
-- [ ] `Checkpoint` + `SaveSystem` (PlayerPrefs, JSON): уровень, чекпоинт, овцы, настройки; битый файл → начать заново без падения
+- [x] `BalanceConfig` со всеми числами из раздела «Баланс»
+- [x] `ObjectiveManager` + `LevelController`: цели уровня, победа и поражение, переход между уровнями
+- [x] `Checkpoint` + `SaveSystem` (PlayerPrefs, JSON): уровень, чекпоинт, овцы, настройки; битый файл → начать заново без падения
 - [ ] `MiniGameBase` + `MarkSheepGame` (MG_MarkSheep), `SparkGame` (MG_Spark), удержание у надгробия (MG_Forgive)
 - [ ] Каждый день: слить готовые PR после ревью, расставить в сценах префабы других ролей (запросы в своей секции STATUS.md)
 - [ ] Сцена `SCN_L2_Mazar` целиком (6–7 дек)
