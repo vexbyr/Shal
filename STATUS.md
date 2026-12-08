@@ -16,7 +16,8 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
-- нет
+- [ ] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу)
+- [ ] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost)
 
 **Сделано (новые сверху):**
 - 2026-12-08 · Мёртвый Касым не нажимает «Действие»: PlayerInteractor получил отдельный флаг isDead (OnPlayerDied/OnPlayerRestored), подсказка прячется при смерти (в ветке feature/role1-player, коммит e272172) · Роля 2–3: ничего не менять, Interactable работает как раньше
@@ -48,14 +49,14 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** BalanceConfig со всеми числами из GDD — ветка feature/role3-levels
+**Меняю файлы/системы:** Data/Balance, Scripts/Levels
+**Занял общие файлы:** Data/Balance/BalanceConfig.cs — дописываю блоки Torch, Wolves, Sheep, Levels в конец
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - нет
 
 **Сделано (новые сверху):**
-- —
+- 2026-12-08 · ObjectiveManager + LevelController в Scripts/Levels, компилируется без ошибок (ветка feature/role3-levels, PR ещё не открыт) · Цель продвигать: `ObjectiveManager.AddProgress(id)` / `Complete(id)`; авто-цели сами считают OnSheepMarked, OnFireLit и предметы в инвентаре. Выполненная цель → `GameEvents.ObjectiveDone(id)`, все цели → `GameEvents.LevelComplete(level)` и загрузка следующей сцены. Роль 4: список целей — `ObjectiveManager.Objectives` (id, textKey LOC_, progress/required); поражение пока ловить через `LevelController.LevelLost`, кнопка «Попробовать снова» → `LevelController.Retry()`. Роль 2: перед гибелью жертвенной овцы вызвать `LevelController.MarkSacrificed(index)`. Общие файлы не менялись
 
 ---
 
