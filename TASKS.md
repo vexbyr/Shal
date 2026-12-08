@@ -27,10 +27,10 @@
 - [ ] `SheepAgent`: состояния Follow, Graze, Wander, Panic, Enclosed, Dead; имя и номер над головой (Животные) — состояния в main (PR #8), осталась надпись над головой (ждём шрифт с казахскими буквами от роли 4)
 - [x] `FlockController`: отара следует за Касымом, учёт отставших → `OnSheepLost/OnSheepReturned`
 - [x] Хромая овца (`isLame`): скорость ×0,7, Wander ×2
-- [ ] `FireSource`: тепло, Light2D, граница для волков
+- [x] `FireSource`: тепло, Light2D, граница для волков
 - [x] `WolfAI`: Lurk, Circle, Telegraph (красный контур 0,6 с), Lunge, Bite, Flee, Dead
 - [x] `WolfPack`: 2–4 волка, атакует не больше одного
-- [ ] `CombatSystem`: взмах головнёй (3 взмаха, Flee 3 с), уклон
+- [x] `CombatSystem`: взмах головнёй (3 взмаха, Flee 3 с), уклон
 - [ ] Проверка 30+ FPS на телефоне, Profiler-скриншот
 - [ ] (уровень 4) бой 1×1: полоски здоровья, урон головни 1
 
