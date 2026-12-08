@@ -31,6 +31,12 @@
 
 (пишите ниже)
 
+### 2026-12-08 · Роль 3 · Ұлықпан
+Задача: ObjectiveManager + LevelController (цели уровня, победа, поражение, переход на следующую сцену).
+Что просил у ИИ (Claude Code, Opus): по GDD написать скрипты в Scripts/Levels, не трогая общие файлы; проверить компиляцию в Unity.
+Что ИИ сделал не так: сначала склонировал проект внутрь чужого Unity-проекта (Pirate Bombs) — перенесли в отдельную папку UnityProjects\Shal. Пушить через встроенный в GitHub Desktop git не получилось (нет логина) — пушим через GitHub Desktop.
+Решения: BalanceConfig занят ролью 2, поэтому «2 погибшие овцы = поражение» пока поле sheepDeathsToLose на LevelController; перенести в BalanceConfig, когда файл освободится. В GameEvents нет события поражения — временно статическое LevelController.LevelLost(int level), попросили роль 1 добавить OnLevelFailed. OnLevelComplete вызывает LevelController (а не ObjectiveManager, как в таблице GDD): ObjectiveManager только сообщает «все цели выполнены», а номер уровня и следующую сцену знает LevelController. Касыма зона ObjectiveTrigger узнаёт по тегу Player — попросили роль 1 поставить тег на CH_Kasym. Цели идут одновременно, не по очереди; выполненная цель не откатывается.
+
 ### 2026-12-08 · Роль 1 · Алмасбек
 Задача: спрайты Касыма (Idle и Walk), раздельные запреты управления в PlayerController.
 Что просил у ИИ: сгенерировать Касыма в PixelLab (через MCP) по промпту CH_Kasym из GDD — idle и walk, 3 направления; затем по ТЗ подключить листы, поправить PlayerController и проверить в Play через UnityMCP.
