@@ -12,8 +12,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** поклон Касыма (кадры, всегда лицом к камере) — ветка feature/role1-player
-**Меняю файлы/системы:** Art/Characters, Animations/Characters, Scripts/Player
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed) → сделано иначе: подписки на ForgiveTombstone нет, вызови `GameEvents.KasymAction("Kneel")` в момент прощения; номер — новое событие `GameEvents.SheepNumbered(index, number)`, OnSheepMarked не менялся (GameEvents.cs, Scripts/Player/KasymActions.cs, ветка feature/role1-player)
@@ -21,6 +21,7 @@
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Поклон Касыма с кадрами (SPR_Kasym_Kneel, 3 кадра, 0,5 с), всегда лицом к камере; main влит в ветку, конфликт в DECISIONS.md решён (ветка feature/role1-player, PR не открыт) · Роль 3: в момент прощения вызвать `GameEvents.KasymAction("Kneel")`. Роль 4: посмотреть кадры поклона (в 3-м не видно лица, 1-й мало отличается от Idle). Общие файлы не менялись
 - 2026-12-09 · Тег Player на CH_Kasym, события OnLevelFailed, OnSheepNumbered, OnKasymAction, поклон Касыма (KasymActions + состояние Kneel), номер овцы в SheepRecord.number; проверено в Play (ветка feature/role1-player, PR не открыт; при слиянии с main конфликт только в DECISIONS.md — нужны обе записи) · Роль 3: `GameEvents.KasymAction("Kneel")` в момент прощения; `GameEvents.SheepNumbered(index, number)` после ввода номера в MarkSheepGame; `GameEvents.LevelFailed(level)` при поражении. Роль 2: номер для надписи на овце — из OnSheepNumbered, после смены уровня — из GameManager.Data.sheep (поле number, 0 = не задан). Роль 4: экран «Попробовать снова» — по OnLevelFailed (после того как роль 3 начнёт его вызывать). Кадры поклона: SPR_Kasym_Kneel.png 48×24 в Art/Characters → Shal → Import Kasym Sprites (пока клип пустой, 1 с). GameEvents.cs, GameData.cs, SheepRecord.cs, docs/GDD.md свободны
 - 2026-12-08 · Мёртвый Касым не нажимает «Действие»: PlayerInteractor получил отдельный флаг isDead (OnPlayerDied/OnPlayerRestored), подсказка прячется при смерти (в ветке feature/role1-player, коммит e272172) · Роля 2–3: ничего не менять, Interactable работает как раньше
 - 2026-12-08 · Касым со спрайтами и анимацией Idle/Walk (3 направления, влево — отражение); конец катсцены больше не оживляет мёртвого Касыма, а RestorePlayer не включает управление посреди катсцены (в ветке feature/role1-player, PR не открыт) · Роль 4: посмотреть и утвердить спрайты как эталон (Art/Characters; спорное — пятна на груди, узкий вид сбоку, разное лицо в idle и walk). Общие файлы не менялись
