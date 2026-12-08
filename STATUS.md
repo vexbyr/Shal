@@ -40,7 +40,7 @@
 **Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
 **Занял общие файлы:** Data/Balance/BalanceConfig.cs — добавляю блок Sheep в конец (роль 3: свои числа пишите ниже него)
 **Входящие запросы:**
-- нет
+- [ ] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels
 
 **Сделано (новые сверху):**
 - —
