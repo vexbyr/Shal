@@ -37,8 +37,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** WolfPack (атакует не больше одного волка) + SheepMarkSpot на AN_Sheep — ветка feature/role2-ai
+**Меняю файлы/системы:** Scripts/Animals, Prefabs/Animals, Test_Role2
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу

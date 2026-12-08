@@ -28,7 +28,7 @@
 - [x] `FlockController`: отара следует за Касымом, учёт отставших → `OnSheepLost/OnSheepReturned`
 - [x] Хромая овца (`isLame`): скорость ×0,7, Wander ×2
 - [ ] `FireSource`: тепло, Light2D, граница для волков
-- [ ] `WolfAI`: Lurk, Circle, Telegraph (красный контур 0,6 с), Lunge, Bite, Flee, Dead
+- [x] `WolfAI`: Lurk, Circle, Telegraph (красный контур 0,6 с), Lunge, Bite, Flee, Dead
 - [ ] `WolfPack`: 2–4 волка, атакует не больше одного
 - [ ] `CombatSystem`: взмах головнёй (3 взмаха, Flee 3 с), уклон
 - [ ] Проверка 30+ FPS на телефоне, Profiler-скриншот
