@@ -54,6 +54,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: окна UI_NameSheep и UI_MG_Spark (теперь твоя задача по TASKS.md) — логика в Scripts/MiniGames: MarkSheepGame (Opened/Closed, SheepIndex, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла, Close()). Ссылку на мини-игру — полем в окне. Готовое окно отдай префабом — поставлю в SCN_L1_Aul (MG_MarkSheep) и SCN_L2_Mazar (MG_Spark) вместо временной MiniGameTester
 - [x] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу → сделано в префабе AN_Sheep (ветка feature/role2-ai, PR); на уровнях 2–3 без мини-игры CanInteract() = false, можно не убирать
 - [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
 - [x] запрос про APK для замера FPS: APK Test_Role2 собран ролью 1, Алмасбек отправил файл Даниялу в Telegram (2026-12-09)
@@ -100,8 +101,9 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: префабы катсцен CS_03_Weather (уровень 1, после камня), CS_04_Forbidden (уровень 2, у входа в мазар), CS_05_Sleep (конец уровня 2 — поставлю в поле endCutscene у LevelController: уровень ждёт, пока PlayableDirector доиграет) — поставлю в сцены, напиши, когда готовы
 - [ ] от роли 2: перевод LOC_Act_TakeBrand («Взять головню») — подсказка у горящего костра (FireSource); значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
-- [ ] от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
+- [x] (передано роли 2 решением 9 дек, запрос продублирован в её секции) от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
 - [x] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ) → сделано ролью 1: Prefabs/Characters/UI_TouchControls (ветка feature/role1-player), тебе делать не нужно
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 - [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
