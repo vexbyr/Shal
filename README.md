@@ -50,4 +50,4 @@
 | --- | --- | --- | --- | --- |
 | SPR_Kasym_Idle.png, SPR_Kasym_Walk.png, SPR_Kasym_Kneel.png | PixelLab (pixellab.ai), доработано скриптом | Права у автора, коммерческое использование разрешено (ToS PixelLab, п. 3.3) | Алмасбек (роль 1) | 2026-12-08 (Kneel — 2026-12-09) |
 | Art/UI/Fonts/Tiny5.ttf (+ Tiny5 SDF) | Tiny5, The Tiny5 Project Authors (github.com/Gissio/font_tiny5), скачано из github.com/google/fonts | SIL Open Font License 1.1 (Art/UI/Fonts/Tiny5_OFL.txt) | Алмасбек (роль 1) | 2026-12-09 |
-| Assets/TextMesh Pro | TMP Essential Resources из пакета Unity uGUI (в нём шрифт Liberation Sans) | Unity Companion License; Liberation Sans — SIL OFL | Алмасбек (роль 1) | 2026-12-09 |
+| Assets/TextMesh Pro | TMP Essential Resources из пакета Unity uGUI (в нём шрифт Liberation Sans и эмодзи EmojiOne, см. Sprites/EmojiOne Attribution.txt) | Unity Companion License; Liberation Sans — SIL OFL | Алмасбек (роль 1) | 2026-12-09 |
