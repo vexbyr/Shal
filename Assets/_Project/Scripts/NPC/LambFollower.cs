@@ -14,7 +14,8 @@ namespace Shal
 
         // Скорости в юнитах/с (в BalanceConfig не добавляем — это общий файл).
         private const float WanderSpeed = 0.6f;
-        private const float FollowSpeed = 2.2f;
+        // Чуть быстрее ходьбы Касыма (3 ю/с), чтобы не отставать.
+        private const float FollowSpeed = 3.3f;
         // Бродит не дальше этого радиуса от старта.
         private const float WanderRadius = 2f;
         // Держится позади Касыма на таком расстоянии: ближе FollowMin стоит, дальше — догоняет.
