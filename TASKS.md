@@ -14,13 +14,13 @@
 | A3 | Пройти игру от меню до конца на 3 телефонах; каждый баг — строкой в «Блокеры» STATUS.md | A2 | — | свободна |
 | A4 | Замер FPS на телефоне + скриншот Profiler (требование курса) | A2 | — | свободна |
 | A5 | Исправление багов из A3 (берёт тот, чья система; иначе любой) | A3 | по багу | свободна |
-| A6 | `LocalizationManager` kz/ru/en: подключить к `LocKey.Translator`, таблица всех LOC_ ключей (ключи — в префабах и STATUS.md), выбор языка из настроек | — | Scripts/UI/Localization*, Localization/ | свободна |
+| A6 | `LocalizationManager` kz/ru/en: подключить к `LocKey.Translator`, таблица всех LOC_ ключей (ключи — в префабах и STATUS.md), выбор языка из настроек | — | Scripts/UI/Localization*, Localization/ | в работе: Даниял |
 | A7 | `BubbleSystem` + `BubbleLibrary`: рамки Say/Think/Memory, слушает `GameEvents.OnShowBubble` | — | Scripts/UI/Bubble*, Prefabs/UI/UI_Bubble* (+ Prefabs/UI/Resources/UI_BubbleSystem, Data/Icons/BubbleLibrary, Art/UI/Bubbles) | готово (PR #26) |
 | A8 | 24 иконки `ICON_` 12×12 (PixelLab, по Арт-гайду) для облачков | — | Art/Icons | свободна |
 | A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ | свободна |
 | A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ | свободна |
 | A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | готово (PR #25) |
-| A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | B3 | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | готово к PR (feature/role2-ai) |
+| A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | B3 | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | готово (PR #27) |
 | A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | свободна |
 | A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives | свободна |
 | A15 | Вступление к каждому уровню «что происходит»: титр главы (UI_ChapterTitle уже есть) + 2–3 облачка с иконками (кто, где, зачем) по сюжету GDD. Точный текст сцен — после списка моментов фильма от капитана | A7, A8 | Prefabs/Cutscenes/CS_Intro_L*, сцены уровней (одна за раз) | свободна |
