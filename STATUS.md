@@ -7,6 +7,8 @@
 
 - Защита: 14 декабря утром. Загрузка без штрафа: до 12 декабря 23:59.
 - Блокеры команды: нет
+- TextMesh Pro (TMP Essentials) уже есть в проекте (`Assets/TextMesh Pro`, ветка роли 1) — у себя заново не импортировать, иначе будет конфликт.
+- Перераспределение части роли 4 и подписанной сборки — решение капитана 9 дек: см. `DECISIONS.md` и `TASKS.md`.
 
 ---
 
@@ -70,6 +72,9 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
+- [ ] от роли 1: при поражении вызывать `GameEvents.LevelFailed(level)` — по нему открывается экран UI_Lose (сейчас UI работает через LevelController.LevelLost как временный вариант)
+- [ ] от роли 1: поставить UI_HUD (Prefabs/UI) и UI_TouchControls (Prefabs/Characters) в SCN_Persistent — сами прячутся в меню и на ПК
+- [ ] от роли 1: в момент прощения у надгробия вызвать `GameEvents.KasymAction("Kneel")`; после ввода номера овцы в MarkSheepGame — `GameEvents.SheepNumbered(index, number)`
 - [ ] от роли 2: при первой сборке на телефон — дай мне APK или 5 минут с телефоном: сниму FPS и скриншот Profiler (задача роли 2). В эмуляторе BlueStacks Development-сборка с Vulkan падала при запуске, с OpenGL ES работала — проверь Vulkan на телефонах; Log Events у FlockController/WolfPack/CombatSystem на уровнях держи выключенными (лог в сборке даёт рывки 10 мс)
 - [x] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
 - [ ] от роли 1: поставить UI_MainMenu в SCN_Menu, а UI_Pause, UI_Win, UI_Lose, UI_ChapterTitle — в SCN_Persistent (рядом с UI_HUD и UI_TouchControls; UIManager ставить не нужно, создаётся сам). Победу вызывать как сейчас (LevelController.Win), экран открывается сам поверх следующего уровня. Поражение работает по LevelController.LevelLost; по желанию добавь в Lose() строку `GameEvents.LevelFailed(levelNumber);` — для звука и других слушателей. «Играть» ведёт в SCN_L1_Aul, он пока пустой (ветка feature/role1-player)
