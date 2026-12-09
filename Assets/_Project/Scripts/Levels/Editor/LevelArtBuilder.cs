@@ -63,8 +63,7 @@ namespace Shal
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string file = System.IO.Path.GetFileName(path);
                 // Только арт этого инструмента: у тумана, заглушки и иконок ITEM_ свои настройки.
-                if (!file.StartsWith("TS_") && !file.StartsWith("PROP_") && !file.StartsWith("AN_")
-                    && !file.StartsWith("SPR_Shadow_") && file != "SPR_Snowflake.png")
+                if (!IsOurArt(file))
                 {
                     continue;
                 }
@@ -83,9 +82,15 @@ namespace Shal
                 importer.filterMode = FilterMode.Point;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.mipmapEnabled = false;
-                if (System.IO.Path.GetFileName(path).StartsWith("TS_"))
+                int frameWidth = FrameWidth(file);
+                if (frameWidth > 0)
                 {
-                    Slice(importer, path);
+                    // Лист кадров: TS_ — тайлы 16x16 (опора в центре), анимации животных —
+                    // опора в центре как у Body в префабе, накладки построек — внизу по центру.
+                    Vector2 pivot = file.StartsWith("PROP_Gate_Swing") ? new Vector2(5f / 56f, 0f)
+                                  : file.StartsWith("PROP_") ? new Vector2(0.5f, 0f)
+                                  : new Vector2(0.5f, 0.5f);
+                    Slice(importer, path, frameWidth, pivot);
                 }
                 importer.SaveAndReimport();
                 if (System.IO.Path.GetFileName(path).StartsWith("TS_"))
@@ -104,6 +109,63 @@ namespace Shal
         {
             SetBody("Assets/_Project/Prefabs/Animals/AN_Sheep.prefab", Animals + "AN_Sheep.png");
             SetBody("Assets/_Project/Prefabs/Animals/AN_Wolf.prefab", Animals + "AN_Wolf.png");
+
+            // B12: покадровая анимация. Скрипт ставится на корень префаба, кадры — из листов SPR_.
+            AddAnimator<SheepAnimator>("Assets/_Project/Prefabs/Animals/AN_Sheep.prefab", new[]
+            {
+                ("idle", "SPR_Sheep_Idle"), ("walk", "SPR_Sheep_Walk"), ("graze", "SPR_Sheep_Graze"), ("panic", "SPR_Sheep_Panic"),
+                ("lameIdle", "SPR_SheepLame_Idle"), ("lameWalk", "SPR_SheepLame_Walk"),
+                ("lameGraze", "SPR_SheepLame_Graze"), ("lamePanic", "SPR_SheepLame_Panic"),
+            });
+            AddAnimator<WolfAnimator>("Assets/_Project/Prefabs/Animals/AN_Wolf.prefab", new[]
+            {
+                ("idle", "SPR_Wolf_Idle"), ("run", "SPR_Wolf_Run"), ("crouch", "SPR_Wolf_Crouch"), ("lunge", "SPR_Wolf_Lunge"),
+                ("bite", "SPR_Wolf_Bite"), ("hurt", "SPR_Wolf_Hurt"), ("dead", "SPR_Wolf_Dead"),
+            });
+        }
+
+        private static void AddAnimator<T>(string prefabPath, (string field, string sheet)[] clips) where T : FrameAnimator
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            if (!root.TryGetComponent(out T animator))
+            {
+                animator = root.AddComponent<T>();
+            }
+            var so = new SerializedObject(animator);
+            so.FindProperty("body").objectReferenceValue = root.transform.Find("Body").GetComponent<SpriteRenderer>();
+            foreach ((string field, string sheet) in clips)
+            {
+                SetFrames(so.FindProperty(field), Frames(Animals + sheet + ".png"));
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        // Кадры листа по порядку номеров (_0, _1, …).
+        private static Sprite[] Frames(string path)
+        {
+            var list = new List<Sprite>();
+            foreach (Object asset in AssetDatabase.LoadAllAssetRepresentationsAtPath(path))
+            {
+                if (asset is Sprite sprite)
+                {
+                    list.Add(sprite);
+                }
+            }
+            list.Sort((a, b) => FrameNumber(a.name).CompareTo(FrameNumber(b.name)));
+            return list.ToArray();
+        }
+
+        private static int FrameNumber(string name) => int.Parse(name.Substring(name.LastIndexOf('_') + 1));
+
+        private static void SetFrames(SerializedProperty list, Sprite[] frames)
+        {
+            list.arraySize = frames.Length;
+            for (int i = 0; i < frames.Length; i++)
+            {
+                list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+            }
         }
 
         private static void SetBody(string prefabPath, string spritePath)
@@ -120,19 +182,48 @@ namespace Shal
             PrefabUtility.UnloadPrefabContents(root);
         }
 
-        private static void Slice(TextureImporter importer, string path)
+        // Только картинки из gen_art.py. У тумана, заглушек, цифр овцы и иконок ITEM_
+        // свои настройки импорта — их трогать нельзя (однажды уже сбили PPU тумана).
+        private static bool IsOurArt(string file)
         {
-            importer.GetSourceTextureWidthAndHeight(out int width, out _);
+            if (file.Contains("Placeholder") || file.StartsWith("SPR_SheepDigits") || file.StartsWith("SPR_Fog"))
+            {
+                return false;
+            }
+            return file.StartsWith("TS_") || file.StartsWith("PROP_") || file.StartsWith("AN_")
+                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake")
+                || file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")
+                || file.StartsWith("SPR_Wolf_") || file.StartsWith("SPR_Orlik_");
+        }
+
+        // Ширина одного кадра в листе; 0 — картинка одна, резать не нужно.
+        private static int FrameWidth(string file)
+        {
+            if (file.StartsWith("TS_")) return 16;
+            if (file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")) return 16;
+            if (file.StartsWith("SPR_Wolf_")) return 20;
+            if (file.StartsWith("SPR_Orlik_")) return 24;
+            if (file.StartsWith("PROP_House_Door")) return 10;
+            if (file.StartsWith("PROP_House_Window") || file.StartsWith("PROP_Barn_Door")) return 16;
+            if (file.StartsWith("PROP_Gate_Swing")) return 56;
+            return 0;
+        }
+
+        private static void Slice(TextureImporter importer, string path, int frameWidth, Vector2 pivot)
+        {
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
             string baseName = System.IO.Path.GetFileNameWithoutExtension(path);
-            var cells = new SpriteMetaData[width / 16];
+            var cells = new SpriteMetaData[width / frameWidth];
             for (int i = 0; i < cells.Length; i++)
             {
                 cells[i] = new SpriteMetaData
                 {
                     name = baseName + "_" + i,
-                    rect = new Rect(i * 16, 0, 16, 16),
-                    alignment = (int)SpriteAlignment.Center,
-                    pivot = new Vector2(0.5f, 0.5f),
+                    rect = new Rect(i * frameWidth, 0, frameWidth, height),
+                    alignment = pivot == new Vector2(0.5f, 0.5f) ? (int)SpriteAlignment.Center
+                              : pivot == new Vector2(0.5f, 0f) ? (int)SpriteAlignment.BottomCenter
+                              : (int)SpriteAlignment.Custom,
+                    pivot = pivot,
                 };
             }
             importer.spriteImportMode = SpriteImportMode.Multiple;
@@ -192,9 +283,11 @@ namespace Shal
             DressTiled("Fence_Left", "TS_Aul_2");
             DressTiled("Fence_Right_N", "TS_Aul_2");
             DressTiled("Fence_Right_S", "TS_Aul_2");
-            DressProp("Gate", "PROP_Gate");
+            DressGate("Gate");
             DressProp("Barn", "PROP_Barn");
             DressProp("House", "PROP_House");
+            LiveHouse("House");
+            LiveBarn("Barn");
             DressProp("Stone_Landmark", "PROP_Stone");
             DressTiled("Snowdrift_Barrier", "TS_Steppe_Snow_4");
             DressProp("Mazar_Far", "PROP_Mazar");
@@ -243,6 +336,12 @@ namespace Shal
             Scatter(map, "PROP_Bush", 10, new Rect(-19, -19, 38, 38), avoid, 202);
             AddSnowFall(map);
             DressCenterArt("Orlik_Placeholder", AssetDatabase.LoadAssetAtPath<Sprite>(Animals + "AN_Horse_Orlik.png"), "M");
+            Transform orlik = GameObject.Find("Orlik_Placeholder")?.transform.Find(DressName);
+            if (orlik != null)
+            {
+                // Орлик живой: опускает голову и машет хвостом раз в несколько секунд.
+                Ambient(orlik.gameObject, orlik.GetComponent<SpriteRenderer>(), Frames(Animals + "SPR_Orlik_Idle.png"), 0.6f, 2f, 5f);
+            }
             // Костёр у мазара: раньше после искры огня не было видно.
             // FX_Fire роли 2 загорается сам, когда SparkGame шлёт GameEvents.FireLit у FirePlace.
             GameObject firePlace = GameObject.Find("FirePlace");
@@ -715,6 +814,155 @@ namespace Shal
             }
             AssetDatabase.SaveAssets();
             return profile;
+        }
+
+        // ---------- оживление построек (B12) ----------
+
+        // Ворота: картинка — кадр 0 листа PROP_Gate_Swing (опора у петли), ObjectiveGate
+        // по выполнении цели листает кадры и ворота распахиваются, а не пропадают.
+        private static void DressGate(string objectName)
+        {
+            Sprite[] frames = Frames(Items + "PROP_Gate_Swing.png");
+            SpriteRenderer sr = Dress(objectName, frames[0]);
+            if (sr == null)
+            {
+                return;
+            }
+            sr.transform.localPosition = new Vector3(0f, -0.5f, 0f);
+            AddShadow(sr.transform, "S", Vector3.zero);
+            ObjectiveGate gate = sr.GetComponentInParent<ObjectiveGate>();
+            if (gate != null)
+            {
+                var so = new SerializedObject(gate);
+                so.FindProperty("swing").objectReferenceValue = sr;
+                SetFrames(so.FindProperty("swingFrames"), frames);
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // Дом: дверь открывается рядом с Касымом, в окне тёплый свет и хлопает ставня, из трубы дым.
+        // Координаты накладок — в пикселях картинки PROP_House (48x42, опора внизу по центру).
+        private static void LiveHouse(string objectName)
+        {
+            Transform art = GameObject.Find(objectName)?.transform.Find(DressName);
+            if (art == null)
+            {
+                return;
+            }
+            art.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>(); // дом с накладками сортируется как одно целое
+            Sprite[] door = Frames(Items + "PROP_House_Door.png");
+            SpriteRenderer doorSr = Overlay(art, "Door", door[0], new Vector2(9f, 1f));
+            var doorAnim = doorSr.gameObject.AddComponent<ProximityDoor>();
+            var so = new SerializedObject(doorAnim);
+            so.FindProperty("target").objectReferenceValue = doorSr;
+            SetFrames(so.FindProperty("frames"), door);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Sprite[] window = Frames(Items + "PROP_House_Window.png");
+            SpriteRenderer windowSr = Overlay(art, "Window", window[0], new Vector2(-12f, 13f));
+            // Свет мигает (0/1), иногда ставня хлопает (2).
+            Ambient(windowSr.gameObject, windowSr, new[] { window[0], window[1], window[0], window[1], window[2], window[0] }, 0.2f, 1.5f, 4f);
+            var glow = new GameObject("WindowLight", typeof(Light2D));
+            glow.transform.SetParent(windowSr.transform, false);
+            glow.transform.localPosition = new Vector3(0f, 0.3f, 0f);
+            var light = glow.GetComponent<Light2D>();
+            light.lightType = Light2D.LightType.Point;
+            light.color = new Color(1f, 0.7f, 0.35f);
+            light.intensity = 0.7f;
+            light.pointLightOuterRadius = 1.8f;
+            light.pointLightInnerRadius = 0.2f;
+
+            AddSmoke(art, new Vector3(14f / 16f, 36f / 16f, 0f));
+        }
+
+        // Сарай: двустворчатая дверь распахивается, внутри темно и сено.
+        private static void LiveBarn(string objectName)
+        {
+            Transform art = GameObject.Find(objectName)?.transform.Find(DressName);
+            if (art == null)
+            {
+                return;
+            }
+            art.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            Sprite[] door = Frames(Items + "PROP_Barn_Door.png");
+            SpriteRenderer doorSr = Overlay(art, "Door", door[0], new Vector2(0f, 1f));
+            var doorAnim = doorSr.gameObject.AddComponent<ProximityDoor>();
+            var so = new SerializedObject(doorAnim);
+            so.FindProperty("target").objectReferenceValue = doorSr;
+            SetFrames(so.FindProperty("frames"), door);
+            so.FindProperty("radius").floatValue = 3f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Накладка поверх постройки: offsetPixels — от опоры постройки (низ по центру) до опоры накладки.
+        private static SpriteRenderer Overlay(Transform art, string name, Sprite sprite, Vector2 offsetPixels)
+        {
+            var go = new GameObject(name, typeof(SpriteRenderer));
+            go.transform.SetParent(art, false);
+            go.transform.localPosition = offsetPixels / 16f;
+            var sr = go.GetComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = 1; // внутри SortingGroup — поверх стены
+            return sr;
+        }
+
+        private static void Ambient(GameObject go, SpriteRenderer target, Sprite[] frames, float frameTime, float minPause, float maxPause)
+        {
+            var ambient = go.AddComponent<AmbientFrames>();
+            var so = new SerializedObject(ambient);
+            so.FindProperty("target").objectReferenceValue = target;
+            SetFrames(so.FindProperty("frames"), frames);
+            so.FindProperty("frameTime").floatValue = frameTime;
+            so.FindProperty("minPause").floatValue = minPause;
+            so.FindProperty("maxPause").floatValue = maxPause;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Дым из трубы: серые клубы поднимаются, ветер сносит влево, тают.
+        private static void AddSmoke(Transform parent, Vector3 localPosition)
+        {
+            var go = new GameObject("Smoke", typeof(ParticleSystem));
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPosition;
+            var ps = go.GetComponent<ParticleSystem>();
+            var main = ps.main;
+            main.loop = true;
+            main.prewarm = true;
+            main.startLifetime = 4f;
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.3f, 0.45f);
+            main.startColor = new Color(0.55f, 0.55f, 0.6f, 0.8f);
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.maxParticles = 30;
+            var emission = ps.emission;
+            emission.rateOverTime = 3f;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 0.05f;
+            var velocity = ps.velocityOverLifetime;
+            velocity.enabled = true;
+            velocity.space = ParticleSystemSimulationSpace.World;
+            velocity.x = new ParticleSystem.MinMaxCurve(-0.35f, -0.15f);
+            velocity.y = new ParticleSystem.MinMaxCurve(0.4f, 0.6f);
+            velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var size = ps.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.6f, 1f, 1.8f));
+            var fade = ps.colorOverLifetime;
+            fade.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.7f, 0.15f), new GradientAlphaKey(0f, 1f) });
+            fade.color = gradient;
+            var sheet = ps.textureSheetAnimation;
+            sheet.enabled = true;
+            sheet.mode = ParticleSystemAnimationMode.Sprites;
+            sheet.AddSprite(AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/SPR_Smoke.png"));
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(
+                "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+            renderer.sortingOrder = 2;
         }
 
         private static void AddSnowFall(Transform root)

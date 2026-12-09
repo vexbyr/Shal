@@ -468,60 +468,6 @@ def shadow(w, h):
     return c
 
 
-def an_sheep(lame=False):
-    """Овца 16x12 (GDD): шерсть грязно-белая, морда и ноги тёмные. Смотрит вправо."""
-    c = Canvas(16, 12)
-    for x in (4, 6, 10, 12):                                 # ноги
-        c.rect(x, 8, x, 11, "shadow")
-    c.ellipse(7.5, 6, 6.5, 4.5, "snow2")                      # туловище
-    for (x, y) in ((3, 4), (6, 3), (9, 3), (5, 7), (10, 6), (8, 8)):  # кудри
-        c.set(x, y, "ice")
-    c.shade("snow2", "snow", "ice")
-    c.ellipse(13.5, 5, 2.5, 2.5, "shadow")                    # голова
-    c.set(14, 4, "outline"); c.set(12, 3, "grey3")            # глаз и ухо
-    if lame:
-        c.rect(10, 9, 10, 10, "red")                          # повязка на ноге
-        c.rect(12, 8, 12, 11, CLEAR)                          # поджатая нога
-        c.rect(12, 8, 12, 9, "shadow")
-    c.outline()
-    return c
-
-
-def an_wolf():
-    """Волк 20x12 (GDD): серый, светлое брюхо, хвост поленом. Смотрит вправо."""
-    c = Canvas(20, 12)
-    for x in (5, 7, 13, 15):
-        c.rect(x, 7, x, 11, "grey3")
-    c.ellipse(10, 6, 7, 3.5, "grey2")                         # туловище
-    c.rect(1, 4, 4, 5, "grey2"); c.rect(0, 5, 2, 6, "grey2")  # хвост
-    c.ellipse(16.5, 4, 2.5, 2.5, "grey2")                     # голова
-    c.rect(18, 4, 19, 5, "grey2")                             # морда
-    c.set(15, 1, "grey2"); c.set(17, 1, "grey2")              # уши
-    c.shade("grey2", "grey", "grey3")
-    c.rect(8, 8, 13, 8, "grey")                               # светлое брюхо
-    c.set(17, 3, "red")                                       # глаз
-    c.outline()
-    return c
-
-
-def an_horse():
-    """Конь Орлик 24x20: гнедой, тёмная грива, привязан (смотрит влево)."""
-    c = Canvas(24, 20)
-    for x in (6, 8, 15, 17):
-        c.rect(x, 12, x, 19, "wood2")
-        c.set(x, 19, "outline")
-    c.ellipse(12, 10, 8, 4, "wood")                           # туловище
-    c.rect(3, 3, 6, 10, "wood")                               # шея
-    c.ellipse(3, 4, 3, 2, "wood")                             # голова
-    c.rect(0, 4, 2, 6, "wood")
-    c.shade("wood", "clay", "wood2")
-    c.rect(5, 2, 7, 8, "shadow")                              # грива
-    c.rect(20, 8, 22, 14, "shadow")                           # хвост
-    c.set(2, 3, "outline")                                    # глаз
-    c.outline()
-    return c
-
-
 def flame(frame):
     """Пламя костра 14x18, 2 кадра (языки качаются влево-вправо)."""
     c = Canvas(14, 18)
@@ -532,6 +478,200 @@ def flame(frame):
     c.set(7 + sway * 2, 2, "fire2"); c.set(7 + sway * 2, 3, "fire2"); c.set(4 - sway, 5, "fire3")
     for x in (2, 5, 8, 11):                                   # поленья
         c.rect(x, 16, x + 1, 17, "wood2")
+    return c
+
+
+# ---------- животные: кадры анимаций ----------
+# Все смотрят вправо (влево — flipX в игре). Земля (низ ног) всегда на одной линии,
+# двигается только тело: так при смене кадров контур не «прыгает» (арт-гайд).
+
+def strip(frames):
+    """Кадры в одну строку без отступов (лист для нарезки по ширине кадра)."""
+    w, h = frames[0].w, frames[0].h
+    s = Canvas(w * len(frames), h)
+    for i, f in enumerate(frames):
+        s.paste(f, i * w, 0)
+    return s
+
+
+def leg(c, x, top, bottom, dx, color):
+    """Нога линией от тела до земли; dx — куда вынесено копыто/лапа."""
+    n = max(bottom - top, 1)
+    for i in range(n + 1):
+        c.set(round(x + dx * i / n), top + i, color)
+
+
+def an_sheep(lame=False, legs=(0, 0, 0, 0), oy=0, head=(13.5, 5), ear=0, lift=False):
+    """Овца 16x12: шерсть грязно-белая, морда и ноги тёмные."""
+    c = Canvas(16, 12)
+    for (x, dx) in zip((4, 6, 10, 12), legs):                 # ноги до земли (y=11)
+        if lame and lift and x == 12:
+            leg(c, x, 8 + oy, 9 + oy, 0, "shadow")            # больную ногу поджимает
+        else:
+            leg(c, x, 8 + oy, 11, dx, "shadow")
+    c.ellipse(7.5, 6 + oy, 6.5, 4.5, "snow2")                  # туловище
+    for (x, y) in ((3, 4), (6, 3), (9, 3), (5, 7), (10, 6), (8, 8)):  # кудри
+        c.set(x, y + oy, "ice")
+    c.shade("snow2", "snow", "ice")
+    hx, hy = head
+    c.ellipse(hx, hy + oy, 2.5, 2.5, "shadow")                 # голова
+    c.set(round(hx + 0.5), round(hy - 1) + oy, "outline")      # глаз
+    c.set(round(hx - 1.5), round(hy - 2) + oy - ear, "grey3")  # ухо (дёргается)
+    if lame:
+        c.set(10, 9 + oy, "red"); c.set(10, 10, "red")          # повязка
+    c.outline()
+    return c
+
+
+def sheep_set(lame):
+    W = ((-1, 1, 1, -1), (0, 0, 0, 0), (1, -1, -1, 1), (0, 0, 0, 0))   # шаг: ноги крест-накрест
+    idle = [an_sheep(lame), an_sheep(lame, ear=1)]
+    if lame:   # хромает: на больную ногу не наступает, тело проседает
+        walk = [an_sheep(True, W[0], 0, lift=True), an_sheep(True, W[1], 1),
+                an_sheep(True, W[2], 0, lift=True), an_sheep(True, W[3], 1)]
+    else:
+        walk = [an_sheep(False, W[i], -(i % 2)) for i in range(4)]
+    graze = [an_sheep(lame, head=(13.5, 8)), an_sheep(lame, head=(13.5, 9))]  # голова к траве
+    P = ((-2, 2, 2, -2), (0, 0, 0, 0), (2, -2, -2, 2), (0, 0, 0, 0))    # паника: шире шаг, голова вверх
+    panic = [an_sheep(lame, P[i], -1 if i % 2 else 0, head=(13.5, 4), ear=1) for i in range(4)]
+    return {"Idle": idle, "Walk": walk, "Graze": graze, "Panic": panic}
+
+
+def an_wolf(legs=(0, 0, 0, 0), oy=0, head=(16.5, 4), tail=0, mouth=False, eye="red", dead=False):
+    """Волк 20x12: серый, светлое брюхо, хвост поленом, красный глаз."""
+    c = Canvas(20, 12)
+    if dead:   # лежит на боку: тело у земли, лапы вперёд
+        c.ellipse(10, 8.5, 8, 2.5, "grey2")
+        c.rect(1, 8, 3, 9, "grey2")
+        c.ellipse(17, 8, 2.5, 2, "grey2")
+        c.shade("grey2", "grey", "grey3")
+        for x in (6, 9, 12, 14):
+            c.rect(x, 10, x + 2, 10, "grey3")
+        c.set(17, 7, "outline"); c.set(18, 8, "outline")      # глаз закрыт
+        c.outline()
+        return c
+    for (x, dx) in zip((5, 7, 13, 15), legs):
+        leg(c, x, 7 + oy, 11, dx, "grey3")
+    c.ellipse(10, 6 + oy, 7, 3.5, "grey2")                     # туловище
+    c.rect(1, 4 + oy - tail, 4, 5 + oy - tail, "grey2")        # хвост
+    c.rect(0, 5 + oy - tail, 2, 6 + oy - tail, "grey2")
+    hx, hy = head
+    c.ellipse(hx, hy + oy, 2.5, 2.5, "grey2")                  # голова
+    c.rect(round(hx) + 1, round(hy) + oy, round(hx) + 2, round(hy) + 1 + oy, "grey2")  # морда
+    c.set(round(hx) - 2, round(hy) - 3 + oy, "grey2"); c.set(round(hx), round(hy) - 3 + oy, "grey2")  # уши
+    c.shade("grey2", "grey", "grey3")
+    c.rect(8, 8 + oy, 13, 8 + oy, "grey")                      # светлое брюхо
+    c.set(round(hx), round(hy) - 1 + oy, eye)                  # глаз
+    if mouth:
+        c.rect(round(hx) + 1, round(hy) + 2 + oy, round(hx) + 3, round(hy) + 2 + oy, "red")
+        c.set(round(hx) + 2, round(hy) + 1 + oy, "snow")       # клык
+    c.outline()
+    return c
+
+
+def wolf_set():
+    R = ((-2, 2, 2, -2), (0, 0, 0, 0), (2, -2, -2, 2), (0, 0, 0, 0))
+    return {
+        "Idle": [an_wolf(), an_wolf(tail=1)],
+        "Run": [an_wolf(R[i], -(i % 2), tail=i % 2) for i in range(4)],
+        "Crouch": [an_wolf(oy=2, head=(16.5, 5)), an_wolf(oy=2, head=(17.5, 5))],   # прижался перед прыжком
+        "Lunge": [an_wolf((-3, -3, 1, 1), 1, head=(17.5, 5)),
+                  an_wolf((-3, -3, 3, 3), -1, head=(17.5, 3), mouth=True),
+                  an_wolf((-2, -2, 2, 2), 0, head=(17.5, 4), mouth=True)],
+        "Bite": [an_wolf(head=(17.5, 5), mouth=True), an_wolf(head=(16.5, 4))],
+        "Hurt": [an_wolf(oy=1, head=(15.5, 4), eye="snow"), an_wolf(head=(16.5, 4), eye="snow")],
+        "Dead": [an_wolf(dead=True)],
+    }
+
+
+def an_horse(head_down=0, tail=0):
+    """Конь Орлик 24x20: гнедой, тёмная грива, привязан (смотрит влево)."""
+    c = Canvas(24, 20)
+    for x in (6, 8, 15, 17):
+        c.rect(x, 12, x, 19, "wood2")
+        c.set(x, 19, "outline")
+    c.ellipse(12, 10, 8, 4, "wood")                           # туловище
+    c.rect(3, 3 + head_down, 6, 10, "wood")                   # шея
+    c.ellipse(3, 4 + head_down, 3, 2, "wood")                 # голова
+    c.rect(0, 4 + head_down, 2, 6 + head_down, "wood")
+    c.shade("wood", "clay", "wood2")
+    c.rect(5, 2 + head_down, 7, 8, "shadow")                  # грива
+    c.rect(20 + tail, 8, 22 + tail, 14, "shadow")             # хвост
+    c.set(2, 3 + head_down, "outline")                        # глаз
+    c.outline()
+    return c
+
+
+# ---------- оживление аула: двери, ставни, ворота, дым ----------
+
+def house_door(frame):
+    """Дверь дома 10x17 (накладка поверх PROP_House): 0 закрыта, 1 приоткрыта, 2 открыта."""
+    c = Canvas(10, 17, rgb("outline"))
+    if frame == 0:
+        c.rect(1, 1, 8, 16, "wood"); c.rect(1, 1, 8, 1, "clay"); c.set(7, 9, "grey")
+    else:
+        c.rect(1, 1, 8, 16, "night")                           # тёмная комната
+        c.rect(1, 13, 8, 16, "wood2")                          # пол
+        c.set(2, 14, "fire2"); c.set(3, 15, "fire3"); c.set(2, 15, "fire3")  # отсвет очага
+        w = 4 if frame == 1 else 2                             # створка поворачивается
+        c.rect(9 - w, 1, 8, 16, "wood"); c.rect(9 - w, 1, 9 - w, 16, "wood2")
+    return c
+
+
+def house_window(frame):
+    """Окно со ставнями 16x10: 0/1 — тёплый свет мигает, 2 — ставня хлопнула на ветру."""
+    c = Canvas(16, 10)
+    c.rect(4, 1, 11, 8, "outline"); c.rect(5, 2, 10, 7, "fire2" if frame != 1 else "fire3")
+    c.rect(7, 2, 7, 7, "wood2"); c.rect(5, 4, 10, 4, "wood2")  # рама крестом
+    c.rect(0, 1, 3, 8, "wood"); c.rect(0, 1, 0, 8, "outline")  # левая ставня открыта
+    if frame == 2:
+        c.rect(8, 1, 11, 8, "wood"); c.rect(11, 1, 11, 8, "outline")  # правая прикрыла окно наполовину
+    else:
+        c.rect(12, 1, 15, 8, "wood"); c.rect(15, 1, 15, 8, "outline")
+    c.shade("wood", "clay", "wood2")
+    return c
+
+
+def barn_door(frame):
+    """Двустворчатая дверь сарая 16x19: створки расходятся, внутри темно и сено."""
+    c = Canvas(16, 19, rgb("outline"))
+    gap = (0, 3, 6)[frame]
+    c.rect(1, 1, 14, 18, "night")
+    if gap:
+        c.rect(1, 14, 14, 18, "ochre"); c.rect(3, 12, 6, 13, "sand")  # сено
+    c.rect(1, 1, 7 - gap, 18, "wood2"); c.rect(8 + gap, 1, 14, 18, "wood2")
+    c.set(6 - gap, 9, "grey"); c.set(9 + gap, 9, "grey")
+    return c
+
+
+def gate_swing(frame):
+    """Ворота 56x48, 4 кадра. Кадр 0 — закрытые (как PROP_Gate, слева в холсте).
+    Дальше створка поворачивается на петле наружу (вправо): низ доски идёт по земле
+    от петли, доска «стоит» — вытянута вверх на 8 px (вид сверху под углом)."""
+    import math as _m
+    c = Canvas(56, 48)
+    if frame == 0:
+        c.paste(prop_gate(), 0, 0)
+        return c
+    angle = (0, 35, 65, 90)[frame] * _m.pi / 180
+    hx, hy, length = 5, 9, 46
+    for i in range(length + 1):
+        x = round(hx + _m.sin(angle) * i)
+        y = round(hy + _m.cos(angle) * i)
+        for up in range(0, 8):                                # высота доски
+            for t in (0, 1):                                  # толщина
+                c.set(x + t, y - up, "wood2" if i % 6 == 0 else "wood")
+    c.rect(hx - 1, 0, hx + 1, hy, "wood2")                    # столб с петлёй
+    c.shade("wood", "clay", "wood2")
+    c.outline()
+    return c
+
+
+def smoke():
+    """Клуб дыма 6x6 (частица): серый, цвет и прозрачность меняет система частиц."""
+    c = Canvas(6, 6)
+    c.ellipse(2.5, 2.5, 2.5, 2.5, "snow2")
+    c.set(1, 1, "snow")
     return c
 
 
@@ -550,10 +690,20 @@ if __name__ == "__main__":
     for name, fn in props.items():
         fn().save(os.path.join(ITEMS, name + ".png"))
     ANIMALS = os.path.join(os.path.dirname(ROOT), "Animals")
-    an_sheep().save(os.path.join(ANIMALS, "AN_Sheep.png"))
-    an_sheep(lame=True).save(os.path.join(ANIMALS, "AN_Sheep_Lame.png"))
-    an_wolf().save(os.path.join(ANIMALS, "AN_Wolf.png"))
+    sheep, lame, wolf = sheep_set(False), sheep_set(True), wolf_set()
+    sheep["Idle"][0].save(os.path.join(ANIMALS, "AN_Sheep.png"))       # кадр по умолчанию в префабе
+    lame["Idle"][0].save(os.path.join(ANIMALS, "AN_Sheep_Lame.png"))
+    wolf["Idle"][0].save(os.path.join(ANIMALS, "AN_Wolf.png"))
     an_horse().save(os.path.join(ANIMALS, "AN_Horse_Orlik.png"))
+    for prefix, anims in (("SPR_Sheep_", sheep), ("SPR_SheepLame_", lame), ("SPR_Wolf_", wolf)):
+        for anim, frames in anims.items():
+            strip(frames).save(os.path.join(ANIMALS, prefix + anim + ".png"))
+    strip([an_horse(), an_horse(1, 1)]).save(os.path.join(ANIMALS, "SPR_Orlik_Idle.png"))
+    strip([house_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Door.png"))
+    strip([house_window(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Window.png"))
+    strip([barn_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_Barn_Door.png"))
+    strip([gate_swing(i) for i in range(4)]).save(os.path.join(ITEMS, "PROP_Gate_Swing.png"))
+    smoke().save(os.path.join(ROOT, "SPR_Smoke.png"))
     flame(0).save(os.path.join(ITEMS, "PROP_Flame_0.png"))
     flame(1).save(os.path.join(ITEMS, "PROP_Flame_1.png"))
     for name, (w, h) in {"S": (14, 4), "M": (26, 6), "L": (58, 10)}.items():

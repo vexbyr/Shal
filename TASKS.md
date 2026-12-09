@@ -17,18 +17,20 @@
 | A6 | `LocalizationManager` kz/ru/en: подключить к `LocKey.Translator`, таблица всех LOC_ ключей (ключи — в префабах и STATUS.md), выбор языка из настроек | — | Scripts/UI/Localization*, Localization/ | готово (PR #28) |
 | A7 | `BubbleSystem` + `BubbleLibrary`: рамки Say/Think/Memory, слушает `GameEvents.OnShowBubble` | — | Scripts/UI/Bubble*, Prefabs/UI/UI_Bubble* (+ Prefabs/UI/Resources/UI_BubbleSystem, Data/Icons/BubbleLibrary, Art/UI/Bubbles) | готово (PR #26) |
 | A8 | 24 иконки `ICON_` 12×12 (PixelLab, по Арт-гайду) для облачков | — | Art/Icons (+ Data/Icons/BubbleLibrary) | готово (PR #29; все 25, вкл. ICON_Blizzard) |
-| A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ (+ звуки волка в Scripts/Animals/WolfAI) | в работе: Даниял |
-| A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ | свободна |
+| A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ (+ звуки волка в Scripts/Animals/WolfAI) | готово к PR (feature/role2-ai) |
+| A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ (+ Audio/AudioLibrary, README) | свободна (A9 готов: звуки только положить и вписать; список описаний для ElevenLabs — у Данияла, попросите) |
 | A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | готово (PR #25) |
 | A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | B3 | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | готово (PR #27) |
-| A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | свободна |
-| A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives | свободна |
+| A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | готово к PR (feature/role2-ai, вместе с A9) |
+| A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives (+ Scripts/UI/ObjectiveRowView, UIScreenId, Scripts/UI/Editor/ObjectivesPrefabBuilder, Art/UI/UI_Check, UI_ObjectivesIcon, Localization.csv) | PR #34 |
 | A15 | Вступление к каждому уровню «что происходит»: титр главы (UI_ChapterTitle уже есть) + 2–3 облачка с иконками (кто, где, зачем) по сюжету GDD. Точный текст сцен — после списка моментов фильма от капитана | A7, A8 | Prefabs/Cutscenes/CS_Intro_L*, сцены уровней (одна за раз) | свободна |
 | A16 | Спрайты NPC аула: CH_Grandson (Idle + поворот спиной), CH_Neighbor, CH_Elder (Idle 2 кадра), AN_Lamb (Idle 2, Walk 4) (ICON_Blizzard уже сделан в A8); GDD «NPC в ауле» | — | Art/Characters, Art/Animals, Art/Icons | свободна |
 | A17 | Скрипты NPC: NpcTalker (наследник Interactable; облачко через GameEvents.ShowBubble, у внука 2-й раз — отворачивается), просьба соседки: AN_Lamb идёт за Касымом после «Действие», у соседки остаётся, ICON_Heart, необязательная цель OBJ_L1_Lamb; GDD «NPC в ауле» | — | Scripts/NPC, Prefabs/Characters/CH_*, Prefabs/Animals/AN_Lamb | свободна |
 | A18 | Расставить NPC и ягнёнка в SCN_L1_Aul (внук у дома, соседка у двора, старик у ворот, ягнёнок за аулом) | A16, A17 | SCN_L1_Aul | свободна |
-| A19 | Касым: новый облик CH_Kasym_v3 (PixelLab, утверждён капитаном 9 дек: ушанка, белая бородка, коричневая куртка с поясом) + удлинить куртку до колен (как чапан/пальто в фильме). Затем 6 листов тех же размеров (Idle, Walk, Kneel, Swing, Dodge, Hurt) → импорт Shal → Import Kasym Sprites. Арт — в Shal-art\kasym_v3 | — | Art/Characters | в работе: Алмасбек |
-| B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes | свободна |
+| A19 | Касым: оставить старый облик (шапка с открытым лбом, чапан, борода) и сделать опрятным — решение капитана 10 дек; новый CH_Kasym_v3 отклонён | — | Art/Characters | готово (PR #31) |
+| A20 | Подсказка у кнопки «Действие»: текст цели из `GameEvents.OnInteractTargetChanged` (promptKey → `LocKey.Get`) над/рядом с кнопкой, прятать, когда цели нет (запрос роли 2) | — | Scripts/UI/HudController или новый Scripts/UI/InteractPrompt*, Prefabs/UI/UI_HUD | свободна (система роли 1) |
+| A21 | Главное меню: по центру на 2160×1080, с 4 кнопками «Выход» не обрезается (запрос роли 3) | — | Prefabs/UI/UI_MainMenu, Scripts/UI/MainMenu* | свободна (система роли 1) |
+| B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes | в работе: Дария |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines | свободна |
 | B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines | свободна |
@@ -44,6 +46,7 @@
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* | свободна |
 | B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | свободна |
 | B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters | свободна |
+| B12 | Анимации животных по таблице «Животные» GDD: овца (Idle 2, Walk 4, Graze 2, Panic 4), хромая (Walk с прихрамыванием), волк (Idle 2, Run 4, Crouch 2, Lunge 3, Bite 2, Hurt 2, Dead 1), Орлик (Idle 2); оживить уровни: двери дома и сарая открываются рядом с Касымом, ставни на ветру, свет в окне, дым из трубы, ворота аула распахиваются (а не исчезают), сугроб тает | B3 | Art/Animals, Art/Items, Scripts/Animals/FrameAnimator, SheepAnimator, WolfAnimator (новые), Scripts/Levels, Prefabs/Animals (AN_Sheep, AN_Wolf), SCN_L1_Aul, SCN_L2_Mazar, SCN_L3_Revenge | готово к PR (feature/role3-levels) |
 
 ## В. Сдача (11–12 дек)
 
