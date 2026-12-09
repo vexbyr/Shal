@@ -71,8 +71,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** пауза: SCN_L2_Mazar готова (PR ждёт ревью); дальше SCN_L1_Aul и SCN_L3_Revenge; сборка ждёт keystore
-**Меняю файлы/системы:** —
+**Сейчас:** сцена SCN_L1_Aul (сарай, метка овец, ворота, камень, туман) — ветка feature/role3-levels; SCN_L2_Mazar — PR ждёт ревью; сборка ждёт keystore
+**Меняю файлы/системы:** Scenes/SCN_L1_Aul, Scripts/Levels, Art/Tilesets
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [ ] от роли 1: при поражении вызывать `GameEvents.LevelFailed(level)` — по нему открывается экран UI_Lose (сейчас UI работает через LevelController.LevelLost как временный вариант)
