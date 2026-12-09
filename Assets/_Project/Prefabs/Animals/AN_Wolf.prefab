@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5193955113149354764}
   - component: {fileID: 7356781597561120080}
   - component: {fileID: 8731939279745394584}
+  - component: {fileID: 2392564933696270454}
   m_Layer: 0
   m_Name: AN_Wolf
   m_TagString: Untagged
@@ -115,6 +116,42 @@ MonoBehaviour:
   startLurking: 0
   attackOnOwn: 1
   body: {fileID: 9065510509567516103}
+--- !u!114 &2392564933696270454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 269845075949605263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c77c54a36e5b58b469fce7908f629b9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.WolfAnimator
+  body: {fileID: 9065510509567516103}
+  idle:
+  - {fileID: -3237339771424073871, guid: 7df39af5f3522984d958954a88add61f, type: 3}
+  - {fileID: -1859574764639220239, guid: 7df39af5f3522984d958954a88add61f, type: 3}
+  run:
+  - {fileID: -2144973954853240056, guid: 6ea791ea1dca8d444aeed0b0646b67d3, type: 3}
+  - {fileID: 2903607527220646719, guid: 6ea791ea1dca8d444aeed0b0646b67d3, type: 3}
+  - {fileID: 326707915946263993, guid: 6ea791ea1dca8d444aeed0b0646b67d3, type: 3}
+  - {fileID: -3187965990966422659, guid: 6ea791ea1dca8d444aeed0b0646b67d3, type: 3}
+  crouch:
+  - {fileID: 6008226267958330789, guid: 562663450bb15af41896234cdbf15a2c, type: 3}
+  - {fileID: -7970871598983372486, guid: 562663450bb15af41896234cdbf15a2c, type: 3}
+  lunge:
+  - {fileID: 824237265591506728, guid: d8912ea02be608f46a67c9e4ceef03c5, type: 3}
+  - {fileID: 9204058219562705091, guid: d8912ea02be608f46a67c9e4ceef03c5, type: 3}
+  - {fileID: 6607519433632057843, guid: d8912ea02be608f46a67c9e4ceef03c5, type: 3}
+  bite:
+  - {fileID: 8462346124745788589, guid: d062a186bf9a4e64383dee94e1804730, type: 3}
+  - {fileID: -4702793001346007297, guid: d062a186bf9a4e64383dee94e1804730, type: 3}
+  hurt:
+  - {fileID: 8822199781032908467, guid: 0439fe98af3749342b525243a051c1cb, type: 3}
+  - {fileID: 7950119032225518984, guid: 0439fe98af3749342b525243a051c1cb, type: 3}
+  dead:
+  - {fileID: -5278415793727624157, guid: fc597255677d07a498e13bf1fc5a87e2, type: 3}
 --- !u!1 &8896002156178403464
 GameObject:
   m_ObjectHideFlags: 0
