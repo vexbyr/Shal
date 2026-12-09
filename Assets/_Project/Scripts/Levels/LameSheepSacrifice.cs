@@ -189,7 +189,8 @@ namespace Shal
             float scale = Screen.width / 960f;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
-            GUI.Label(new Rect(330, 10, 300, 24), "Опасность");
+            GUIStyle text = new GUIStyle(GUI.skin.label) { fontSize = 22 };
+            GUI.Label(new Rect(330, 4, 300, 30), "Опасность", text);
             GUI.Box(new Rect(330, 34, 300, 20), "");
             Color old = GUI.color;
             GUI.color = Color.red;
@@ -199,7 +200,8 @@ namespace Shal
             if (phase == Phase.Choosing)
             {
                 string label = "Оставить " + LameSheepName + "  (" + Mathf.CeilToInt(ChoiceTimeLeft) + ")";
-                if (GUI.Button(new Rect(330, 220, 300, 100), label))
+                GUIStyle button = new GUIStyle(GUI.skin.button) { fontSize = 26 };
+                if (GUI.Button(new Rect(280, 200, 400, 120), label, button))
                 {
                     Choose();
                 }

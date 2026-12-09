@@ -1,0 +1,44 @@
+using UnityEngine;
+
+namespace Shal
+{
+    // ТОЛЬКО В РЕДАКТОРЕ: список целей уровня слева сверху и надпись «ПОБЕДА» / «ПОРАЖЕНИЕ».
+    // Нужен, когда сцену уровня запускают отдельно, без SCN_Persistent:
+    // тогда нет HUD и экранов UI_Win / UI_Lose, и не видно, что уровень уже засчитал.
+    // В сборке на телефоне ничего не рисует.
+    public class LevelDebugOverlay : MonoBehaviour
+    {
+        [SerializeField] private ObjectiveManager objectives;
+        [SerializeField] private LevelController level;
+
+        private void OnGUI()
+        {
+            if (!Application.isEditor || objectives == null)
+            {
+                return;
+            }
+
+            float scale = Screen.width / 960f;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+
+            GUIStyle small = new GUIStyle(GUI.skin.label) { fontSize = 16 };
+            float y = 70;
+            foreach (Objective objective in objectives.Objectives)
+            {
+                string mark = objective.done ? "[x] " : "[ ] ";
+                GUI.Label(new Rect(10, y, 360, 24), mark + objective.id + "  " + objective.progress + "/" + objective.required, small);
+                y += 22;
+            }
+
+            // С SCN_Persistent победу и поражение покажут окна роли 1, здесь не дублируем.
+            if (level == null || !level.IsFinished || GameManager.Instance != null)
+            {
+                return;
+            }
+
+            GUIStyle big = new GUIStyle(GUI.skin.box) { fontSize = 40 };
+            string text = level.IsLost ? "ПОРАЖЕНИЕ" : "ПОБЕДА";
+            GUI.Box(new Rect(330, 160, 300, 80), text, big);
+        }
+    }
+}
