@@ -97,7 +97,6 @@ namespace Shal
         // Все волки из засады начинают охоту.
         public void Hunt()
         {
-            AudioManager.Instance?.PlaySfx("SFX_Wolf_Howl");
             foreach (WolfAI wolf in wolves)
             {
                 wolf.Hunt();
