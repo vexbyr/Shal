@@ -13,7 +13,7 @@ namespace Shal
 
         private bool forgiven;
 
-        // Касым должен встать на колени (ANM_Kasym_Kneel) — пусть анимация слушает это событие.
+        // Для тех, кому нужно знать о прощении (кроме анимации — она идёт через GameEvents).
         public static event Action Forgiven;
 
         public override bool CanInteract() => !forgiven;
@@ -21,6 +21,7 @@ namespace Shal
         public override void Interact()
         {
             forgiven = true;
+            GameEvents.KasymAction("Kneel"); // Касым встаёт на колени (ANM_Kasym_Kneel, роль 1)
             Forgiven?.Invoke();
 
             if (objectives != null)
