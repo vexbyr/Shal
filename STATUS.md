@@ -14,16 +14,17 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** анимации боя Касыма (Swing, Dodge, Hurt)
-**Меняю файлы/системы:** KasymActions, AC_Kasym, KasymSpriteImporter
-**Занял общие файлы:** docs/GDD.md (строка OnKasymAction)
+**Сейчас:** —
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы:**
-- [ ] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно
+- [x] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно → сделано: действия "Swing" и "Dodge" в KasymActions, управление не отключается; кадров ещё нет (ветка feature/role1-player)
 - [x] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed) → сделано иначе: подписки на ForgiveTombstone нет, вызови `GameEvents.KasymAction("Kneel")` в момент прощения; номер — новое событие `GameEvents.SheepNumbered(index, number)`, OnSheepMarked не менялся (GameEvents.cs, Scripts/Player/KasymActions.cs, ветка feature/role1-player)
 - [x] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу) → сделано: префаб Prefabs/Characters/CH_Kasym, ветка feature/role1-player
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Анимации боя Касыма: состояния Swing, Dodge, Hurt в AC_Kasym, KasymActions и импортер; кадров ещё нет, клипы пустые (длятся 1 с, спрайт в это время замирает); проверено в Play в Test_Role1, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Роль 2: вызывай `GameEvents.KasymAction("Swing")` и `("Dodge")`, урон Касым играет сам. docs/GDD.md (строка OnKasymAction) свободен
 - 2026-12-09 · Настройки (UI_Settings: музыка, звуки, язык, вибрация, размер кнопок 0,8–1,3), подтверждение «Начать заново?», шрифт Press Start 2P вместо Tiny5, иконки предметов, сердец и снежинки; клик мышью по ячейке и кнопке паузы больше не атака; проверено в редакторе на 2400×1080, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Всем: шрифт TMP по умолчанию теперь PressStart2P SDF, Tiny5 удалён; шрифт широкий (ширина буквы = размер), размеры берите кратные 8. UI_Settings уже вложен в UI_MainMenu и UI_Pause — отдельно ставить не нужно. Свой кликабельный элемент поверх игры — добавьте на него MouseAttackBlocker. Общие файлы не менялись
 - 2026-12-09 · Меню и экраны: UI_MainMenu, UI_Pause (кнопка паузы справа вверху, «Назад» Android), UI_Win, UI_Lose, UI_ChapterTitle в Prefabs/UI; шрифт Tiny5 с казахскими буквами (Art/UI/Fonts, теперь шрифт TMP по умолчанию); проверено в редакторе на 2400×1080, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Всем: добавлены TMP Essentials (Assets/TextMesh Pro) — не импортируйте их у себя повторно. Sort order: титр 19, кнопка паузы 11, окна 20. Кнопка паузы занимает правый верхний угол 176×176 — список целей ставить левее или ниже. Общие файлы не менялись
 - 2026-12-09 · Собран тестовый APK Test_Role2 (Development, IL2CPP, ARM64) для замера FPS; в репозиторий не добавлен, на телефоне не проверен · Роль 2: файл отправлен в Telegram (2026-12-09). Графика — Auto Graphics API (Vulkan, затем OpenGL ES 3), настройку не менял. Общие файлы не менялись
@@ -56,6 +57,7 @@
 - [x] от роли 3: блок Sheep (и Wolves, Torch) уже есть в BalanceConfig в ветке feature/role3-levels (PR) — второй блок Sheep не добавляй, бери эти поля (sheepSpeed, lameSpeedMultiplier, sheepLostDistance, sheepWanderChance, lameWanderMultiplier, fogWanderMultiplier, sheepPanicWolfDistance); не хватит поля — допиши в конец после блока Levels → сделано: SheepAgent на ваших полях, второго блока нет; 7 своих полей — блок «Sheep AI (роль 2)» в конце
 - [x] запрос про APK для замера FPS: APK Test_Role2 собран ролью 1, Алмасбек отправил файл Даниялу в Telegram (2026-12-09)
 - [x] от роли 1 (ответ на «номер овцы негде хранить»): есть `OnSheepNumbered(index, number)` и SheepRecord.number (0 = не задан) — для надписи на овце бери номер оттуда (ветка feature/role1-player)
+- [ ] от роли 1: в CombatSystem при взмахе вызывать GameEvents.KasymAction("Swing"), при уклоне — GameEvents.KasymAction("Dodge"); анимацию урона Касым играет сам (нужна ветка feature/role1-player)
 
 **Сделано (новые сверху):**
 - 2026-12-09 · Производительность без телефона: наш ИИ в среднем 0,02 мс на кадр в редакторе (стресс 10 овец + 6 волков — 0,03 мс), в эмуляторе BlueStacks Development-сборка Test_Role2 — 30 FPS (мин. ~21), ИИ меньше 1% кадра; счётчик FpsMeter (Scripts/Combat, только редактор и Development Build) (ветка feature/role2-ai, PR ждёт ревью) · Всем: Development-сборку можно собрать без keystore, но IL2CPP-сборке нужно много памяти — закрывайте BlueStacks/браузер, иначе dotnet.exe падает. Сборка сама меняет ProjectSettings и Assets/Settings — не коммитьте это случайно. Настоящий телефон ещё не проверен
