@@ -123,8 +123,8 @@
 
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
-**Сейчас:** — (A14 — PR #34, B5 — PR #35)
-**Меняю файлы/системы:** —
+**Сейчас:** B7 катсцены CS_03, CS_04, CS_05 (A14 — PR #34, B5 — PR #35)
+**Меняю файлы/системы:** Prefabs/Cutscenes, Timelines, Scripts/Cutscenes
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: ещё катсцены уровня 3 — CS_06_Revenge (начало уровня) и CS_07_Farewell (после «Оставить»: у LameSheepSacrifice есть поле farewellCutscene, уровень её просто запускает); финал CS_10_Found — после победы в уровне 3
