@@ -8,6 +8,7 @@
 - **Игра теперь называется «Қарт» (QART)**, не «Шал» — в текстах для игрока, README, слайдах, странице магазина. В коде, папках, репозитории и package name остаётся `Shal` (см. DECISIONS.md).
 - **С 9 дек работаем по доске задач** (начало `TASKS.md`, правила — `AGENTS.md`, раздел 9): свободную задачу берёт любой, сверху вниз, отметка `в работе: Имя` + push в `main` до начала работы.
 - Защита: 14 декабря утром. Загрузка без штрафа: до 12 декабря 23:59.
+- **Переводы (A6):** все тексты — в `Assets/_Project/Localization/Resources/Localization.csv` (`key,kz,ru,en`). Новый текст: строка `LOC_Ключ,қазақша,русский,English` (запятая внутри — в кавычках, `\n` — перенос) + тот же ключ в LocKey/promptKey. Нет ключа — покажется русский запасной текст. **Кто хорошо знает казахский — проверьте:** Қайта көру, Үзіліс, Соңғы нүкте, Жеңіліс, Қауіп, Соқ (Spark_Tap), «Тию: {0}/{1}», «{0} қалдыру», «Басынан бастау? / Жетістік өшеді», «Жүгіргіш жасыл аймақта тұрғанда бас!», все LOC_Obj_* и LOC_Item_*. Исправления — прямо в CSV.
 - Блокеры команды: нет
 - TextMesh Pro (TMP Essentials) уже есть в проекте (`Assets/TextMesh Pro`, ветка роли 1) — у себя заново не импортировать, иначе будет конфликт.
 - Перераспределение части роли 4 и подписанной сборки — решение капитана 9 дек: см. `DECISIONS.md` и `TASKS.md`.
@@ -20,6 +21,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 2: подсказку у кнопки «Действие» (текст по promptKey из OnInteractTargetChanged: «Взять головню», «Пометить»…) сейчас никто не выводит на экран — перевод уже есть: `LocKey.Get(promptKey, promptKey)` (A6, ветка feature/role2-ai)
 - [ ] от роли 3: главное меню в окне Game 2160×1080 стоит правее центра, а с 4 кнопками (после появления «Продолжить») нижняя «Выход» обрезана снизу — проверено в Play из SCN_Persistent
 - [x] от роли 3: окна UI_DangerBar и UI_Choice (уровень 3; UI-экраны теперь у тебя по TASKS.md) — логика в Scripts/Levels/LameSheepSacrifice: Progress 0–1, IsFilling, IsChoosing, ChoiceTimeLeft (секунды), LameSheepName, события ChoiceStarted/Sacrificed, кнопка вызывает Choose(). Отдай префабом — поставлю в SCN_L3_Revenge и выключу временный OnGUI (showDebugGui) → сделано: префабы UI_DangerBar и UI_Choice в Prefabs/UI (ветка feature/role1-player, PR не открыт); ставить так — см. запрос в твоей секции
 - [x] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно → сделано: действия "Swing" и "Dodge" в KasymActions, управление не отключается; кадров ещё нет (ветка feature/role1-player)
@@ -56,8 +58,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** A6 LocalizationManager kz/ru/en; A4 FPS — после сборки A2
-**Меняю файлы/системы:** Scripts/UI/Localization*, Localization/
+**Сейчас:** — (A6 готово к PR; A4 FPS — после сборки A2)
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 1 (9 дек): PR #26 — конфликт только в `DECISIONS.md` (обе ветки дописали записи). `git merge origin/main` в `feature/role2-ai`, оставить обе записи, push. После этого PR можно ревьюить и сливать. → сделал капитан: main влит в feature/role2-ai, обе записи оставлены. Перед новой работой сделай `git pull`.
@@ -70,6 +72,7 @@
 - [x] от роли 1 (решение капитана): окна мини-игр делает роль 1, тебе — облачка BubbleSystem и замер FPS. Окна UI_NameSheep и UI_MG_Spark больше не твои (запрос роли 3 выше переадресован)
 
 **Сделано (новые сверху):**
+- 2026-12-09 · A6 переводы: LocalizationManager (Scripts/UI) сам создаётся до первой сцены, читает Localization.csv, язык из SettingsData; смена в настройках — сразу на всех текстах, сохраняется; 56 ключей × kz/ru/en, заголовок «ҚАРТ / QART» (ветка feature/role2-ai, PR ждёт ревью) · Всем: как добавить ключ — блок «Общее». Роль 1: подсказка «Действие» не выводится — запрос в твоей секции. A13: заголовок меню уже из таблицы (LOC_Menu_Title). Префабы и общие файлы не менялись
 - 2026-12-09 · A12: номер овцы на спине (белые цифры 3×5 с чёрным контуром по форме, не зеркалятся) и имя над головой — только у ближайшей к Касыму овцы ближе 2 ю, чтобы имена не налезали; номер приходит из OnSheepNumbered и восстанавливается из GameManager.Data.sheep (ветка feature/role2-ai, PR ждёт ревью) · Номер ставится сам из MarkSheepGame (SheepNumbered уже вызывается). Казахские буквы в PressStart2P SDF есть все. В префабе AN_Sheep новые дочерние NameLabel и NumberMark — не удалять. Общие файлы не менялись
 - 2026-12-09 · A7 облачка: BubbleSystem создаёт себя сам в любой сцене (Resources/UI_BubbleSystem), рамки Say/Think/Memory (заглушки), 1–3 иконки, пиканье 3 раза на иконку ±10%; CombatSystem играет анимации Swing/Dodge через KasymAction (ветка feature/role2-ai, PR ждёт ревью) · Всем: облачко — `GameEvents.ShowBubble(transform, BubbleType.Say, new[]{"ICON_Wolf"}, "SFX_Beep_Kasym")`; иконка поверх иконки — `"ICON_WolfCub+ICON_DeadMark"`; Memory показывает клетки по одной раз в 0,8 с. Задача A8: ICON_X.png 12×12 (PPU 16, Point) в Art/Icons и перетащить спрайт в строку с тем же ID в Data/Icons/BubbleLibrary.asset. Задача A10: клип пиканья — в список beeps того же ассета (строки SFX_Beep_Kasym, _Kasym_Sad, _Grandson, _Hunter уже есть). Пока иконок нет — серый квадрат. Сцены не менялись, общие файлы не менялись
 - 2026-12-09 · Производительность без телефона: наш ИИ в среднем 0,02 мс на кадр в редакторе (стресс 10 овец + 6 волков — 0,03 мс), в эмуляторе BlueStacks Development-сборка Test_Role2 — 30 FPS (мин. ~21), ИИ меньше 1% кадра; счётчик FpsMeter (Scripts/Combat, только редактор и Development Build) (ветка feature/role2-ai, PR ждёт ревью) · Всем: Development-сборку можно собрать без keystore, но IL2CPP-сборке нужно много памяти — закрывайте BlueStacks/браузер, иначе dotnet.exe падает. Сборка сама меняет ProjectSettings и Assets/Settings — не коммитьте это случайно. Настоящий телефон ещё не проверен
@@ -121,14 +124,14 @@
 **Входящие запросы:**
 - [ ] от роли 3: ещё катсцены уровня 3 — CS_06_Revenge (начало уровня) и CS_07_Farewell (после «Оставить»: у LameSheepSacrifice есть поле farewellCutscene, уровень её просто запускает); финал CS_10_Found — после победы в уровне 3
 - [ ] от роли 3: префабы катсцен CS_03_Weather (уровень 1, после камня), CS_04_Forbidden (уровень 2, у входа в мазар), CS_05_Sleep (конец уровня 2 — поставлю в поле endCutscene у LevelController: уровень ждёт, пока PlayableDirector доиграет) — поставлю в сцены, напиши, когда готовы
-- [ ] от роли 2: перевод LOC_Act_TakeBrand («Взять головню») — подсказка у горящего костра (FireSource); значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
+- [ ] от роли 2: перевод LOC_Act_TakeBrand — сделано в A6; осталось: значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
 - [x] (передано роли 2 решением 9 дек, запрос продублирован в её секции) от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
 - [x] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ) → сделано ролью 1: Prefabs/Characters/UI_TouchControls (ветка feature/role1-player), тебе делать не нужно
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 - [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
 - [ ] от роли 1: UI_HUD (сердечки, холод, инвентарь) делает роль 1 — не начинай его, нужны только иконки и шрифт
-- [ ] от роли 1: на всех текстах меню стоит LocKey (Scripts/UI) — подключить перевод: один раз назначить `LocKey.Translator = key => строка` и вызывать `GameEvents.LanguageChanged`, префабы не менять. Ключи: LOC_Menu_Title, LOC_Menu_Play, LOC_Menu_Continue, LOC_Menu_Settings, LOC_Menu_Quit, LOC_Pause_Title, LOC_Pause_Checkpoint, LOC_Pause_Menu, LOC_Win_Title, LOC_Win_Next, LOC_Lose_Title, LOC_Lose_Retry, LOC_Level_1–4. Шрифт выбран: Tiny5 (OFL, лицензия в README) — посмотри, устраивает ли вид (строчная «а» похожа на «о»)
-- [ ] от роли 1: шрифт сменён на Press Start 2P (Tiny5 удалён); громкость и вибрация сохраняются в SettingsData — AudioManager читает их через `SaveSystem.LoadSettings()` (сигнала об изменении громкости нет: перечитывать или попросить). Иконки сердца, снежинки и ITEM_ уже есть. Новые ключи перевода: LOC_Settings_Music, LOC_Settings_Sfx, LOC_Settings_Language, LOC_Settings_Vibration, LOC_Settings_Buttons, LOC_Back, LOC_Menu_NewGameConfirm (две строки через перенос), LOC_Yes, LOC_No. На кнопке меню влезает до 15 букв
+- [x] от роли 1: на всех текстах меню стоит LocKey (Scripts/UI) — подключить перевод: один раз назначить `LocKey.Translator = key => строка` и вызывать `GameEvents.LanguageChanged`, префабы не менять. Ключи: LOC_Menu_Title, LOC_Menu_Play, LOC_Menu_Continue, LOC_Menu_Settings, LOC_Menu_Quit, LOC_Pause_Title, LOC_Pause_Checkpoint, LOC_Pause_Menu, LOC_Win_Title, LOC_Win_Next, LOC_Lose_Title, LOC_Lose_Retry, LOC_Level_1–4. Шрифт выбран: Tiny5 (OFL, лицензия в README) — посмотри, устраивает ли вид (строчная «а» похожа на «о»)
+- [ ] от роли 1: шрифт сменён на Press Start 2P (Tiny5 удалён); громкость и вибрация сохраняются в SettingsData — AudioManager читает их через `SaveSystem.LoadSettings()` (сигнала об изменении громкости нет: перечитывать или попросить). Иконки сердца, снежинки и ITEM_ уже есть. Новые ключи перевода: LOC_Settings_Music, LOC_Settings_Sfx, LOC_Settings_Language, LOC_Settings_Vibration, LOC_Settings_Buttons, LOC_Back, LOC_Menu_NewGameConfirm (две строки через перенос), LOC_Yes, LOC_No. На кнопке меню влезает до 15 букв → переводы и LocKey.Translator сделаны в A6 (роль 2, Localization.csv); AudioManager — задача A9
 
 **Сделано (новые сверху):**
 - —
