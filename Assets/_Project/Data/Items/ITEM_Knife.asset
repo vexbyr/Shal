@@ -15,5 +15,5 @@ MonoBehaviour:
   id: ITEM_Knife
   type: 1
   maxStack: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c6f975a26fa8fc5458326c3173ec4376, type: 3}
   nameKey: LOC_Item_Knife

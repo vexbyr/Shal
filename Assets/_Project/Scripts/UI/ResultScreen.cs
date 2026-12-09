@@ -34,7 +34,10 @@ namespace Shal
 
         private void OnDisable()
         {
-            UIManager.Instance.Changed -= Refresh;
+            if (UIManager.Exists)
+            {
+                UIManager.Instance.Changed -= Refresh;
+            }
             GameEvents.OnLevelComplete -= HandleLevelComplete;
             GameEvents.OnLevelFailed -= HandleLevelFailed;
             LevelController.LevelLost -= HandleLevelFailed;
