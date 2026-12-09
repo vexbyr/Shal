@@ -121,8 +121,8 @@
 
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** A14 UI_Objectives (текущая цель + окно списка целей)
+**Меняю файлы/системы:** Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: ещё катсцены уровня 3 — CS_06_Revenge (начало уровня) и CS_07_Farewell (после «Оставить»: у LameSheepSacrifice есть поле farewellCutscene, уровень её просто запускает); финал CS_10_Found — после победы в уровне 3
