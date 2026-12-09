@@ -146,6 +146,7 @@ namespace Shal
             IsFinished = true;
             IsLost = true;
 
+            GameEvents.LevelFailed(levelNumber);
             LevelLost?.Invoke(levelNumber);
         }
 

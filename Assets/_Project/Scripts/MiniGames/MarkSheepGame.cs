@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Shal
@@ -23,10 +24,13 @@ namespace Shal
 
         [SerializeField] private string paintItemId = "ITEM_Paint";
 
+        // Помеченные на этом уровне. Нужно, когда сцена запущена без GameManager (проверка в редакторе).
+        private readonly HashSet<int> markedHere = new HashSet<int>();
+
         // Какую овцу сейчас метим (её Index из SheepAgent).
         public int SheepIndex { get; private set; }
 
-        // Номер есть только здесь: в GameEvents.SheepMarked передаются индекс и имя.
+        // Всё сразу одним событием — удобно окну; остальные слушают GameEvents.
         public event Action<int, int, string> SheepNamed; // индекс, номер, имя
 
         private void OnEnable() => Current = this;
@@ -60,6 +64,10 @@ namespace Shal
         // Овца помечена, если у неё уже есть имя в данных прохождения.
         public static bool IsMarked(int sheepIndex)
         {
+            if (Current != null && Current.markedHere.Contains(sheepIndex))
+            {
+                return true;
+            }
             if (GameManager.Instance == null)
             {
                 return false;
@@ -83,7 +91,9 @@ namespace Shal
             number = Mathf.Clamp(number, MinNumber, MaxNumber);
             sheepName = CleanName(sheepName);
 
+            markedHere.Add(SheepIndex);
             SheepNamed?.Invoke(SheepIndex, number, sheepName);
+            GameEvents.SheepNumbered(SheepIndex, number);
             GameEvents.SheepMarked(SheepIndex, sheepName);
             Succeed();
         }
