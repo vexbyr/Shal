@@ -14,8 +14,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** боевые спрайты Касыма: Swing, Dodge, Hurt (импорт, проверка в Play)
+**Меняю файлы/системы:** Art/Characters (SPR_Kasym_Swing/Dodge/Hurt), README.md, DECISIONS.md
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно → сделано: действия "Swing" и "Dodge" в KasymActions, управление не отключается; кадров ещё нет (ветка feature/role1-player)
