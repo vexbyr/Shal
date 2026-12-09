@@ -86,10 +86,10 @@ namespace Shal
             body.gravityScale = 0f;
             body.freezeRotation = true;
             sprite = FindBodySprite();
-        if (numberMark != null)
-        {
-            markBaseX = numberMark.localPosition.x;
-        }
+            if (numberMark != null)
+            {
+                markBaseX = numberMark.localPosition.x;
+            }
         }
 
         private void OnEnable()
