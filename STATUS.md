@@ -93,7 +93,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
-- [ ] от роли 4: поставь префаб `Prefabs/UI/UI_Objectives` в SCN_Persistent рядом с UI_HUD (один на всю игру, ObjectiveManager уровня находит сам) — после слияния PR A14 (feature/role4-ui)
+- [ ] от роли 4: поставь префаб `Prefabs/UI/UI_Objectives` в SCN_Persistent рядом с UI_HUD (один на всю игру, ObjectiveManager уровня находит сам) — после слияния PR #34 (A14)
 - [ ] от роли 1: в docs/PRIVACY_POLICY.md разработчик «ShalTeam» → «Daniel Game Corporation» (так в README); игра теперь «Қарт» — проверь, что «Шал» в тексте для игрока не осталось
 - [x] к сведению от роли 1: по доске A1 роль 1 поставила окна в SCN_L1_Aul / SCN_L2_Mazar / SCN_L3_Revenge и выключила отладку (MiniGameTester, showDebugGui); ветка feature/role1-player, коммит 64fd19d, PR откроет роль 1
 - [x] от роли 1 (сделала роль 1 по доске A1, коммит 64fd19d в feature/role1-player — ничего ставить не нужно): поставить 4 префаба из Prefabs/UI (после слияния feature/role1-player): UI_NameSheep — в SCN_L1_Aul; UI_MG_Spark — в SCN_L2_Mazar; UI_DangerBar и UI_Choice — в SCN_L3_Revenge. В инспекторе ничего связывать не нужно (окна сами ищут игру в сцене), EventSystem не нужен. После этого: на MiniGameTester (MG_MarkSheep в L1, MG_Spark в L2) выключить компонент или убрать; в LameSheepSacrifice снять галочку showDebugGui. Окна поверх (sort order 15) закрывают экран полностью — тач-кнопки и ячейки под ними не нажимаются. Менять логику не пришлось
@@ -123,7 +123,7 @@
 
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
-**Сейчас:** — (A14 ждёт PR из feature/role4-ui)
+**Сейчас:** — (A14 — PR #34 ждёт ревью)
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
@@ -139,7 +139,7 @@
 - [ ] от роли 1: шрифт сменён на Press Start 2P (Tiny5 удалён); громкость и вибрация сохраняются в SettingsData — AudioManager читает их через `SaveSystem.LoadSettings()` (сигнала об изменении громкости нет: перечитывать или попросить). Иконки сердца, снежинки и ITEM_ уже есть. Новые ключи перевода: LOC_Settings_Music, LOC_Settings_Sfx, LOC_Settings_Language, LOC_Settings_Vibration, LOC_Settings_Buttons, LOC_Back, LOC_Menu_NewGameConfirm (две строки через перенос), LOC_Yes, LOC_No. На кнопке меню влезает до 15 букв → переводы и LocKey.Translator сделаны в A6 (роль 2, Localization.csv); AudioManager — задача A9
 
 **Сделано (новые сверху):**
-- 2026-12-10 · A14 `UI_Objectives` готов к PR (ветка feature/role4-ui). Префаб Prefabs/UI/UI_Objectives: справа вверху, левее паузы — только текущая цель (первая невыполненная в ObjectiveManager, «3/6» для счётных), выполнена → галочка + звук, через 1,5 с следующая; значок-листок → окно всех целей на паузе (выполненные зачёркнуты, будущие «???»). Что знать всем: в `UIScreenId` добавлен `Objectives` (в конец); новый ключ `LOC_Objectives_Title`; ObjectiveManager не менялся. Звук пока своим AudioSource (поле doneSound пустое) — после A9 переведу на AudioManager. Не проверено: открытие окна по клику (мои клики не доходили до Input System) — проверьте при ревью.
+- 2026-12-10 · A14 `UI_Objectives` — PR #34 (ветка feature/role4-ui). Префаб Prefabs/UI/UI_Objectives: справа вверху, левее паузы — только текущая цель (первая невыполненная в ObjectiveManager, «3/6» для счётных), выполнена → галочка + звук, через 1,5 с следующая; значок-листок → окно всех целей на паузе (выполненные зачёркнуты, будущие «???»). Что знать всем: в `UIScreenId` добавлен `Objectives` (в конец); новый ключ `LOC_Objectives_Title`; ObjectiveManager не менялся. Звук пока своим AudioSource (поле doneSound пустое) — после A9 переведу на AudioManager. Не проверено: открытие окна по клику (мои клики не доходили до Input System) — проверьте при ревью.
 
 ---
 
