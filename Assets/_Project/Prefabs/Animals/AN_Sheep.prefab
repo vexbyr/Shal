@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 426023932560186693}
   - component: {fileID: 4010959093018339894}
   - component: {fileID: 6717434198593876275}
+  - component: {fileID: 2132158823239208746}
   m_Layer: 0
   m_Name: AN_Sheep
   m_TagString: Untagged
@@ -328,6 +329,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.SheepMarkSpot
   promptKey: LOC_Act_Mark
   holdSeconds: 0
+--- !u!114 &2132158823239208746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100872762315390172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f3fc296a6cf56a4382089cb90c10c54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.SheepAnimator
+  body: {fileID: 8750562576072616521}
+  idle:
+  - {fileID: 6843897412933367, guid: 87793067b4d878a4d945ef615f4247df, type: 3}
+  - {fileID: 3823275800874544803, guid: 87793067b4d878a4d945ef615f4247df, type: 3}
+  walk:
+  - {fileID: -7778622586321980550, guid: 7956c5b58b9d714468cfdf07a4343d75, type: 3}
+  - {fileID: -3529386948956386691, guid: 7956c5b58b9d714468cfdf07a4343d75, type: 3}
+  - {fileID: 7623188160986451681, guid: 7956c5b58b9d714468cfdf07a4343d75, type: 3}
+  - {fileID: 250687612530872663, guid: 7956c5b58b9d714468cfdf07a4343d75, type: 3}
+  graze:
+  - {fileID: 8450583170715809285, guid: a26ccc662f09ea440ac58618ac816790, type: 3}
+  - {fileID: -6220717024781156612, guid: a26ccc662f09ea440ac58618ac816790, type: 3}
+  panic:
+  - {fileID: -1707437702735039164, guid: 5a72565f6632b664c893d4c9658f2ce7, type: 3}
+  - {fileID: 1016661789474038190, guid: 5a72565f6632b664c893d4c9658f2ce7, type: 3}
+  - {fileID: 3880483515216219266, guid: 5a72565f6632b664c893d4c9658f2ce7, type: 3}
+  - {fileID: -92840440766764759, guid: 5a72565f6632b664c893d4c9658f2ce7, type: 3}
+  lameIdle:
+  - {fileID: 6185754328515622172, guid: 1fe2258dd0017204d9bafc89b20822ac, type: 3}
+  - {fileID: -3903630629181276067, guid: 1fe2258dd0017204d9bafc89b20822ac, type: 3}
+  lameWalk:
+  - {fileID: 8535736340555428828, guid: a636159586cbd3d43beff63264c44463, type: 3}
+  - {fileID: 7181067336005335546, guid: a636159586cbd3d43beff63264c44463, type: 3}
+  - {fileID: 7465132434555537347, guid: a636159586cbd3d43beff63264c44463, type: 3}
+  - {fileID: -8992663468784467344, guid: a636159586cbd3d43beff63264c44463, type: 3}
+  lameGraze:
+  - {fileID: 5686760668357120776, guid: 979f9431f9ad7cf44984a2e87b85200c, type: 3}
+  - {fileID: -2702030201816578269, guid: 979f9431f9ad7cf44984a2e87b85200c, type: 3}
+  lamePanic:
+  - {fileID: -3613469918345472970, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
+  - {fileID: -6223843320149633756, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
+  - {fileID: 3304855849303519060, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
+  - {fileID: 6368443673828816471, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
 --- !u!1 &4679998015938925195
 GameObject:
   m_ObjectHideFlags: 0
