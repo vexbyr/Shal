@@ -27,7 +27,7 @@
 | A16 | Спрайты NPC аула: CH_Grandson (Idle + поворот спиной), CH_Neighbor, CH_Elder (Idle 2 кадра), AN_Lamb (Idle 2, Walk 4) (ICON_Blizzard уже сделан в A8); GDD «NPC в ауле» | — | Art/Characters, Art/Animals, Art/Icons | свободна |
 | A17 | Скрипты NPC: NpcTalker (наследник Interactable; облачко через GameEvents.ShowBubble, у внука 2-й раз — отворачивается), просьба соседки: AN_Lamb идёт за Касымом после «Действие», у соседки остаётся, ICON_Heart, необязательная цель OBJ_L1_Lamb; GDD «NPC в ауле» | — | Scripts/NPC, Prefabs/Characters/CH_*, Prefabs/Animals/AN_Lamb | свободна |
 | A18 | Расставить NPC и ягнёнка в SCN_L1_Aul (внук у дома, соседка у двора, старик у ворот, ягнёнок за аулом) | A16, A17 | SCN_L1_Aul | свободна |
-| A19 | Касым: новый облик CH_Kasym_v3 (PixelLab, утверждён капитаном 9 дек: ушанка, белая бородка, коричневая куртка с поясом) + удлинить куртку до колен (как чапан/пальто в фильме). Затем 6 листов тех же размеров (Idle, Walk, Kneel, Swing, Dodge, Hurt) → импорт Shal → Import Kasym Sprites. Арт — в Shal-art\kasym_v3 | — | Art/Characters | в работе: Алмасбек |
+| A19 | Касым: оставить старый облик (шапка с открытым лбом, чапан, борода) и сделать опрятным — решение капитана 10 дек; новый CH_Kasym_v3 отклонён | — | Art/Characters | готово к PR (feature/role1-player) |
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes | свободна |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines | свободна |
