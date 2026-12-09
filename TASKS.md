@@ -27,7 +27,9 @@
 | A16 | Спрайты NPC аула: CH_Grandson (Idle + поворот спиной), CH_Neighbor, CH_Elder (Idle 2 кадра), AN_Lamb (Idle 2, Walk 4) (ICON_Blizzard уже сделан в A8); GDD «NPC в ауле» | — | Art/Characters, Art/Animals, Art/Icons | свободна |
 | A17 | Скрипты NPC: NpcTalker (наследник Interactable; облачко через GameEvents.ShowBubble, у внука 2-й раз — отворачивается), просьба соседки: AN_Lamb идёт за Касымом после «Действие», у соседки остаётся, ICON_Heart, необязательная цель OBJ_L1_Lamb; GDD «NPC в ауле» | — | Scripts/NPC, Prefabs/Characters/CH_*, Prefabs/Animals/AN_Lamb | свободна |
 | A18 | Расставить NPC и ягнёнка в SCN_L1_Aul (внук у дома, соседка у двора, старик у ворот, ягнёнок за аулом) | A16, A17 | SCN_L1_Aul | свободна |
-| A19 | Касым: оставить старый облик (шапка с открытым лбом, чапан, борода) и сделать опрятным — решение капитана 10 дек; новый CH_Kasym_v3 отклонён | — | Art/Characters | готово к PR (feature/role1-player) |
+| A19 | Касым: оставить старый облик (шапка с открытым лбом, чапан, борода) и сделать опрятным — решение капитана 10 дек; новый CH_Kasym_v3 отклонён | — | Art/Characters | готово (PR #31) |
+| A20 | Подсказка у кнопки «Действие»: текст цели из `GameEvents.OnInteractTargetChanged` (promptKey → `LocKey.Get`) над/рядом с кнопкой, прятать, когда цели нет (запрос роли 2) | — | Scripts/UI/HudController или новый Scripts/UI/InteractPrompt*, Prefabs/UI/UI_HUD | свободна (система роли 1) |
+| A21 | Главное меню: по центру на 2160×1080, с 4 кнопками «Выход» не обрезается (запрос роли 3) | — | Prefabs/UI/UI_MainMenu, Scripts/UI/MainMenu* | свободна (система роли 1) |
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes | свободна |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines | свободна |
