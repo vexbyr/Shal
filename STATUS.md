@@ -58,9 +58,9 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** A10 звуки (A9 готово к PR); A4 FPS — после сборки A2
-**Меняю файлы/системы:** Audio/
-**Занял общие файлы:** —
+**Сейчас:** A13 название «Қарт» (A9 готово к PR; A10 вернул на доску); A4 FPS — после сборки A2
+**Меняю файлы/системы:** Prefabs/UI/UI_MainMenu (заголовок), README.md
+**Занял общие файлы:** ProjectSettings (только Product Name), docs/GDD.md (только заголовок)
 **Входящие запросы:**
 - [x] от роли 1 (9 дек): PR #26 — конфликт только в `DECISIONS.md` (обе ветки дописали записи). `git merge origin/main` в `feature/role2-ai`, оставить обе записи, push. После этого PR можно ревьюить и сливать. → сделал капитан: main влит в feature/role2-ai, обе записи оставлены. Перед новой работой сделай `git pull`.
 - [x] от роли 3: окна UI_NameSheep и UI_MG_Spark (теперь твоя задача по TASKS.md) → переадресовано роли 1 решением капитана — логика в Scripts/MiniGames: MarkSheepGame (Opened/Closed, SheepIndex, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла, Close()). Ссылку на мини-игру — полем в окне. Готовое окно отдай префабом — поставлю в SCN_L1_Aul (MG_MarkSheep) и SCN_L2_Mazar (MG_Spark) вместо временной MiniGameTester
