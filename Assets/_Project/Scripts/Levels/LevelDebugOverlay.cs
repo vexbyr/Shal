@@ -30,6 +30,19 @@ namespace Shal
                 y += 22;
             }
 
+            // Без HUD не видно подсказки у предмета: пишем клавишу и головню здесь.
+            if (GameManager.Instance == null)
+            {
+                y += 10;
+                GUI.Label(new Rect(10, y, 420, 24), "Головня: " + GameEvents.GetItemCount("ITEM_Brand") + "   (Пробел/ЛКМ — взмах, Shift — уклон)", small);
+                PlayerInteractor interactor = FindAnyObjectByType<PlayerInteractor>();
+                if (interactor != null && interactor.CurrentTarget != null)
+                {
+                    GUIStyle hint = new GUIStyle(GUI.skin.box) { fontSize = 22 };
+                    GUI.Box(new Rect(330, 400, 300, 40), "[E] " + interactor.CurrentTarget.PromptKey, hint);
+                }
+            }
+
             // С SCN_Persistent победу и поражение покажут окна роли 1, здесь не дублируем.
             if (level == null || !level.IsFinished || GameManager.Instance != null)
             {
