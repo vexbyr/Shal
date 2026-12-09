@@ -18,8 +18,14 @@ namespace Shal
         private const float FollowSpeed = 3.3f;
         // Бродит не дальше этого радиуса от старта.
         private const float WanderRadius = 2f;
-        // Держится позади Касыма на таком расстоянии: ближе FollowMin стоит, дальше — догоняет.
+        // Держится позади Касыма: ближе FollowMin останавливается, а снова идёт, только когда
+        // Касым отошёл дальше FollowStart. Запас между ними убирает дёрганье «стоп — бег — стоп».
         private const float FollowMin = 1f;
+        private const float FollowStart = 1.4f;
+        // Скорость плавно растёт с расстоянием: на FollowMin + 1 ю — уже полная.
+        private const float FollowRamp = 1f;
+        // Медленнее этого спрайт не поворачиваем, иначе он мигает влево-вправо на месте.
+        private const float FlipSpeed = 0.3f;
         // Ближе этого к соседке — ягнёнок дома.
         private const float HomeDistance = 2f;
         private const float PauseMin = 0.5f;
@@ -31,6 +37,7 @@ namespace Shal
         private float pauseTimer;
         private Transform player;
         private bool objectiveSent;
+        private bool walking;
 
         public LambState State { get; private set; } = LambState.Wander;
 
@@ -39,6 +46,8 @@ namespace Shal
             body = GetComponent<Rigidbody2D>();
             body.gravityScale = 0f;
             body.freezeRotation = true;
+            // Как у Касыма: сглаживать движение между кадрами физики, иначе рядом с плавной камерой дёргается.
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
             if (sprite == null)
             {
                 sprite = GetComponentInChildren<SpriteRenderer>();
@@ -72,7 +81,7 @@ namespace Shal
             }
 
             body.linearVelocity = velocity;
-            if (Mathf.Abs(velocity.x) > 0.01f && sprite != null)
+            if (Mathf.Abs(velocity.x) > FlipSpeed && sprite != null)
             {
                 sprite.flipX = velocity.x < 0f;
             }
@@ -118,7 +127,23 @@ namespace Shal
             }
 
             Vector2 toPlayer = (Vector2)player.position - body.position;
-            return toPlayer.magnitude > FollowMin ? toPlayer.normalized * FollowSpeed : Vector2.zero;
+            float distance = toPlayer.magnitude;
+            if (walking && distance < FollowMin)
+            {
+                walking = false;
+            }
+            else if (!walking && distance > FollowStart)
+            {
+                walking = true;
+            }
+            if (!walking)
+            {
+                return Vector2.zero;
+            }
+
+            // Чем дальше Касым, тем быстрее — подходит к нему плавно, без рывка.
+            float speed = FollowSpeed * Mathf.Clamp01((distance - FollowMin) / FollowRamp);
+            return toPlayer.normalized * Mathf.Max(speed, WanderSpeed);
         }
 
         private void GoHome()
