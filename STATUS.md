@@ -12,8 +12,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** меню, пауза, победа/поражение (+ пиксельный шрифт)
-**Меняю файлы/системы:** Scripts/UI, Prefabs/UI, Art/UI/Fonts, Test_Role1, Assets/TextMesh Pro (импорт TMP Essentials)
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно
@@ -22,6 +22,7 @@
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Меню и экраны: UI_MainMenu, UI_Pause (кнопка паузы справа вверху, «Назад» Android), UI_Win, UI_Lose, UI_ChapterTitle в Prefabs/UI; шрифт Tiny5 с казахскими буквами (Art/UI/Fonts, теперь шрифт TMP по умолчанию); проверено в редакторе на 2400×1080, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Всем: добавлены TMP Essentials (Assets/TextMesh Pro) — не импортируйте их у себя повторно. Sort order: титр 19, кнопка паузы 11, окна 20. Кнопка паузы занимает правый верхний угол 176×176 — список целей ставить левее или ниже. Общие файлы не менялись
 - 2026-12-09 · Собран тестовый APK Test_Role2 (Development, IL2CPP, ARM64) для замера FPS; в репозиторий не добавлен, на телефоне не проверен · Роль 2: файл пришлёт Алмасбек. Графика — Auto Graphics API (Vulkan, затем OpenGL ES 3), настройку не менял. Общие файлы не менялись
 - 2026-12-09 · UI_HUD в Prefabs/UI: 10 сердечек, шкала холода, 5 ячеек (тап → UseInventorySlot, «нет места» — красное мигание), прячется без Касыма и в катсценах; проверено в Play на 2400×1080, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Роль 3: поставить один UI_HUD в SCN_Persistent рядом с UI_TouchControls (EventSystem для тапов создаёт UI_TouchControls). Роль 4: нужны иконки сердца, снежинки, ITEM_ (поле icon в Data/Items подхватится само) и шрифт с казахскими буквами; цели (правый верх) — место оставлено, HUD их не показывает. Ячейки имеют свой sort order 11 (остальной HUD 5): окнам паузы и мини-игр ставить 12 и больше. При размере кнопок 1,5 на экране 16:9 «Уклон» по расчёту заезжает под 5-ю ячейку. Общие файлы не менялись
 - 2026-12-09 · Собран тестовый APK Test_Role1 для проверки управления на телефоне (в репозиторий не добавлен; на телефоне ещё не проверен) · Роль 3: Android-сборка на компьютере роли 1 проходит (IL2CPP, ARM64, Development). Unity при сборке сам меняет ProjectSettings и Assets/Settings (URP) — после сборки проверять `git status`. Общие файлы не менялись
@@ -71,6 +72,7 @@
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [ ] от роли 2: при первой сборке на телефон — дай мне APK или 5 минут с телефоном: сниму FPS и скриншот Profiler (задача роли 2). В эмуляторе BlueStacks Development-сборка с Vulkan падала при запуске, с OpenGL ES работала — проверь Vulkan на телефонах; Log Events у FlockController/WolfPack/CombatSystem на уровнях держи выключенными (лог в сборке даёт рывки 10 мс)
 - [x] от роли 2: открой PR feature/role3-levels → main — я посмотрел ветку, конфликтов нет, сразу солью (после этого переведу SheepAgent на ваши поля Sheep, второго блока не будет)
+- [ ] от роли 1: поставить UI_MainMenu в SCN_Menu, а UI_Pause, UI_Win, UI_Lose, UI_ChapterTitle — в SCN_Persistent (рядом с UI_HUD и UI_TouchControls; UIManager ставить не нужно, создаётся сам). Победу вызывать как сейчас (LevelController.Win), экран открывается сам поверх следующего уровня. Поражение работает по LevelController.LevelLost; по желанию добавь в Lose() строку `GameEvents.LevelFailed(levelNumber);` — для звука и других слушателей. «Играть» ведёт в SCN_L1_Aul, он пока пустой (ветка feature/role1-player)
 
 **Сделано (новые сверху):**
 - 2026-12-09 — SCN_L2_Mazar на заглушках (тайлов ещё нет): мазар с дверью, надгробие (MG_Forgive), место костра (MG_Spark), загон `SheepPen`, 8 палок `PROP_Stick` (нужно 6), дерево с местом для Орлика, Касым + CameraRig + 6 овец (№6 хромая) + FlockController, чекпоинт CP_L2_Start, темнеет за 120 с (`DuskLight` на Global Light 2D). LevelController: новое поле endCutscene (PlayableDirector) — уровень ждёт конец катсцены. Роль 4: CS_04_Forbidden и CS_05_Sleep поставлю в сцену, когда будут префабы. Роль 2: FireSource должен слушать OnFireLit — место костра в мазаре.
@@ -93,6 +95,7 @@
 - [ ] от роли 1: «Уклон» = <Gamepad>/buttonEast совпадает с UI/Cancel — учти в меню
 - [ ] от роли 1: посмотреть и утвердить спрайты Касыма как эталон (Art/Characters в ветке feature/role1-player)
 - [ ] от роли 1: UI_HUD (сердечки, холод, инвентарь) делает роль 1 — не начинай его, нужны только иконки и шрифт
+- [ ] от роли 1: на всех текстах меню стоит LocKey (Scripts/UI) — подключить перевод: один раз назначить `LocKey.Translator = key => строка` и вызывать `GameEvents.LanguageChanged`, префабы не менять. Ключи: LOC_Menu_Title, LOC_Menu_Play, LOC_Menu_Continue, LOC_Menu_Settings, LOC_Menu_Quit, LOC_Pause_Title, LOC_Pause_Checkpoint, LOC_Pause_Menu, LOC_Win_Title, LOC_Win_Next, LOC_Lose_Title, LOC_Lose_Retry, LOC_Level_1–4. Шрифт выбран: Tiny5 (OFL, лицензия в README) — посмотри, устраивает ли вид (строчная «а» похожа на «о»)
 
 **Сделано (новые сверху):**
 - —
