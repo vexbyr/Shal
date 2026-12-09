@@ -15,11 +15,11 @@
 | A4 | Замер FPS на телефоне + скриншот Profiler (требование курса) | A2 | — | свободна |
 | A5 | Исправление багов из A3 (берёт тот, чья система; иначе любой) | A3 | по багу | свободна |
 | A6 | `LocalizationManager` kz/ru/en: подключить к `LocKey.Translator`, таблица всех LOC_ ключей (ключи — в префабах и STATUS.md), выбор языка из настроек | — | Scripts/UI/Localization*, Localization/ | свободна |
-| A7 | `BubbleSystem` + `BubbleLibrary`: рамки Say/Think/Memory, слушает `GameEvents.OnShowBubble` | — | Scripts/UI/Bubble*, Prefabs/UI/UI_Bubble* (+ Prefabs/UI/Resources/UI_BubbleSystem, Data/Icons/BubbleLibrary, Art/UI/Bubbles) | в работе: Даниял |
+| A7 | `BubbleSystem` + `BubbleLibrary`: рамки Say/Think/Memory, слушает `GameEvents.OnShowBubble` | — | Scripts/UI/Bubble*, Prefabs/UI/UI_Bubble* (+ Prefabs/UI/Resources/UI_BubbleSystem, Data/Icons/BubbleLibrary, Art/UI/Bubbles) | PR #26 |
 | A8 | 24 иконки `ICON_` 12×12 (PixelLab, по Арт-гайду) для облачков | — | Art/Icons | свободна |
 | A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ | свободна |
 | A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ | свободна |
-| A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | готово к PR (feature/role3-levels, docs/PRIVACY_POLICY.md) |
+| A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | готово (PR #25) |
 | A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | B3 (префаб AN_Sheep меняется в PR роли 3 — ждём слияния, иначе конфликт префаба) | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | свободна |
 | A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | свободна |
 | A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives | свободна |
@@ -37,10 +37,10 @@
 
 | № | Задача | Нужно до | Файлы | Статус |
 | --- | --- | --- | --- | --- |
-| B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | готово к PR (feature/role3-levels) |
-| B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | готово к PR (feature/role3-levels) |
-| B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | готово к PR (feature/role3-levels; анимации кадров нет — один кадр, поворот flipX) |
-| B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | готово к PR (feature/role3-levels; огонь костра — FX_Fire роли 2, не трогал) |
+| B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | готово (PR #25) |
+| B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | готово (PR #25) |
+| B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | готово (PR #25; анимации кадров нет — один кадр, поворот flipX) |
+| B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | готово (PR #25; огонь костра — FX_Fire роли 2, не трогал) |
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* | свободна |
 | B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | свободна |
 | B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters | свободна |

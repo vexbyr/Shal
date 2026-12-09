@@ -22,7 +22,7 @@ namespace Shal
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
             GUIStyle small = new GUIStyle(GUI.skin.label) { fontSize = 16 };
-            float y = 70;
+            float y = 130; // ниже сердечек и шкалы холода HUD
             foreach (Objective objective in objectives.Objectives)
             {
                 string mark = objective.done ? "[x] " : "[ ] ";
