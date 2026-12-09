@@ -26,6 +26,9 @@ namespace Shal
             ImportSheet("Idle", 4, 4f, Directions);
             ImportSheet("Walk", 6, 8f, Directions);
             ImportSheet("Kneel", 3, 6f, DownOnly);
+            ImportSheet("Swing", 4, 12f, Directions);
+            ImportSheet("Dodge", 3, 12f, Directions);
+            ImportSheet("Hurt", 2, 10f, Directions);
             AssetDatabase.SaveAssets();
         }
 
