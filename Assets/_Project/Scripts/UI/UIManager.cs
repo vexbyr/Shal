@@ -28,6 +28,10 @@ namespace Shal
             }
         }
 
+        // Для OnDisable экранов: при выходе из игры UIManager уже могли удалить,
+        // и обращение к Instance создало бы новый объект на пустом месте.
+        public static bool Exists => instance != null;
+
         public UIScreenId Current { get; private set; }
 
         // Экраны подписываются и по этому событию показывают или прячут себя.
@@ -36,6 +40,7 @@ namespace Shal
         private bool hasPlayer;
         private bool inCutscene;
         private int pauseScreens;
+        private Action backAction; // окно поверх паузы или меню (настройки, подтверждение)
 
         // Можно ли сейчас открыть паузу: идёт уровень, Касым жив, не катсцена
         // и игру не остановил кто-то другой (мини-игра).
@@ -68,7 +73,12 @@ namespace Shal
                 return;
             }
 
-            if (Current == UIScreenId.Pause)
+            // Сначала закрывается самое верхнее окошко, а не вся пауза.
+            if (backAction != null)
+            {
+                backAction();
+            }
+            else if (Current == UIScreenId.Pause)
             {
                 Close();
             }
@@ -82,6 +92,17 @@ namespace Shal
         public void AddPauseScreen() => pauseScreens++;
 
         public void RemovePauseScreen() => pauseScreens--;
+
+        // Что сделает «Назад», пока открыто окошко поверх меню или паузы.
+        public void SetBackAction(Action close) => backAction = close;
+
+        public void ClearBackAction(Action close)
+        {
+            if (backAction == close)
+            {
+                backAction = null;
+            }
+        }
 
         public void Open(UIScreenId screen)
         {

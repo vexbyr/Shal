@@ -12,6 +12,7 @@ namespace Shal
         [SerializeField] private Button checkpointButton;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button menuButton;
+        [SerializeField] private SettingsScreen settings;
         [SerializeField] private string menuScene = "SCN_Menu";
 
         private void Awake()
@@ -20,7 +21,7 @@ namespace Shal
             resumeButton.onClick.AddListener(() => UIManager.Instance.Close());
             checkpointButton.onClick.AddListener(ToCheckpoint);
             menuButton.onClick.AddListener(ToMenu);
-            settingsButton.interactable = false; // окно настроек — следующая задача
+            settingsButton.onClick.AddListener(() => settings.Show());
         }
 
         private void OnEnable()
@@ -32,6 +33,10 @@ namespace Shal
 
         private void OnDisable()
         {
+            if (!UIManager.Exists)
+            {
+                return;
+            }
             UIManager.Instance.RemovePauseScreen();
             UIManager.Instance.Changed -= Refresh;
         }
@@ -41,7 +46,15 @@ namespace Shal
         // Кнопка паузы видна только когда паузу действительно можно открыть.
         private void Update() => pauseButton.gameObject.SetActive(UIManager.Instance.CanPause);
 
-        private void Refresh() => window.SetActive(UIManager.Instance.Current == UIScreenId.Pause);
+        private void Refresh()
+        {
+            bool paused = UIManager.Instance.Current == UIScreenId.Pause;
+            window.SetActive(paused);
+            if (!paused)
+            {
+                settings.Hide();
+            }
+        }
 
         private void ToCheckpoint()
         {

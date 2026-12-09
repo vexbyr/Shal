@@ -8,8 +8,8 @@ namespace Shal
     {
         [SerializeField] private BalanceConfig balance;
         [SerializeField] private Image[] hearts; // слева направо
-        [SerializeField] private Color fullColor = new Color32(0xC2, 0x30, 0x2E, 0xFF);
-        [SerializeField] private Color emptyColor = new Color32(0x3A, 0x2F, 0x3B, 0xFF);
+        [SerializeField] private Sprite fullHeart;
+        [SerializeField] private Sprite emptyHeart;
 
         private void OnEnable()
         {
@@ -24,7 +24,7 @@ namespace Shal
             for (int i = 0; i < hearts.Length; i++)
             {
                 hearts[i].gameObject.SetActive(i < balance.playerMaxHealth);
-                hearts[i].color = i < health ? fullColor : emptyColor;
+                hearts[i].sprite = i < health ? fullHeart : emptyHeart;
             }
         }
     }

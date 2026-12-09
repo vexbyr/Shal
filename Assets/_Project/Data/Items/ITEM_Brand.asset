@@ -15,5 +15,5 @@ MonoBehaviour:
   id: ITEM_Brand
   type: 3
   maxStack: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 156d48d8f2c32cd44ab4ba54b1318dc7, type: 3}
   nameKey: LOC_Item_Brand

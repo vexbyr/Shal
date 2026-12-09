@@ -15,5 +15,5 @@ MonoBehaviour:
   id: ITEM_Paint
   type: 0
   maxStack: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 819d9335f984f4445941e4208c15785f, type: 3}
   nameKey: LOC_Item_Paint
