@@ -58,8 +58,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** — (A9 и A13 готовы к PR; A4 FPS — после сборки A2)
-**Меняю файлы/системы:** —
+**Сейчас:** A17 скрипты NPC аула (A13 готово к PR); A4 FPS — после сборки A2
+**Меняю файлы/системы:** Scripts/NPC, Prefabs/Characters/CH_Grandson/CH_Neighbor/CH_Elder, Prefabs/Animals/AN_Lamb
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 1 (9 дек): PR #26 — конфликт только в `DECISIONS.md` (обе ветки дописали записи). `git merge origin/main` в `feature/role2-ai`, оставить обе записи, push. После этого PR можно ревьюить и сливать. → сделал капитан: main влит в feature/role2-ai, обе записи оставлены. Перед новой работой сделай `git pull`.
@@ -72,8 +72,8 @@
 - [x] от роли 1 (решение капитана): окна мини-игр делает роль 1, тебе — облачка BubbleSystem и замер FPS. Окна UI_NameSheep и UI_MG_Spark больше не твои (запрос роли 3 выше переадресован)
 
 **Сделано (новые сверху):**
-- 2026-12-10 · A13: Product Name = «Қарт» (имя приложения на телефоне), запасной текст заголовка меню «ҚАРТ», заголовки README и GDD (ветка feature/role2-ai, PR вместе с A9) · ProjectSettings менялся только в строке productName; package name, namespace Shal, ID не менялись. ProjectSettings и docs/GDD.md свободны
-- 2026-12-09 · A9 AudioManager: создаётся сам в любой сцене (Audio/Resources/AudioManager), музыка по сцене (меню/пролог → MUS_Title, L1 → MUS_Steppe, L2 → MUS_Fog, L3 → MUS_Night_Tension, L4 → MUS_Fight) с кроссфейдом 1,5 с, CS_06/07 → MUS_Sorrow, CS_10 → MUS_Credits; сам играет звуки по GameEvents (урон, взмах, уклон, костёр, цель, поражение, отставшая овца, метка, ветер по погоде) и звуки волков; громкость из настроек (музыка ×0,5) (ветка feature/role2-ai, PR ждёт ревью) · Всем: сыграть звук из своей системы — `AudioManager.Instance?.PlaySfx("SFX_Spark");` (нет клипа — тихо). Звуки без «хозяина», подключите у себя одной строкой: **роль 1** — SFX_UI_Click (кнопки), SFX_Steps_Grass/SFX_Steps_Snow (шаги), SFX_Stick_Pickup (подбор); **роль 3** — SFX_Spark (SparkGame), SFX_Dig_Snow; **катсцены** — SFX_Jeep_Engine, SFX_Horse_Neigh, SFX_Horse_Neigh_Cut. Звуки кладутся в Audio/SFX и Audio/Music и вписываются в Audio/AudioLibrary.asset (задача A10). Сцены и общие файлы не менялись
+- 2026-12-10 · A13: Product Name = «Қарт» (имя приложения на телефоне), запасной текст заголовка меню «ҚАРТ», заголовки README и GDD (ветка feature/role2-ai, PR ждёт ревью) · ProjectSettings менялся только в строке productName; package name, namespace Shal, ID не менялись. ProjectSettings и docs/GDD.md свободны
+- 2026-12-10 · A9 и A10 (звук) вернул на доску свободными — их берёт роль 3 или 4. Мой черновик A9 (AudioManager: музыка по сцене с кроссфейдом, звуки по GameEvents и волков, громкость из настроек, проверен на тестовых тонах) из ветки убран, но лежит в истории Git: `git cherry-pick 85a46ab 8ca1832 772dcbf` — можно взять целиком. Список описаний звуков для ElevenLabs — у меня, попросите
 - 2026-12-09 · A8 иконки облачков: 25 ICON_ 12×12 в Art/Icons (вкл. ICON_Blizzard из A16), только цвета палитры, вписаны в Data/Icons/BubbleLibrary — облачка показывают картинки (ветка feature/role2-ai, PR ждёт ревью) · Всем: ICON_Cross кладётся поверх: `"ICON_Wolf+ICON_Cross"` = «волк нельзя». A15 (вступления) теперь можно делать — иконки есть. Нарисованы вручную, источник в README. Общие файлы не менялись
 - 2026-12-09 · A6 переводы: LocalizationManager (Scripts/UI) сам создаётся до первой сцены, читает Localization.csv, язык из SettingsData; смена в настройках — сразу на всех текстах, сохраняется; 56 ключей × kz/ru/en, заголовок «ҚАРТ / QART» (ветка feature/role2-ai, PR ждёт ревью) · Всем: как добавить ключ — блок «Общее». Роль 1: подсказка «Действие» не выводится — запрос в твоей секции. A13: заголовок меню уже из таблицы (LOC_Menu_Title). Префабы и общие файлы не менялись
 - 2026-12-09 · A12: номер овцы на спине (белые цифры 3×5 с чёрным контуром по форме, не зеркалятся) и имя над головой — только у ближайшей к Касыму овцы ближе 2 ю, чтобы имена не налезали; номер приходит из OnSheepNumbered и восстанавливается из GameManager.Data.sheep (ветка feature/role2-ai, PR ждёт ревью) · Номер ставится сам из MarkSheepGame (SheepNumbered уже вызывается). Казахские буквы в PressStart2P SDF есть все. В префабе AN_Sheep новые дочерние NameLabel и NumberMark — не удалять. Общие файлы не менялись
@@ -93,6 +93,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
+- [ ] от роли 4 (B7, после слияния PR #35 и PR #36): поставь катсцены из Prefabs/Cutscenes, в инспекторе ничего связывать не надо: **CS_03_Weather** — в SCN_L1_Aul в точку (18, 0), где Zone_Fog (полоса-триггер 1,5×40 поперёк дороги, Касым прошёл — катсцена, один раз; Zone_Fog можно оставить — туман включится и так). **CS_04_Forbidden** — в SCN_L2_Mazar в (0, 0) (триггер сам стоит в дверном проёме мазара (0; −1,5)). **CS_05_Sleep** — в SCN_L2_Mazar в (0, 0) и перетащи его в поле endCutscene у LevelController. Камера CS_05 смотрит на Орлика в (10,6; 10,2): если сдвинешь Orlik_Placeholder — скажи, перестрою
 - [ ] от роли 4: поставь префаб `Prefabs/UI/UI_Objectives` в SCN_Persistent рядом с UI_HUD (один на всю игру, ObjectiveManager уровня находит сам) — после слияния PR #34 (A14)
 - [ ] от роли 1: в docs/PRIVACY_POLICY.md разработчик «ShalTeam» → «Daniel Game Corporation» (так в README); игра теперь «Қарт» — проверь, что «Шал» в тексте для игрока не осталось
 - [x] к сведению от роли 1: по доске A1 роль 1 поставила окна в SCN_L1_Aul / SCN_L2_Mazar / SCN_L3_Revenge и выключила отладку (MiniGameTester, showDebugGui); ветка feature/role1-player, коммит 64fd19d, PR откроет роль 1
@@ -123,12 +124,12 @@
 
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
-**Сейчас:** B5 CutsceneDirector (A14 — PR #34 ждёт ревью)
-**Меняю файлы/системы:** Scripts/Cutscenes
+**Сейчас:** — (A14 — PR #34, B5 — PR #35, B7 — PR #36)
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3: ещё катсцены уровня 3 — CS_06_Revenge (начало уровня) и CS_07_Farewell (после «Оставить»: у LameSheepSacrifice есть поле farewellCutscene, уровень её просто запускает); финал CS_10_Found — после победы в уровне 3
-- [ ] от роли 3: префабы катсцен CS_03_Weather (уровень 1, после камня), CS_04_Forbidden (уровень 2, у входа в мазар), CS_05_Sleep (конец уровня 2 — поставлю в поле endCutscene у LevelController: уровень ждёт, пока PlayableDirector доиграет) — поставлю в сцены, напиши, когда готовы
+- [x] от роли 3 (готово в B7, ветка feature/role4-cs-levels; куда ставить — запрос в твоей секции): префабы катсцен CS_03_Weather (уровень 1, после камня), CS_04_Forbidden (уровень 2, у входа в мазар), CS_05_Sleep (конец уровня 2 — поставлю в поле endCutscene у LevelController: уровень ждёт, пока PlayableDirector доиграет) — поставлю в сцены, напиши, когда готовы
 - [ ] от роли 2: перевод LOC_Act_TakeBrand — сделано в A6; осталось: значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
 - [x] (передано роли 2 решением 9 дек, запрос продублирован в её секции) от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
 - [x] от роли 1: кнопку «Действие» прятать с самого начала, показывать по OnInteractTargetChanged (непустой ключ) → сделано ролью 1: Prefabs/Characters/UI_TouchControls (ветка feature/role1-player), тебе делать не нужно
@@ -139,6 +140,8 @@
 - [ ] от роли 1: шрифт сменён на Press Start 2P (Tiny5 удалён); громкость и вибрация сохраняются в SettingsData — AudioManager читает их через `SaveSystem.LoadSettings()` (сигнала об изменении громкости нет: перечитывать или попросить). Иконки сердца, снежинки и ITEM_ уже есть. Новые ключи перевода: LOC_Settings_Music, LOC_Settings_Sfx, LOC_Settings_Language, LOC_Settings_Vibration, LOC_Settings_Buttons, LOC_Back, LOC_Menu_NewGameConfirm (две строки через перенос), LOC_Yes, LOC_No. На кнопке меню влезает до 15 букв → переводы и LocKey.Translator сделаны в A6 (роль 2, Localization.csv); AudioManager — задача A9
 
 **Сделано (новые сверху):**
+- 2026-12-10 · B7 катсцены CS_03_Weather (12 с), CS_04_Forbidden (8 с), CS_05_Sleep (15 с) — PR #36 (ветка feature/role4-cs-levels; в ней же код B5, сливать после PR #35). Префабы в Prefabs/Cutscenes, Timeline в Timelines. Что знать всем: Касым в катсценах настоящий (облачко над объектом с тегом Player); погоду катсцена меняет через `GameEvents.WeatherChanged`; затемнения — экран поверх игры внутри префаба; CS_05 включает свою камеру Cinemachine (приоритет 10) на Орлика. Новое: `CutsceneTrigger` — зона, Касым зашёл → катсцена один раз; в `CutsceneCues` методы `SetWeather("FogOrWind")` и `KasymAction("Kneel")` для Signal-меток. Пересобрать: Shal → Role 4 → Build cutscenes CS_03, CS_04, CS_05. Пока нет звука (A9) и анимации «лёг спать» (B11, сейчас Kneel). Общие файлы не менялись.
+- 2026-12-10 · B5 `CutsceneDirector` — PR #35 (ветка feature/role4-cutscenes; сливать после PR #34). Что знать всем: на корне каждого префаба катсцены `CS_XX` стоит CutsceneDirector (поле cutsceneId) рядом с PlayableDirector — он сам шлёт `GameEvents.CutsceneStart/End`. Запуск: `CutsceneDirector.Play("CS_05_Sleep")`, или как сейчас у роли 3 — `director.Play()` по ссылке (LevelController.endCutscene, LameSheepSacrifice.farewellCutscene работают без правок), или галочка playOnStart (для CS_06 в начале уровня). Кнопка «Пропустить» (+ Esc / «Назад») появляется сама во время любой катсцены, в сцены её ставить не нужно; пропуск = перемотка в конец + Stop, событие stopped приходит. Облачка в катсценах — CutsceneCues + Signal-метки. Новая катсцена: меню Shal → Role 4 → Create cutscene from template.
 - 2026-12-10 · A14 `UI_Objectives` — PR #34 (ветка feature/role4-ui). Префаб Prefabs/UI/UI_Objectives: справа вверху, левее паузы — только текущая цель (первая невыполненная в ObjectiveManager, «3/6» для счётных), выполнена → галочка + звук, через 1,5 с следующая; значок-листок → окно всех целей на паузе (выполненные зачёркнуты, будущие «???»). Что знать всем: в `UIScreenId` добавлен `Objectives` (в конец); новый ключ `LOC_Objectives_Title`; ObjectiveManager не менялся. Звук пока своим AudioSource (поле doneSound пустое) — после A9 переведу на AudioManager. Не проверено: открытие окна по клику (мои клики не доходили до Input System) — проверьте при ревью.
 
 ---
