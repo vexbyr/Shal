@@ -38,9 +38,9 @@
 | № | Задача | Нужно до | Файлы | Статус |
 | --- | --- | --- | --- | --- |
 | B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | готово к PR (feature/role3-levels) |
-| B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | в работе: Ұлықпан |
+| B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | готово к PR (feature/role3-levels) |
 | B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | свободна |
-| B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | свободна |
+| B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | готово к PR (feature/role3-levels; огонь костра — FX_Fire роли 2, не трогал) |
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* | свободна |
 | B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | свободна |
 | B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters | свободна |
