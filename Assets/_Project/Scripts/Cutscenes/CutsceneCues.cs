@@ -3,18 +3,18 @@ using UnityEngine;
 
 namespace Shal
 {
-    // Облачка внутри катсцены по Signal-меткам Timeline (GDD: «облачка и звуки запускаются Signal-метками»).
-    // Как пользоваться:
-    // 1) в инспекторе этого компонента заполнить список cues: ID реплики, кто говорит, рамка, иконки, пиканье;
-    // 2) на дорожке Signal в Timeline поставить метку, в SignalReceiver выбрать CutsceneCues.ShowBubble
-    //    и вписать ID реплики, например «hunter_ask».
+    // Что катсцена делает по Signal-меткам Timeline (GDD: «облачка и звуки запускаются Signal-метками»).
+    // В SignalReceiver на метку вешается один из методов ниже со строкой-параметром:
+    //   ShowBubble("ask")         — облачко из списка cues по ID;
+    //   KasymAction("Kneel")      — разовая анимация Касыма (KasymActions роли 1);
+    //   SetWeather("FogOrWind")   — сменить погоду: туман, снег и холод включаются сами.
     public class CutsceneCues : MonoBehaviour
     {
         [Serializable]
         public class BubbleCue
         {
             public string id = "";
-            public Transform who;                       // над кем облачко (актёр внутри префаба)
+            public Transform who;                       // над кем облачко; пусто — над настоящим Касымом
             public BubbleType type = BubbleType.Say;
             public string[] icons = { "ICON_" };        // по порядку, как в таблице катсцен GDD
             public string beepId = "SFX_Beep_Kasym";    // пусто — без пиканья
@@ -22,18 +22,42 @@ namespace Shal
 
         [SerializeField] private BubbleCue[] cues = new BubbleCue[0];
 
-        // Вызывается из SignalReceiver (UnityEvent со строкой).
         public void ShowBubble(string cueId)
         {
             foreach (BubbleCue cue in cues)
             {
                 if (cue.id == cueId)
                 {
-                    GameEvents.ShowBubble(cue.who, cue.type, cue.icons, cue.beepId);
+                    Transform who = cue.who != null ? cue.who : FindKasym();
+                    if (who != null)
+                    {
+                        GameEvents.ShowBubble(who, cue.type, cue.icons, cue.beepId);
+                    }
                     return;
                 }
             }
             Debug.LogWarning($"CutsceneCues: реплики {cueId} нет в списке на {name}");
+        }
+
+        public void KasymAction(string action) => GameEvents.KasymAction(action);
+
+        public void SetWeather(string weather)
+        {
+            if (Enum.TryParse(weather, out WeatherType type))
+            {
+                GameEvents.WeatherChanged(type);
+            }
+            else
+            {
+                Debug.LogWarning($"CutsceneCues: нет погоды {weather}");
+            }
+        }
+
+        // Касым живёт в сцене уровня, а не в префабе катсцены — ищем его по тегу.
+        private static Transform FindKasym()
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            return player != null ? player.transform : null;
         }
     }
 }
