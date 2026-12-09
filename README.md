@@ -49,6 +49,7 @@
 | Файл / ID | Источник (сервис, автор, сайт) | Лицензия | Кто добавил | Дата |
 | --- | --- | --- | --- | --- |
 | SPR_Kasym_Idle.png, SPR_Kasym_Walk.png, SPR_Kasym_Kneel.png | PixelLab (pixellab.ai), доработано скриптом | Права у автора, коммерческое использование разрешено (ToS PixelLab, п. 3.3) | Алмасбек (роль 1) | 2026-12-08 (Kneel — 2026-12-09) |
+| SPR_Kasym_Swing.png, SPR_Kasym_Dodge.png, SPR_Kasym_Hurt.png | PixelLab (pixellab.ai), доработано скриптом | Права у автора, коммерческое использование разрешено (ToS PixelLab, п. 3.3) | Алмасбек (роль 1) | 2026-12-09 |
 | Art/UI/Fonts/PressStart2P.ttf (+ PressStart2P SDF) | Press Start 2P, The Press Start 2P Project Authors (cody@zone38.net), скачано из github.com/google/fonts | SIL Open Font License 1.1 (Art/UI/Fonts/PressStart2P_OFL.txt) | Алмасбек (роль 1) | 2026-12-09 |
 | ITEM_Paint/Knife/Flint/Stick/Brand/Brush.png (Art/Items), UI_Heart_Full.png, UI_Heart_Empty.png, UI_Snowflake.png (Art/UI) | PixelLab (pixellab.ai) + доработка вручную | Права у автора, коммерческое использование разрешено (ToS PixelLab, п. 3.3) | Алмасбек (роль 1) | 2026-12-09 |
 | Assets/TextMesh Pro | TMP Essential Resources из пакета Unity uGUI (в нём шрифт Liberation Sans и эмодзи EmojiOne, см. Sprites/EmojiOne Attribution.txt) | Unity Companion License; Liberation Sans — SIL OFL | Алмасбек (роль 1) | 2026-12-09 |
