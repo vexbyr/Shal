@@ -1394,7 +1394,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0428\u0410\u041B"
+  m_text: "\u049A\u0410\u0420\u0422"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6d246348a7d672409175991cddc8019, type: 2}
   m_sharedMaterial: {fileID: -4807865460479833417, guid: b6d246348a7d672409175991cddc8019, type: 2}
@@ -1479,7 +1479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.LocKey
   key: LOC_Menu_Title
-  russianText: "\u0428\u0410\u041B"
+  russianText: "\u049A\u0410\u0420\u0422"
 --- !u!1 &6178795073424281777
 GameObject:
   m_ObjectHideFlags: 0

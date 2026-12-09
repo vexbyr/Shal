@@ -196,6 +196,7 @@ GameObject:
   - component: {fileID: 4010959093018339894}
   - component: {fileID: 6717434198593876275}
   - component: {fileID: 2132158823239208746}
+  - component: {fileID: 6414326276222084216}
   m_Layer: 0
   m_Name: AN_Sheep
   m_TagString: Untagged
@@ -374,6 +375,19 @@ MonoBehaviour:
   - {fileID: -6223843320149633756, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
   - {fileID: 3304855849303519060, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
   - {fileID: 6368443673828816471, guid: 847fbdb036526d44ba06c7243dc28f63, type: 3}
+--- !u!210 &6414326276222084216
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100872762315390172}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &4679998015938925195
 GameObject:
   m_ObjectHideFlags: 0
@@ -509,6 +523,7 @@ GameObject:
   - component: {fileID: 6259111070276404373}
   - component: {fileID: 6624153726226615349}
   - component: {fileID: 945520389748062738}
+  - component: {fileID: 5950452214487288752}
   m_Layer: 0
   m_Name: NameLabel
   m_TagString: Untagged
@@ -679,3 +694,16 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 6624153726226615349}
   m_maskType: 0
+--- !u!210 &5950452214487288752
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6356364014409508298}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 20
+  m_SortAtRoot: 1
+  m_Sort3DAs2D: 0
