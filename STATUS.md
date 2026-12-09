@@ -12,8 +12,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** меню, пауза, победа/поражение (+ пиксельный шрифт)
+**Меняю файлы/системы:** Scripts/UI, Prefabs/UI, Art/UI/Fonts, Test_Role1, Assets/TextMesh Pro (импорт TMP Essentials)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно
