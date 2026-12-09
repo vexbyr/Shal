@@ -117,6 +117,7 @@ namespace Shal
 
             swingEndTime = Time.time + balance.torchSwingTime;
             SwingsLeft--;
+            GameEvents.KasymAction("Swing"); // анимация взмаха (KasymActions, роль 1)
             int scared = HitWolves();
             Log($"взмах головнёй, отпугнул волков: {scared}, осталось взмахов: {SwingsLeft}");
 
@@ -162,6 +163,7 @@ namespace Shal
             nextDodgeTime = Time.time + balance.dodgeCooldown;
             dodgeDirection = lastMove;
             dodgeTimeLeft = DodgeTime;
+            GameEvents.KasymAction("Dodge"); // анимация уклона (KasymActions, роль 1)
             Log($"уклон в сторону {dodgeDirection}");
         }
 
