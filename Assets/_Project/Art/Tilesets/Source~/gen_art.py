@@ -11,6 +11,7 @@
 Случайность с фиксированным seed: при каждом запуске картинки одинаковые.
 """
 import os
+import math
 import random
 import struct
 import zlib
@@ -149,51 +150,61 @@ def blades(t, seed, count, colors, tall=3):
 
 
 # ---------- TS_Steppe_Autumn ----------
+def autumn_base(seed):
+    """Основа осенней травы. У всех тайлов один тон — иначе на карте видны квадраты."""
+    return noise_tile(seed, "grass", ["earth", "earth", "green2", "ochre"], 0.32)
+
+
 def steppe_autumn():
+    """Поздняя осень: трава пожухла — основа тёмная, светлые крапинки редкие."""
     tiles = []
     for i in range(3):  # 3 варианта травы
-        t = noise_tile(10 + i, "grass", ["ochre", "earth"], 0.10 + 0.03 * i)
-        blades(t, 20 + i, 2 + i, ["ochre", "green"])
+        t = autumn_base(10 + i)
+        blades(t, 20 + i, 3 + i, ["ochre", "green2"])
         tiles.append(t)
-    tiles.append(noise_tile(30, "earth", ["clay2", "grass"], 0.15))          # земля
-    t = noise_tile(31, "sand", ["clay", "ochre"], 0.12)                       # тропа
-    tiles.append(t)
-    t = noise_tile(32, "grass", ["ochre", "earth"], 0.10)                     # камешки
+    tiles.append(noise_tile(30, "earth", ["clay2", "shadow", "grass"], 0.22))  # земля
+    tiles.append(noise_tile(31, "clay", ["clay2", "earth", "sand"], 0.25))     # тропа (разбитая)
+    t = autumn_base(32)                                                        # камешки
     for (x, y) in ((4, 5), (11, 10), (7, 12)):
         t.set(x, y, "grey2"); t.set(x + 1, y, "grey3"); t.set(x, y - 1, "grey")
     tiles.append(t)
-    t = noise_tile(33, "grass", ["ochre", "earth"], 0.08)                     # сухой куст
-    blades(t, 34, 10, ["green", "green2"], tall=5)
+    t = autumn_base(33)                                                        # сухой куст
+    blades(t, 34, 10, ["earth", "wood2"], tall=5)
     tiles.append(t)
-    t = noise_tile(35, "grass", ["ochre", "earth"], 0.10)                     # трава с ковылём
+    t = autumn_base(35)                                                        # ковыль
     blades(t, 36, 6, ["sand", "ochre"], tall=4)
     tiles.append(t)
     return sheet(tiles)
 
 
-# ---------- TS_Steppe_Snow ----------
 def snow_tile(seed, density):
+    """Пасмурный снег: основа светло-серо-голубая, белые блики редкие, дизеринг."""
     r = random.Random(seed)
-    t = Canvas(16, 16, rgb("snow"))
+    t = Canvas(16, 16, rgb("snow2"))
     for y in range(16):
         for x in range(16):
             if (x + y) % 2 == 0 and r.random() < density:  # дизеринг только у снега
-                t.set(x, y, "snow2")
+                t.set(x, y, "snow")
+            elif r.random() < 0.05:
+                t.set(x, y, "ice")
     for _ in range(2):
         x, y = r.randint(1, 14), r.randint(1, 14)
-        t.set(x, y, "ice")
+        t.set(x, y, "ice2")
     return t
 
 
 def steppe_snow():
-    tiles = [snow_tile(40 + i, 0.18 + 0.08 * i) for i in range(3)]          # снег x3
-    t = snow_tile(43, 0.15)                                                  # снег на траве
+    tiles = [snow_tile(40 + i, 0.24) for i in range(3)]                     # снег x3 (один тон)
+    t = snow_tile(43, 0.24)                                                  # снег на траве
     blades(t, 44, 6, ["green", "green2"], tall=3)
     tiles.append(t)
-    t = snow_tile(45, 0.10)                                                  # сугроб
-    t.ellipse(8, 10, 7, 4, "snow2"); t.ellipse(7, 9, 6, 3, "snow")
-    for x in range(3, 14):
-        t.set(x, 13, "ice")
+    t = snow_tile(45, 0.24)                                                  # сугроб-вал
+    for y in range(16):                       # край волнистый, период 16 — тайлы встают друг на друга без шва
+        left = 1 + round(1.2 + 1.2 * math.sin(y * math.pi / 8))
+        right = 14 - round(1.2 + 1.2 * math.cos(y * math.pi / 8))
+        for x in range(left, right + 1):
+            t.set(x, y, "snow" if x < right - 2 else "snow2")
+        t.set(right + 1, y, "ice")            # тень справа: свет сверху-слева
     tiles.append(t)
     t = Canvas(16, 16, rgb("snow"))                                          # край оврага (сверху снег)
     r = random.Random(46)
@@ -209,7 +220,7 @@ def steppe_snow():
             if (x + y) % 2 == 0 and r.random() < 0.25:
                 t.set(x, y, "night2")
     tiles.append(t)
-    t = snow_tile(47, 0.3)                                                   # следы
+    t = snow_tile(47, 0.24)                                                  # следы
     for k in range(4):
         t.set(4 + k * 3, 4 + k * 2, "ice"); t.set(5 + k * 3, 5 + k * 2, "snow2")
     tiles.append(t)
@@ -221,6 +232,28 @@ def steppe_snow():
                 if (x + y) % 2 == 0 and r.random() < amount * 1.6:
                     t.set(x, y, "snow" if r.random() < 0.7 else "snow2")
         tiles.append(t)
+    tiles.append(snow_tile(52, 0.75))                                        # глубокий снег (холм волчицы)
+    return sheet(tiles)
+
+
+def steppe_thaw():
+    """Переход осень → снег: 6 тайлов-полос × 2 варианта. Доля снега растёт
+    по пикселям слева направо (не по клеткам), поэтому ряд тайлов 0..5 — плавный
+    градиент без ступенек. Комки снега — шум 2x2, края тайлов совпадают."""
+    tiles = []
+    for variant in range(2):
+        for k in range(6):
+            grass = autumn_base(70 + variant * 6 + k)
+            snow = snow_tile(80 + variant * 6 + k, 0.24)
+            r = random.Random(90 + variant * 6 + k)
+            blocks = [[r.random() for _ in range(8)] for _ in range(8)]
+            t = Canvas(16, 16)
+            for y in range(16):
+                for x in range(16):
+                    level = (k * 16 + x + 0.5) / 96.0             # 0 слева … 1 справа
+                    value = 0.55 * r.random() + 0.45 * blocks[y // 2][x // 2]
+                    t.px[y][x] = snow.px[y][x] if value < level else grass.px[y][x]
+            tiles.append(t)
     return sheet(tiles)
 
 
@@ -333,13 +366,17 @@ def prop_tree():
 
 
 def prop_bush():
-    c = Canvas(18, 13)
-    for (x, y, rx, ry) in ((6, 8, 5, 4), (11, 7, 5, 5), (9, 5, 4, 3)):
-        c.ellipse(x, y, rx, ry, "green")
-    c.shade("green", "camo", "green2")
-    r = random.Random(61)
-    for _ in range(6):
-        c.set(r.randint(4, 13), r.randint(4, 10), "green2")
+    """Сухой степной куст (караган): голые прутья веером из одной точки."""
+    c = Canvas(18, 14)
+    for (x1, y1) in ((2, 5), (4, 2), (7, 1), (9, 0), (11, 1), (14, 2), (16, 5), (6, 4), (12, 4)):
+        n = max(abs(x1 - 9), abs(y1 - 13), 1)
+        for i in range(n + 1):
+            c.set(round(9 + (x1 - 9) * i / n), round(13 + (y1 - 13) * i / n), "wood2")
+    for (x, y) in ((4, 2), (9, 0), (14, 2), (7, 1)):
+        c.set(x, y, "snow")                   # снег на кончиках
+    for (x, y) in ((5, 5), (13, 6), (10, 3)):
+        c.set(x, y, "ochre")                  # сухие листья
+    c.rect(7, 12, 11, 13, "wood2")
     c.outline()
     return c
 
@@ -424,9 +461,84 @@ def snowflake():
     return c
 
 
+def shadow(w, h):
+    """Тень под объектом: белый овал, цвет задаёт SpriteRenderer.color (цвет из палитры)."""
+    c = Canvas(w, h)
+    c.ellipse(w / 2, h / 2, w / 2, h / 2, "snow")
+    return c
+
+
+def an_sheep(lame=False):
+    """Овца 16x12 (GDD): шерсть грязно-белая, морда и ноги тёмные. Смотрит вправо."""
+    c = Canvas(16, 12)
+    for x in (4, 6, 10, 12):                                 # ноги
+        c.rect(x, 8, x, 11, "shadow")
+    c.ellipse(7.5, 6, 6.5, 4.5, "snow2")                      # туловище
+    for (x, y) in ((3, 4), (6, 3), (9, 3), (5, 7), (10, 6), (8, 8)):  # кудри
+        c.set(x, y, "ice")
+    c.shade("snow2", "snow", "ice")
+    c.ellipse(13.5, 5, 2.5, 2.5, "shadow")                    # голова
+    c.set(14, 4, "outline"); c.set(12, 3, "grey3")            # глаз и ухо
+    if lame:
+        c.rect(10, 9, 10, 10, "red")                          # повязка на ноге
+        c.rect(12, 8, 12, 11, CLEAR)                          # поджатая нога
+        c.rect(12, 8, 12, 9, "shadow")
+    c.outline()
+    return c
+
+
+def an_wolf():
+    """Волк 20x12 (GDD): серый, светлое брюхо, хвост поленом. Смотрит вправо."""
+    c = Canvas(20, 12)
+    for x in (5, 7, 13, 15):
+        c.rect(x, 7, x, 11, "grey3")
+    c.ellipse(10, 6, 7, 3.5, "grey2")                         # туловище
+    c.rect(1, 4, 4, 5, "grey2"); c.rect(0, 5, 2, 6, "grey2")  # хвост
+    c.ellipse(16.5, 4, 2.5, 2.5, "grey2")                     # голова
+    c.rect(18, 4, 19, 5, "grey2")                             # морда
+    c.set(15, 1, "grey2"); c.set(17, 1, "grey2")              # уши
+    c.shade("grey2", "grey", "grey3")
+    c.rect(8, 8, 13, 8, "grey")                               # светлое брюхо
+    c.set(17, 3, "red")                                       # глаз
+    c.outline()
+    return c
+
+
+def an_horse():
+    """Конь Орлик 24x20: гнедой, тёмная грива, привязан (смотрит влево)."""
+    c = Canvas(24, 20)
+    for x in (6, 8, 15, 17):
+        c.rect(x, 12, x, 19, "wood2")
+        c.set(x, 19, "outline")
+    c.ellipse(12, 10, 8, 4, "wood")                           # туловище
+    c.rect(3, 3, 6, 10, "wood")                               # шея
+    c.ellipse(3, 4, 3, 2, "wood")                             # голова
+    c.rect(0, 4, 2, 6, "wood")
+    c.shade("wood", "clay", "wood2")
+    c.rect(5, 2, 7, 8, "shadow")                              # грива
+    c.rect(20, 8, 22, 14, "shadow")                           # хвост
+    c.set(2, 3, "outline")                                    # глаз
+    c.outline()
+    return c
+
+
+def flame(frame):
+    """Пламя костра 14x18, 2 кадра (языки качаются влево-вправо)."""
+    c = Canvas(14, 18)
+    sway = -1 if frame == 0 else 1
+    c.ellipse(7, 12, 6, 5, "fire3")
+    c.ellipse(7 + sway * 0.5, 10, 4.5, 6, "fire2")
+    c.ellipse(7 + sway, 9, 2.5, 4.5, "fire")
+    c.set(7 + sway * 2, 2, "fire2"); c.set(7 + sway * 2, 3, "fire2"); c.set(4 - sway, 5, "fire3")
+    for x in (2, 5, 8, 11):                                   # поленья
+        c.rect(x, 16, x + 1, 17, "wood2")
+    return c
+
+
 if __name__ == "__main__":
     steppe_autumn().save(os.path.join(ROOT, "TS_Steppe_Autumn.png"))
     steppe_snow().save(os.path.join(ROOT, "TS_Steppe_Snow.png"))
+    steppe_thaw().save(os.path.join(ROOT, "TS_Steppe_Thaw.png"))
     aul().save(os.path.join(ROOT, "TS_Aul.png"))
     mazar().save(os.path.join(ROOT, "TS_Mazar.png"))
     snowflake().save(os.path.join(ROOT, "SPR_Snowflake.png"))
@@ -437,3 +549,12 @@ if __name__ == "__main__":
     }
     for name, fn in props.items():
         fn().save(os.path.join(ITEMS, name + ".png"))
+    ANIMALS = os.path.join(os.path.dirname(ROOT), "Animals")
+    an_sheep().save(os.path.join(ANIMALS, "AN_Sheep.png"))
+    an_sheep(lame=True).save(os.path.join(ANIMALS, "AN_Sheep_Lame.png"))
+    an_wolf().save(os.path.join(ANIMALS, "AN_Wolf.png"))
+    an_horse().save(os.path.join(ANIMALS, "AN_Horse_Orlik.png"))
+    flame(0).save(os.path.join(ITEMS, "PROP_Flame_0.png"))
+    flame(1).save(os.path.join(ITEMS, "PROP_Flame_1.png"))
+    for name, (w, h) in {"S": (14, 4), "M": (26, 6), "L": (58, 10)}.items():
+        shadow(w, h).save(os.path.join(ROOT, "SPR_Shadow_" + name + ".png"))

@@ -32,6 +32,9 @@ TextureImporter:
   - first:
       213: -4364095532258641718
     second: TS_Steppe_Snow_9
+  - first:
+      213: 2682943412023992118
+    second: TS_Steppe_Snow_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -372,6 +375,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: TS_Steppe_Snow_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f1a2281dabb3520800000000000000
+      internalID: 2682943412023992118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -388,6 +413,7 @@ TextureImporter:
     nameFileIdTable:
       TS_Steppe_Snow_0: 8109950696653790731
       TS_Steppe_Snow_1: 1526586083098995476
+      TS_Steppe_Snow_10: 2682943412023992118
       TS_Steppe_Snow_2: -74823241255740101
       TS_Steppe_Snow_3: -8403383788166667210
       TS_Steppe_Snow_4: 9117785685899076285

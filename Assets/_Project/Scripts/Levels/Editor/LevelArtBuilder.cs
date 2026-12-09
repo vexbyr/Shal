@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
 namespace Shal
@@ -16,15 +18,21 @@ namespace Shal
     // 2. Заглушки со стенами и постройками не удаляются (у них коллайдеры и скрипты),
     //    у них только выключается серый спрайт и появляется дочерний «_Art» с картинкой.
     // 3. Декор (кусты, деревья, кострища) — отдельные спрайты без коллайдеров.
-    // 4. Снегопад SnowFall.
+    // 4. Снегопад SnowFall, живой огонь FireFlicker, тени под объектами.
+    // 5. Мрачная атмосфера: тусклый холодный Global Light 2D и пост-обработка
+    //    (Volume: приглушённые цвета, контраст, виньетка) — палитра спрайтов не меняется.
     // Объекты y-сортируются (Renderer2D: Transparency Sort Axis = Y), поэтому
     // у построек точка опоры внизу: Касым за сараем — за сараем, перед ним — перед.
     public static class LevelArtBuilder
     {
         private const string Tiles = "Assets/_Project/Art/Tilesets/Tiles/";
         private const string Items = "Assets/_Project/Art/Items/";
+        private const string Animals = "Assets/_Project/Art/Animals/";
+        private const string GloomProfile = "Assets/_Project/Scenes/Profiles/VP_Gloom.asset";
         private const string ArtRootName = "LevelArt";
         private const string DressName = "_Art";
+        private const string ShadowName = "_Shadow";
+        private static readonly Color ShadowColor = new Color(0.106f, 0.086f, 0.129f, 0.4f); // цвет контура палитры, полупрозрачный
 
         // ---------- меню ----------
 
@@ -50,16 +58,19 @@ namespace Shal
         [MenuItem("Shal/Role 3/Import Level Art")]
         public static void FixImportSettings()
         {
-            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/_Project/Art/Tilesets", Items }))
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/_Project/Art/Tilesets", Items, Animals }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string file = System.IO.Path.GetFileName(path);
                 // Только арт этого инструмента: у тумана, заглушки и иконок ITEM_ свои настройки.
-                if (!file.StartsWith("TS_") && !file.StartsWith("PROP_") && file != "SPR_Snowflake.png")
+                if (!file.StartsWith("TS_") && !file.StartsWith("PROP_") && !file.StartsWith("AN_")
+                    && !file.StartsWith("SPR_Shadow_") && file != "SPR_Snowflake.png")
                 {
                     continue;
                 }
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
                 var settings = new TextureImporterSettings();
                 importer.ReadTextureSettings(settings);
                 settings.spriteMeshType = SpriteMeshType.FullRect; // нужно для режима Tiled
@@ -83,6 +94,30 @@ namespace Shal
                 }
             }
             AssetDatabase.SaveAssets();
+            ApplyAnimalSprites();
+        }
+
+        // B3: настоящие спрайты овцы и волка в префабах роли 2 (только объект Body:
+        // спрайт, масштаб 1, белый цвет). Логику, коллайдеры и скрипты не трогаем.
+        // Волк краснеет перед рывком через body.color — на белом спрайте это видно.
+        private static void ApplyAnimalSprites()
+        {
+            SetBody("Assets/_Project/Prefabs/Animals/AN_Sheep.prefab", Animals + "AN_Sheep.png");
+            SetBody("Assets/_Project/Prefabs/Animals/AN_Wolf.prefab", Animals + "AN_Wolf.png");
+        }
+
+        private static void SetBody(string prefabPath, string spritePath)
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            Transform body = root.transform.Find("Body");
+            if (body != null && body.TryGetComponent(out SpriteRenderer sr))
+            {
+                sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+                sr.color = Color.white;
+                body.localScale = Vector3.one;
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+            }
+            PrefabUtility.UnloadPrefabContents(root);
         }
 
         private static void Slice(TextureImporter importer, string path)
@@ -138,19 +173,17 @@ namespace Shal
                 float h = Hash(x, y);
                 if (x >= -50 && x < -30 && y >= -12 && y < 12)
                 {
-                    return h < 0.03f ? T("TS_Aul_5") : T("TS_Aul_0");
+                    return T("TS_Aul_0");
                 }
                 if (x >= -30 && x <= 8 && Mathf.Abs(y + 0.5f - 1.5f * Mathf.Sin(x * 0.25f)) < 1f)
                 {
                     return T("TS_Steppe_Autumn_4");
                 }
-                // Плавный переход: иней 30% → иней 60% → трава из-под снега → снег.
-                // Граница каждой полосы сдвинута хешем на ±1 клетку, чтобы не было ровной линии.
-                int band = x - 12 + (h < 0.33f ? -1 : h > 0.66f ? 1 : 0);
+                // Плавный переход: 6 колонок TS_Steppe_Thaw (снега всё больше слева направо,
+                // градиент внутри тайла по пикселям — ступенек нет). 2 варианта, чтобы не повторялось.
+                int band = x - 12;
                 if (band >= 6) return Snow(h, x, y);
-                if (band >= 4) return T("TS_Steppe_Snow_3");
-                if (band >= 2) return T("TS_Steppe_Snow_9");
-                if (band >= 0) return T("TS_Steppe_Snow_8");
+                if (band >= 0) return T("TS_Steppe_Thaw_" + (band + (h < 0.5f ? 0 : 6)));
                 return Autumn(h, x, y);
             });
 
@@ -178,6 +211,9 @@ namespace Shal
             Scatter(map, "PROP_Tree", 6, new Rect(-49, -19, 60, 38), avoid, 102);
             Scatter(map, "PROP_Tree", 10, new Rect(20, -19, 29, 38), avoid, 103);
             AddSnowFall(map);
+            DressCreatures();
+            // Поздняя осень, пасмурно: свет тусклый и холодный.
+            AddMood(map, 0.72f, new Color(0.86f, 0.84f, 0.93f));
         }
 
         private static void BuildL2()
@@ -206,6 +242,21 @@ namespace Shal
             Scatter(map, "PROP_Tree", 7, new Rect(-19, -19, 38, 38), avoid, 201);
             Scatter(map, "PROP_Bush", 10, new Rect(-19, -19, 38, 38), avoid, 202);
             AddSnowFall(map);
+            DressCenterArt("Orlik_Placeholder", AssetDatabase.LoadAssetAtPath<Sprite>(Animals + "AN_Horse_Orlik.png"), "M");
+            // Костёр у мазара: раньше после искры огня не было видно.
+            // FX_Fire роли 2 загорается сам, когда SparkGame шлёт GameEvents.FireLit у FirePlace.
+            GameObject firePlace = GameObject.Find("FirePlace");
+            Transform pit = firePlace != null ? firePlace.transform.Find(DressName) : null;
+            if (pit != null)
+            {
+                // Как в L3: огонь на 0,4 выше низа кострища — пламя стоит на поленьях.
+                AddFire(map, pit.position + new Vector3(0f, 0.4f, 0f));
+            }
+            DressFires();
+            DressCreatures();
+            // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
+            AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
+            SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
         }
 
         private static void BuildL3()
@@ -215,7 +266,7 @@ namespace Shal
             {
                 if (x >= -45 && x < -35 && y >= 13 && y < 17)
                 {
-                    return T("TS_Steppe_Snow_4"); // холм волчицы — сугробы
+                    return T("TS_Steppe_Snow_10"); // холм волчицы — глубокий снег
                 }
                 if (x > 54 && x < 60)
                 {
@@ -242,6 +293,10 @@ namespace Shal
             Scatter(map, "PROP_Tree", 18, new Rect(-59, -19, 110, 38), avoid, 301);
             Scatter(map, "PROP_Bush", 14, new Rect(-59, -19, 110, 38), avoid, 302);
             AddSnowFall(map);
+            DressFires();
+            DressCreatures();
+            // Ночь после бурана: тёмно-синий свет, тёплые круги только у костров.
+            AddMood(map, 0.55f, new Color(0.62f, 0.7f, 0.95f));
         }
 
         // ---------- правила выбора тайла ----------
@@ -251,7 +306,6 @@ namespace Shal
             if (h < 0.03f) return T("TS_Steppe_Autumn_5");                         // камешки
             if (h < 0.07f) return T("TS_Steppe_Autumn_6");                         // сухой куст
             if (h < 0.15f) return T("TS_Steppe_Autumn_7");                         // ковыль
-            if (h < 0.18f) return T("TS_Steppe_Autumn_3");                         // земля
             return T("TS_Steppe_Autumn_" + (int)(h * 100 % 3));
         }
 
@@ -283,11 +337,15 @@ namespace Shal
             {
                 Object.DestroyImmediate(old.gameObject);
             }
-            foreach (Transform t in map.GetComponentsInChildren<Transform>(true))
+            // Арт и тени прошлой сборки — по всей сцене (тени есть и у овец, волков, Касыма).
+            foreach (GameObject sceneRoot in EditorSceneManager.GetActiveScene().GetRootGameObjects())
             {
-                if (t != null && t.name == DressName)
+                foreach (Transform t in sceneRoot.GetComponentsInChildren<Transform>(true))
                 {
-                    Object.DestroyImmediate(t.gameObject);
+                    if (t != null && (t.name == DressName || t.name == ShadowName))
+                    {
+                        Object.DestroyImmediate(t.gameObject);
+                    }
                 }
             }
             // Старые серые плиты земли больше не нужны.
@@ -403,6 +461,7 @@ namespace Shal
             if (sr != null)
             {
                 sr.transform.localPosition = new Vector3(0f, -0.5f, 0f); // низ картинки = низ заглушки
+                AddShadow(sr.transform, sr.sprite, Vector3.zero);
             }
         }
 
@@ -423,6 +482,10 @@ namespace Shal
             var sr = go.GetComponent<SpriteRenderer>();
             sr.sprite = Prop(propName);
             sr.sortingOrder = order;
+            if (order == 0)
+            {
+                AddShadow(go.transform, sr.sprite, Vector3.zero);
+            }
         }
 
         // Раскидать декор в области, обходя важные места. Random с seed — результат одинаковый.
@@ -450,6 +513,208 @@ namespace Shal
                     placed++;
                 }
             }
+        }
+
+        // ---------- тени, огонь, животные, настроение ----------
+
+        // Тень — тёмный полупрозрачный овал у основания: объект «стоит» на земле.
+        // Размер по ширине картинки: S до 20 px, M до 40 px, L больше.
+        private static void AddShadow(Transform parent, Sprite sprite, Vector3 localPosition)
+        {
+            float width = sprite != null ? sprite.rect.width : 16f;
+            AddShadow(parent, width <= 20f ? "S" : width <= 40f ? "M" : "L", localPosition);
+        }
+
+        private static void AddShadow(Transform parent, string size, Vector3 localPosition)
+        {
+            var go = new GameObject(ShadowName, typeof(SpriteRenderer));
+            go.transform.SetParent(parent, false);
+            Vector3 s = parent.lossyScale;
+            go.transform.localScale = new Vector3(1f / s.x, 1f / s.y, 1f);
+            go.transform.localPosition = localPosition;
+            var sr = go.GetComponent<SpriteRenderer>();
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/SPR_Shadow_" + size + ".png");
+            sr.color = ShadowColor;
+            sr.sortingOrder = -5; // над землёй (−10), под всеми объектами (0)
+        }
+
+        // Заглушка без коллайдера (Орлик): картинка по центру + тень у ног.
+        private static void DressCenterArt(string objectName, Sprite sprite, string shadow)
+        {
+            SpriteRenderer sr = Dress(objectName, sprite);
+            if (sr != null)
+            {
+                sr.sortingOrder = 0;
+                AddShadow(sr.transform, shadow, new Vector3(0f, -sprite.rect.height / 32f + 0.1f, 0f));
+            }
+        }
+
+        // Овцы, хромая овца, волки, Касым: тени у ног. Хромой овце — свой спрайт (с повязкой).
+        private static void DressCreatures()
+        {
+            Sprite lame = AssetDatabase.LoadAssetAtPath<Sprite>(Animals + "AN_Sheep_Lame.png");
+            foreach (SheepAgent sheep in Object.FindObjectsByType<SheepAgent>(FindObjectsSortMode.None))
+            {
+                AddShadow(sheep.transform, "S", new Vector3(0f, -0.33f, 0f));
+                if (sheep.IsLame && sheep.transform.Find("Body") is Transform body
+                    && body.TryGetComponent(out SpriteRenderer sr))
+                {
+                    sr.sprite = lame;
+                    EditorUtility.SetDirty(sr);
+                }
+            }
+            foreach (WolfAI wolf in Object.FindObjectsByType<WolfAI>(FindObjectsSortMode.None))
+            {
+                AddShadow(wolf.transform, "M", new Vector3(0f, -0.33f, 0f));
+            }
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null)
+            {
+                AddShadow(player.transform, "S", new Vector3(0f, 0.03f, 0f)); // опора спрайта Касыма — у ног
+            }
+        }
+
+        // Костёр роли 2 (FX_Fire) в сцене уровня. Брать головню тут не нужно.
+        private static void AddFire(Transform root, Vector3 position)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/VFX/FX_Fire.prefab");
+            var fire = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root.gameObject.scene);
+            fire.transform.SetParent(root, false);
+            fire.transform.position = position;
+            var so = new SerializedObject(fire.GetComponent<FireSource>());
+            so.FindProperty("startLit").boolValue = false;
+            so.FindProperty("giveBrand").boolValue = false;
+            so.FindProperty("catchRadius").floatValue = 1.5f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Оранжевый квадрат-заглушка → пламя из 2 кадров (FireFlicker) + дрожащий свет.
+        private static void DressFires()
+        {
+            Sprite[] frames =
+            {
+                Prop("PROP_Flame_0"),
+                Prop("PROP_Flame_1"),
+            };
+            foreach (FireSource fire in Object.FindObjectsByType<FireSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                Transform lit = fire.transform.Find("Lit");
+                if (lit == null || !lit.TryGetComponent(out SpriteRenderer flame))
+                {
+                    continue;
+                }
+                flame.sprite = frames[0];
+                flame.color = Color.white;
+                flame.sortingOrder = 0;
+                lit.localScale = Vector3.one;
+                lit.localPosition = new Vector3(0f, 0.3f, 0f);
+                if (lit.TryGetComponent(out Light2D glow))
+                {
+                    glow.pointLightOuterRadius = 4.5f; // ночью круг тепла и света виден издалека
+                    glow.intensity = 1.2f;
+                    EditorUtility.SetDirty(glow);
+                }
+                if (!fire.TryGetComponent(out FireFlicker flicker))
+                {
+                    flicker = fire.gameObject.AddComponent<FireFlicker>();
+                }
+                var so = new SerializedObject(flicker);
+                so.FindProperty("flame").objectReferenceValue = flame;
+                SerializedProperty list = so.FindProperty("frames");
+                list.arraySize = frames.Length;
+                for (int i = 0; i < frames.Length; i++)
+                {
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(flame);
+                EditorUtility.SetDirty(lit);
+            }
+        }
+
+        // Свет и пост-обработка. Global Light 2D задаёт общую яркость и оттенок,
+        // Volume (VP_Gloom) — приглушённые цвета, контраст, виньетку, свечение огня.
+        private static void AddMood(Transform root, float intensity, Color color)
+        {
+            Light2D global = null;
+            foreach (Light2D l in Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None))
+            {
+                if (l.lightType == Light2D.LightType.Global)
+                {
+                    global = l;
+                }
+            }
+            if (global == null)
+            {
+                var go = new GameObject("GlobalLight2D", typeof(Light2D));
+                go.transform.SetParent(root, false);
+                global = go.GetComponent<Light2D>();
+                global.lightType = Light2D.LightType.Global;
+            }
+            global.intensity = intensity;
+            global.color = color;
+            EditorUtility.SetDirty(global);
+
+            var mood = new GameObject("Mood", typeof(Volume), typeof(LevelMood));
+            mood.transform.SetParent(root, false);
+            var volume = mood.GetComponent<Volume>();
+            volume.isGlobal = true;
+            volume.sharedProfile = GloomProfileAsset();
+        }
+
+        private static void SetDusk(float day, float night, Color nightColor)
+        {
+            DuskLight dusk = Object.FindAnyObjectByType<DuskLight>();
+            if (dusk == null)
+            {
+                return;
+            }
+            var so = new SerializedObject(dusk);
+            so.FindProperty("dayIntensity").floatValue = day;
+            so.FindProperty("nightIntensity").floatValue = night;
+            so.FindProperty("nightColor").colorValue = nightColor;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Профиль один на все уровни: Scenes/Profiles/VP_Gloom.asset.
+        private static VolumeProfile GloomProfileAsset()
+        {
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(GloomProfile);
+            if (profile != null)
+            {
+                return profile;
+            }
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(GloomProfile));
+            profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, GloomProfile);
+
+            var color = profile.Add<ColorAdjustments>();
+            color.postExposure.Override(-0.15f);
+            color.contrast.Override(18f);      // глубже тени
+            color.saturation.Override(-28f);   // выцветшие, «холодные» цвета
+            color.colorFilter.Override(new Color(0.93f, 0.96f, 1f));
+
+            var split = profile.Add<SplitToning>();
+            split.shadows.Override(new Color(0.35f, 0.42f, 0.6f));     // тени в синеву
+            split.highlights.Override(new Color(0.62f, 0.56f, 0.48f)); // блики чуть тёплые
+            split.balance.Override(-15f);
+
+            var vignette = profile.Add<Vignette>();
+            vignette.color.Override(Color.black);
+            vignette.intensity.Override(0.38f);
+            vignette.smoothness.Override(0.45f);
+
+            var bloom = profile.Add<Bloom>();
+            bloom.threshold.Override(0.95f);   // светится только огонь
+            bloom.intensity.Override(0.6f);
+            bloom.scatter.Override(0.6f);
+
+            foreach (VolumeComponent c in profile.components)
+            {
+                AssetDatabase.AddObjectToAsset(c, profile); // эффекты хранятся внутри файла профиля
+            }
+            AssetDatabase.SaveAssets();
+            return profile;
         }
 
         private static void AddSnowFall(Transform root)
