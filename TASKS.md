@@ -111,7 +111,7 @@
 - [x] `MiniGameBase` + `MarkSheepGame` (MG_MarkSheep), `SparkGame` (MG_Spark), удержание у надгробия (MG_Forgive)
 - [ ] Каждый день: слить готовые PR после ревью, расставить в сценах префабы других ролей (запросы в своей секции STATUS.md)
 - [x] Сцена `SCN_L2_Mazar` целиком (6–7 дек)
-- [ ] Сцены `SCN_L1_Aul` и `SCN_L3_Revenge` (жертва хромой овцы, шкала «Опасность»)
+- [x] Сцены `SCN_L1_Aul` и `SCN_L3_Revenge` (жертва хромой овцы, шкала «Опасность»)
 - [ ] Keystore (НЕ в репозиторий), Player Settings: Landscape, IL2CPP, ARM64; APK + AAB — передано роли 1 (9 дек)
 - [ ] Политика конфиденциальности (данные только на телефоне, рекламы нет)
 - [ ] (уровень 4) `SCN_L4_FireCircle`, `IgniteGame`
