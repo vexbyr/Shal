@@ -2311,7 +2311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.LevelController
   levelNumber: 3
-  nextScene: SCN_Menu
+  nextScene: 
   startWeather: 1
   objectives: {fileID: 1733595849}
   balance: {fileID: 11400000, guid: 8e6de1daaa56e1d4fb899c3673d0fefa, type: 2}
