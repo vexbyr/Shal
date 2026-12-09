@@ -24,6 +24,9 @@
 | A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | свободна |
 | A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives | свободна |
 | A15 | Вступление к каждому уровню «что происходит»: титр главы (UI_ChapterTitle уже есть) + 2–3 облачка с иконками (кто, где, зачем) по сюжету GDD. Точный текст сцен — после списка моментов фильма от капитана | A7, A8 | Prefabs/Cutscenes/CS_Intro_L*, сцены уровней (одна за раз) | свободна |
+| A16 | Спрайты NPC аула: CH_Grandson (Idle + поворот спиной), CH_Neighbor, CH_Elder (Idle 2 кадра), AN_Lamb (Idle 2, Walk 4) + иконка ICON_Blizzard; GDD «NPC в ауле» | — | Art/Characters, Art/Animals, Art/Icons | свободна |
+| A17 | Скрипты NPC: NpcTalker (наследник Interactable; облачко через GameEvents.ShowBubble, у внука 2-й раз — отворачивается), просьба соседки: AN_Lamb идёт за Касымом после «Действие», у соседки остаётся, ICON_Heart, необязательная цель OBJ_L1_Lamb; GDD «NPC в ауле» | — | Scripts/NPC, Prefabs/Characters/CH_*, Prefabs/Animals/AN_Lamb | свободна |
+| A18 | Расставить NPC и ягнёнка в SCN_L1_Aul (внук у дома, соседка у двора, старик у ворот, ягнёнок за аулом) | A16, A17 | SCN_L1_Aul | свободна |
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes | свободна |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines | свободна |
@@ -38,7 +41,7 @@
 | B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | свободна |
 | B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | свободна |
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* | свободна |
-| B10 | Спрайты людей: CH_Grandson, CH_Hunter | — | Art/Characters | свободна |
+| B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | свободна |
 | B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters | свободна |
 
 ## В. Сдача (11–12 дек)
