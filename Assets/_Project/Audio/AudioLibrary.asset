@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acdbff169e7260644a49b77639ca0ee8, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AudioLibrary
+  entries:
+  - id: SFX_Jeep_Engine
+    clips: []
+  - id: SFX_Paint
+    clips: []
+  - id: SFX_Sheep_Bleat
+    clips: []
+  - id: SFX_Horse_Neigh
+    clips: []
+  - id: SFX_Horse_Neigh_Cut
+    clips: []
+  - id: SFX_Steps_Grass
+    clips: []
+  - id: SFX_Steps_Snow
+    clips: []
+  - id: SFX_Wind_Light
+    clips: []
+  - id: SFX_Wind_Blizzard
+    clips: []
+  - id: SFX_Stick_Pickup
+    clips: []
+  - id: SFX_Spark
+    clips: []
+  - id: SFX_Fire_Ignite
+    clips: []
+  - id: SFX_Fire_Loop
+    clips: []
+  - id: SFX_Wolf_Howl
+    clips: []
+  - id: SFX_Wolf_Growl
+    clips: []
+  - id: SFX_Wolf_Bite
+    clips: []
+  - id: SFX_Wolf_Yelp
+    clips: []
+  - id: SFX_Swing
+    clips: []
+  - id: SFX_Dodge
+    clips: []
+  - id: SFX_Hurt
+    clips: []
+  - id: SFX_Dig_Snow
+    clips: []
+  - id: SFX_Heartbeat
+    clips: []
+  - id: SFX_UI_Click
+    clips: []
+  - id: SFX_UI_Objective
+    clips: []
+  - id: SFX_Lose
+    clips: []
+  - id: MUS_Title
+    clips: []
+  - id: MUS_Steppe
+    clips: []
+  - id: MUS_Fog
+    clips: []
+  - id: MUS_Night_Tension
+    clips: []
+  - id: MUS_Sorrow
+    clips: []
+  - id: MUS_Credits
+    clips: []
+  - id: MUS_Fight
+    clips: []
