@@ -16,8 +16,8 @@
 | A5 | Исправление багов из A3 (берёт тот, чья система; иначе любой) | A3 | по багу | свободна |
 | A6 | `LocalizationManager` kz/ru/en: подключить к `LocKey.Translator`, таблица всех LOC_ ключей (ключи — в префабах и STATUS.md), выбор языка из настроек | — | Scripts/UI/Localization*, Localization/ | готово (PR #28) |
 | A7 | `BubbleSystem` + `BubbleLibrary`: рамки Say/Think/Memory, слушает `GameEvents.OnShowBubble` | — | Scripts/UI/Bubble*, Prefabs/UI/UI_Bubble* (+ Prefabs/UI/Resources/UI_BubbleSystem, Data/Icons/BubbleLibrary, Art/UI/Bubbles) | готово (PR #26) |
-| A8 | 24 иконки `ICON_` 12×12 (PixelLab, по Арт-гайду) для облачков | — | Art/Icons (+ Data/Icons/BubbleLibrary) | готово к PR (feature/role2-ai; все 25, вкл. ICON_Blizzard из A16) |
-| A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ | свободна |
+| A8 | 24 иконки `ICON_` 12×12 (PixelLab, по Арт-гайду) для облачков | — | Art/Icons (+ Data/Icons/BubbleLibrary) | готово (PR #29; все 25, вкл. ICON_Blizzard) |
+| A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ (+ звуки волка в Scripts/Animals/WolfAI) | в работе: Даниял |
 | A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ | свободна |
 | A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | готово (PR #25) |
 | A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | B3 | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | готово (PR #27) |
