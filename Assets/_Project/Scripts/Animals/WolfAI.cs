@@ -152,6 +152,7 @@ namespace Shal
             }
 
             ChangeState(WolfState.Telegraph);
+            AudioManager.Instance?.PlaySfx("SFX_Wolf_Growl");
             return true;
         }
 
@@ -163,8 +164,13 @@ namespace Shal
                 return;
             }
 
+            bool wasFleeing = State == WolfState.Flee; // повторный испуг в бегстве не визжит заново
             fleeFrom = from;
             ChangeState(WolfState.Flee);
+            if (!wasFleeing)
+            {
+                AudioManager.Instance?.PlaySfx("SFX_Wolf_Yelp");
+            }
         }
 
         // Урон в бою уровня 4.
@@ -297,6 +303,7 @@ namespace Shal
         private void Bite()
         {
             ChangeState(WolfState.Bite);
+            AudioManager.Instance?.PlaySfx("SFX_Wolf_Bite");
 
             if (targetSheep != null)
             {
