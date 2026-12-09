@@ -37,8 +37,8 @@
 
 | № | Задача | Нужно до | Файлы | Статус |
 | --- | --- | --- | --- | --- |
-| B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | в работе: Ұлықпан |
-| B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | свободна |
+| B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | готово к PR (feature/role3-levels) |
+| B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | в работе: Ұлықпан |
 | B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | свободна |
 | B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | свободна |
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* | свободна |
