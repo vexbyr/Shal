@@ -9,7 +9,7 @@
 
 | № | Задача | Нужно до | Файлы | Статус |
 | --- | --- | --- | --- | --- |
-| A1 | Слить PR #23; поставить UI_NameSheep в SCN_L1, UI_MG_Spark в SCN_L2, UI_DangerBar и UI_Choice в SCN_L3; выключить MiniGameTester и showDebugGui | — | SCN_L1, SCN_L2, SCN_L3 | готово к PR |
+| A1 | Слить PR #23; поставить UI_NameSheep в SCN_L1, UI_MG_Spark в SCN_L2, UI_DangerBar и UI_Choice в SCN_L3; выключить MiniGameTester и showDebugGui | — | SCN_L1, SCN_L2, SCN_L3 | готово (PR #24) |
 | A2 | Тестовая сборка всех уровней для телефонов: Development APK без подписи (keystore не нужен), вне репозитория. Решение капитана: делаем 11 дек утром, после того как готово всё из блока А | A1 | — | свободна (11 дек утром) |
 | A3 | Пройти игру от меню до конца на 3 телефонах; каждый баг — строкой в «Блокеры» STATUS.md | A2 | — | свободна |
 | A4 | Замер FPS на телефоне + скриншот Profiler (требование курса) | A2 | — | свободна |
