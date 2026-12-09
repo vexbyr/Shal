@@ -161,8 +161,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +181,10 @@ TextureImporter:
       name: SPR_SheepDigit_1
       rect:
         serializedVersion: 2
-        x: 5
+        x: 3
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +203,10 @@ TextureImporter:
       name: SPR_SheepDigit_2
       rect:
         serializedVersion: 2
-        x: 10
+        x: 6
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +225,10 @@ TextureImporter:
       name: SPR_SheepDigit_3
       rect:
         serializedVersion: 2
-        x: 15
+        x: 9
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +247,10 @@ TextureImporter:
       name: SPR_SheepDigit_4
       rect:
         serializedVersion: 2
-        x: 20
+        x: 12
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +269,10 @@ TextureImporter:
       name: SPR_SheepDigit_5
       rect:
         serializedVersion: 2
-        x: 25
+        x: 15
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +291,10 @@ TextureImporter:
       name: SPR_SheepDigit_6
       rect:
         serializedVersion: 2
-        x: 30
+        x: 18
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +313,10 @@ TextureImporter:
       name: SPR_SheepDigit_7
       rect:
         serializedVersion: 2
-        x: 35
+        x: 21
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +335,10 @@ TextureImporter:
       name: SPR_SheepDigit_8
       rect:
         serializedVersion: 2
-        x: 40
+        x: 24
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +357,10 @@ TextureImporter:
       name: SPR_SheepDigit_9
       rect:
         serializedVersion: 2
-        x: 45
+        x: 27
         y: 0
-        width: 5
-        height: 7
+        width: 3
+        height: 5
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
