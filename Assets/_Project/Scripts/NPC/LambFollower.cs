@@ -22,8 +22,12 @@ namespace Shal
         // Касым отошёл дальше FollowStart. Запас между ними убирает дёрганье «стоп — бег — стоп».
         private const float FollowMin = 1f;
         private const float FollowStart = 1.4f;
-        // Насколько сильно подтягивается к своему месту позади Касыма (1/с).
+        // Насколько сильно спешит к своему месту рядом с Касымом (1/с): дальше — быстрее.
         private const float FollowPull = 3f;
+        // Разгон и торможение (ю/с²): скорость меняется плавно, без мгновенных рывков и поворотов.
+        private const float Acceleration = 10f;
+        // Самый медленный шаг при следовании (ю/с).
+        private const float MinWalkSpeed = 1.2f;
         // Медленнее этого спрайт не поворачиваем, иначе он мигает влево-вправо на месте.
         private const float FlipSpeed = 0.3f;
         // Ближе этого к соседке — ягнёнок дома.
@@ -38,7 +42,6 @@ namespace Shal
         private Transform player;
         private bool objectiveSent;
         private bool walking;
-        private Rigidbody2D playerBody;
 
         public LambState State { get; private set; } = LambState.Wander;
 
@@ -65,6 +68,35 @@ namespace Shal
             if (State == LambState.Wander)
             {
                 State = LambState.Follow;
+                IgnoreFlockAndPlayer();
+            }
+        }
+
+        // Отара тоже идёт за Касымом: если овцы и ягнёнок толкаются, ягнёнок дёргается.
+        // Поэтому с овцами и Касымом он не сталкивается (стены и дома по-прежнему твёрдые).
+        private void IgnoreFlockAndPlayer()
+        {
+            Collider2D own = GetComponent<Collider2D>();
+            if (own == null)
+            {
+                return;
+            }
+
+            foreach (SheepAgent sheep in SheepAgent.All)
+            {
+                foreach (Collider2D other in sheep.GetComponentsInChildren<Collider2D>())
+                {
+                    Physics2D.IgnoreCollision(own, other);
+                }
+            }
+
+            GameObject kasym = GameObject.FindGameObjectWithTag("Player");
+            if (kasym != null)
+            {
+                foreach (Collider2D other in kasym.GetComponentsInChildren<Collider2D>())
+                {
+                    Physics2D.IgnoreCollision(own, other);
+                }
             }
         }
 
@@ -125,16 +157,13 @@ namespace Shal
                 {
                     return Vector2.zero;
                 }
-                playerBody = player.GetComponent<Rigidbody2D>();
             }
 
-            Vector2 playerVelocity = playerBody != null ? playerBody.linearVelocity : Vector2.zero;
             Vector2 toPlayer = (Vector2)player.position - body.position;
             float distance = toPlayer.magnitude;
-            bool playerMoving = playerVelocity.sqrMagnitude > 0.01f;
 
-            // Касым стоит и ягнёнок уже рядом — стоим (запас FollowMin..FollowStart против дёрганья).
-            if (walking && !playerMoving && distance < FollowMin)
+            // Подошёл ближе FollowMin — встаёт; снова идёт, когда Касым дальше FollowStart.
+            if (walking && distance < FollowMin)
             {
                 walking = false;
             }
@@ -142,16 +171,19 @@ namespace Shal
             {
                 walking = true;
             }
-            if (!walking)
+
+            Vector2 wanted = Vector2.zero;
+            if (walking)
             {
-                return Vector2.zero;
+                // Место ягнёнка — на расстоянии FollowMin от Касыма, со своей стороны.
+                // Не медленнее MinWalkSpeed: в пиксельной камере медленное «подползание»
+                // (1–2 пикселя в секунду) выглядит как подёргивание.
+                float gap = distance - FollowMin;
+                wanted = toPlayer.normalized * Mathf.Clamp(gap * FollowPull, MinWalkSpeed, FollowSpeed);
             }
 
-            // Идём с той же скоростью, что Касым, и чуть подтягиваемся к точке в FollowMin позади него.
-            // Так ягнёнок сдвигается по пикселям вместе с Касымом и камерой — без неровных шажков.
-            Vector2 behind = (Vector2)player.position - toPlayer.normalized * FollowMin;
-            Vector2 velocity = playerVelocity + (behind - body.position) * FollowPull;
-            return Vector2.ClampMagnitude(velocity, FollowSpeed);
+            // Как живое животное: разгоняется и тормозит плавно.
+            return Vector2.MoveTowards(body.linearVelocity, wanted, Acceleration * Time.fixedDeltaTime);
         }
 
         private void GoHome()
