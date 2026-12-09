@@ -84,6 +84,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
+- [ ] от роли 1: в docs/PRIVACY_POLICY.md разработчик «ShalTeam» → «Daniel Game Corporation» (так в README); игра теперь «Қарт» — проверь, что «Шал» в тексте для игрока не осталось
 - [x] к сведению от роли 1: по доске A1 роль 1 поставила окна в SCN_L1_Aul / SCN_L2_Mazar / SCN_L3_Revenge и выключила отладку (MiniGameTester, showDebugGui); ветка feature/role1-player, коммит 64fd19d, PR откроет роль 1
 - [x] от роли 1 (сделала роль 1 по доске A1, коммит 64fd19d в feature/role1-player — ничего ставить не нужно): поставить 4 префаба из Prefabs/UI (после слияния feature/role1-player): UI_NameSheep — в SCN_L1_Aul; UI_MG_Spark — в SCN_L2_Mazar; UI_DangerBar и UI_Choice — в SCN_L3_Revenge. В инспекторе ничего связывать не нужно (окна сами ищут игру в сцене), EventSystem не нужен. После этого: на MiniGameTester (MG_MarkSheep в L1, MG_Spark в L2) выключить компонент или убрать; в LameSheepSacrifice снять галочку showDebugGui. Окна поверх (sort order 15) закрывают экран полностью — тач-кнопки и ячейки под ними не нажимаются. Менять логику не пришлось
 - [x] от роли 1: при поражении вызывать `GameEvents.LevelFailed(level)` — по нему открывается экран UI_Lose (сейчас UI работает через LevelController.LevelLost как временный вариант) → сделано: LevelController.Lose() вызывает GameEvents.LevelFailed(levelNumber), LevelLost оставлен (ветка feature/role3-levels)

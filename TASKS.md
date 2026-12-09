@@ -27,7 +27,7 @@
 | A16 | Спрайты NPC аула: CH_Grandson (Idle + поворот спиной), CH_Neighbor, CH_Elder (Idle 2 кадра), AN_Lamb (Idle 2, Walk 4) + иконка ICON_Blizzard; GDD «NPC в ауле» | — | Art/Characters, Art/Animals, Art/Icons | свободна |
 | A17 | Скрипты NPC: NpcTalker (наследник Interactable; облачко через GameEvents.ShowBubble, у внука 2-й раз — отворачивается), просьба соседки: AN_Lamb идёт за Касымом после «Действие», у соседки остаётся, ICON_Heart, необязательная цель OBJ_L1_Lamb; GDD «NPC в ауле» | — | Scripts/NPC, Prefabs/Characters/CH_*, Prefabs/Animals/AN_Lamb | свободна |
 | A18 | Расставить NPC и ягнёнка в SCN_L1_Aul (внук у дома, соседка у двора, старик у ворот, ягнёнок за аулом) | A16, A17 | SCN_L1_Aul | свободна |
-| A19 | Новый облик Касыма (команде не нравится текущий): шаг 1 — 3 варианта эталона Idle Down, команда выбирает; шаг 2 — перерисовать все листы (Idle, Walk, Kneel, Swing, Dodge, Hurt) тем же размером и раскладкой, импорт через Shal → Import Kasym Sprites; обновить внешность и промпт CH_Kasym в GDD | — | Art/Characters, docs/GDD.md (раздел Персонажи) | в работе: Алмасбек |
+| A19 | Касым: оставить первый облик (варианты A/B/C отклонены командой), но убрать «неопрятность»: зелёные пятна на груди → чистый тёмно-коричневый чапан с поясом, убрать шум и серые пиксели, чёткая белая бородка. Правка ВСЕХ листов (Idle, Walk, Kneel, Swing, Dodge, Hurt) одним способом, размер и раскладка те же; превью до/после — на утверждение команде; потом импорт Shal → Import Kasym Sprites | — | Art/Characters | в работе: Алмасбек |
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes | свободна |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines | свободна |
@@ -51,7 +51,7 @@
 | --- | --- | --- | --- | --- |
 | C1 | Иконка 512×512, скриншоты, черновик страницы магазина (PDF) | B3 | docs/ | свободна |
 | C2 | Слайды PDF, 8–10 штук | A3 | docs/ | свободна |
-| C3 | Финальная подписанная сборка AAB + APK (keystore только у капитана) — после заморозки | все A | ProjectSettings | капитан |
+| C3 | Финальная подписанная сборка AAB + APK (keystore только у капитана) — после заморозки; выключить Unity Analytics/Services и сбор данных: в политике (A11) обещано, что данные не собираются | все A | ProjectSettings | капитан |
 | C4 | ZIP в Canvas (капитан) | C1, C2, C3 | — | свободна |
 | — | Личное видео 2–3 мин и доказательство своей части — каждый сам, не с доски | — | — | — |
 
