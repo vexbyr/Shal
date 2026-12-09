@@ -6,6 +6,7 @@ namespace Shal
         None,
         Pause,
         Win,
-        Lose
+        Lose,
+        Objectives // окно со списком целей уровня (A14)
     }
 }
