@@ -38,6 +38,8 @@ LOC_Act_TakeBrand,Алау алу,Взять головню,Take torch
 LOC_Act_Mark,Белгілеу,Пометить,Mark
 LOC_Act_Fire,От жағу,Разжечь огонь,Light fire
 LOC_Act_Forgive,Кешіру,Простить,Forgive
+LOC_Act_Talk,Сөйлесу,Поговорить,Talk
+LOC_Act_Call,Шақыру,Позвать,Call
 LOC_Item_Brand,Алау,Головня,Torch
 LOC_Item_Brush,Қылқалам,Кисть,Brush
 LOC_Item_Flint,Шақпақ тас,Кремень,Flint
