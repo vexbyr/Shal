@@ -22,6 +22,7 @@ namespace Shal
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Init()
         {
+            warned.Clear(); // Domain Reload выключен: статические поля живут между запусками Play
             Load();
             CurrentLanguage = SaveSystem.LoadSettings().language;
             LocKey.Translator = Get;

@@ -1,5 +1,5 @@
 key,kz,ru,en
-LOC_Menu_Title,ШАЛ,ШАЛ,SHAL
+LOC_Menu_Title,ҚАРТ,ҚАРТ,QART
 LOC_Menu_Play,Ойнау,Играть,Play
 LOC_Menu_Continue,Жалғастыру,Продолжить,Continue
 LOC_Menu_Settings,Баптаулар,Настройки,Settings
@@ -9,17 +9,17 @@ LOC_Yes,Иә,Да,Yes
 LOC_No,Жоқ,Нет,No
 LOC_Back,Артқа,Назад,Back
 LOC_Done,Дайын,Готово,Done
-LOC_Pause_Title,Кідіріс,Пауза,Pause
-LOC_Pause_Checkpoint,Белгіден,С чекпоинта,Checkpoint
+LOC_Pause_Title,Үзіліс,Пауза,Pause
+LOC_Pause_Checkpoint,Соңғы нүкте,С чекпоинта,Checkpoint
 LOC_Pause_Menu,Мәзірге,В меню,To menu
 LOC_Win_Title,Деңгей өтілді,Уровень пройден,Level clear
 LOC_Win_Next,Әрі қарай,Дальше,Next
 LOC_Lose_Title,Жеңіліс,Поражение,Defeat
-LOC_Lose_Retry,Қайталау,Попробовать снова,Try again
+LOC_Lose_Retry,Қайта көру,Попробовать снова,Try again
 LOC_Level_1,1. Ауыл,1. Аул,1. Village
-LOC_Level_2,2. Мазар,2. Мазар,2. Mazar
+LOC_Level_2,2. Мазар,2. Мазар,2. Mausoleum
 LOC_Level_3,3. Кек,3. Месть,3. Revenge
-LOC_Level_4,4. Өрт шеңбері,4. Огненный круг,4. Fire circle
+LOC_Level_4,4. Отты шеңбер,4. Огненный круг,4. Ring of Fire
 LOC_Settings_Music,Музыка,Музыка,Music
 LOC_Settings_Sfx,Дыбыстар,Звуки,Sounds
 LOC_Settings_Language,Тіл,Язык,Language
