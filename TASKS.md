@@ -21,6 +21,7 @@
 | A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ | свободна |
 | A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | свободна |
 | A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | — | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | свободна |
+| A13 | Название «Қарт» / QART: Product Name, заголовок в UI_MainMenu, README, заголовок docs/GDD.md; package name com.shalgame.shal → com.qart.game (решение капитана). Namespace `Shal`, папки и ID не трогать | — | ProjectSettings, Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | свободна |
 
 ## Б. Арт и катсцены — делаем параллельно, сколько успеем до 11 дек
 
