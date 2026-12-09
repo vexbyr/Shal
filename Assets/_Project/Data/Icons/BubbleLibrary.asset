@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88aeb21994cc59a4da78caa18521357c, type: 3}
+  m_Name: BubbleLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.BubbleLibrary
+  icons:
+  - id: ICON_Question
+    sprite: {fileID: 21300000, guid: 6a1de784eac68744da9e60176a001b0e, type: 3}
+  - id: ICON_Alert
+    sprite: {fileID: 21300000, guid: cd34271c775b93b4694c74b9a42cc759, type: 3}
+  - id: ICON_Arrow
+    sprite: {fileID: 21300000, guid: f6e6ea5028baffe4da7c6067b6151ea8, type: 3}
+  - id: ICON_ArrowsAll
+    sprite: {fileID: 21300000, guid: 480ba063253444447bbe45d65ac96c97, type: 3}
+  - id: ICON_Steppe
+    sprite: {fileID: 21300000, guid: 63c72351d086b744597a2d050e37c9ab, type: 3}
+  - id: ICON_Wolf
+    sprite: {fileID: 21300000, guid: 18b1ca486ef2b4d4eaeea4a5de0a909f, type: 3}
+  - id: ICON_WolfCub
+    sprite: {fileID: 21300000, guid: ad7df407a4db50b48ac759ce443fdc7d, type: 3}
+  - id: ICON_Cross
+    sprite: {fileID: 21300000, guid: 0a0a3e207cb3a2144ba0d0b7ccda34c7, type: 3}
+  - id: ICON_Gun
+    sprite: {fileID: 21300000, guid: 05bf2b8464b52874fa317caab392dfa3, type: 3}
+  - id: ICON_Wave
+    sprite: {fileID: 21300000, guid: b498997e499e38d48a674905b481248e, type: 3}
+  - id: ICON_AngryFace
+    sprite: {fileID: 21300000, guid: 6fed6899e006e344baa7a9fa363ea50e, type: 3}
+  - id: ICON_Heart
+    sprite: {fileID: 21300000, guid: 16fcdb947e5f3da47803f1890da5e9e8, type: 3}
+  - id: ICON_Tear
+    sprite: {fileID: 21300000, guid: 183576b53da0176478d4b80979a70d6e, type: 3}
+  - id: ICON_Mazar
+    sprite: {fileID: 21300000, guid: 256508b95c0464c4c89f6335fcf296b8, type: 3}
+  - id: ICON_Moon
+    sprite: {fileID: 21300000, guid: 865aa9f5fabcb9848947956b6fe3bd8d, type: 3}
+  - id: ICON_Bed
+    sprite: {fileID: 21300000, guid: c25d0ccc50298164f929036a13e73ad7, type: 3}
+  - id: ICON_Horse
+    sprite: {fileID: 21300000, guid: 626d4bc7caab98e45b01935a2108f7cf, type: 3}
+  - id: ICON_Person
+    sprite: {fileID: 21300000, guid: 070f1c36cb5252c4ba86f9d9e9345592, type: 3}
+  - id: ICON_DeadMark
+    sprite: {fileID: 21300000, guid: b5f838dcdcba9ba429d3b29bf3c596bc, type: 3}
+  - id: ICON_RedEye
+    sprite: {fileID: 21300000, guid: b8c148477d8c05745944640687988f10, type: 3}
+  - id: ICON_Fear
+    sprite: {fileID: 21300000, guid: 3d579b84101347c40bebafdbde9ff8ac, type: 3}
+  - id: ICON_Beast
+    sprite: {fileID: 21300000, guid: a37572d9614a43448bb313b17929618c, type: 3}
+  - id: ICON_Sheep
+    sprite: {fileID: 21300000, guid: 7f56d7df05f71144f86e377aa3fe683c, type: 3}
+  - id: ICON_Fire
+    sprite: {fileID: 21300000, guid: 2950679f89f115343b5db4243c9ad8cc, type: 3}
+  - id: ICON_Blizzard
+    sprite: {fileID: 21300000, guid: b9d744aab0bc81e4791533f6932de133, type: 3}
+  beeps:
+  - id: SFX_Beep_Kasym
+    clip: {fileID: 0}
+  - id: SFX_Beep_Kasym_Sad
+    clip: {fileID: 0}
+  - id: SFX_Beep_Grandson
+    clip: {fileID: 0}
+  - id: SFX_Beep_Hunter
+    clip: {fileID: 0}
+  sayFrame: {fileID: 21300000, guid: b68cd2e3ed423b54f8fb34fd48ea9deb, type: 3}
+  thinkFrame: {fileID: 21300000, guid: 0118b8a32aad51a4daced93646da23ad, type: 3}
+  memoryFrame: {fileID: 21300000, guid: 61315c26cf1b4f44bbeb49e0508e5bba, type: 3}
+  missingIcon: {fileID: 21300000, guid: e00b3f3972008a94992b0aa86520e8b2, type: 3}

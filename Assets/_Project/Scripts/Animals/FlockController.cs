@@ -194,6 +194,11 @@ namespace Shal
                     sheep.SetName(record.name);
                 }
 
+                if (record.number > 0)
+                {
+                    sheep.SetNumber(record.number);
+                }
+
                 // Просто выключаем, без Kill(): она погибла раньше, событие уже было.
                 if (!record.isAlive)
                 {

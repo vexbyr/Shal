@@ -11,6 +11,10 @@ namespace Shal
         // Все овцы в сцене: нужно, чтобы они не налезали друг на друга.
         public static readonly List<SheepAgent> All = new List<SheepAgent>();
 
+        // Какая овца ближе всех к Касыму. Считаем один раз за кадр на всех овец, а не каждой заново.
+        private static SheepAgent nearestToLeader;
+        private static int nearestFrame = -1;
+
         // Касым «стоит», пока не отошёл от точки остановки дальше этого.
         private const float LeaderStillDistance = 0.05f;
         // Ближе этого считаем, что овца дошла до точки в загоне.
@@ -25,12 +29,19 @@ namespace Shal
         // Паника проходит, только когда волк ушёл на столько дальше радиуса паники.
         // Без этого запаса овца дёргалась бы на границе. В GDD этого числа нет.
         private const float PanicExitMargin = 1f;
+        // Расстояние между центрами двух цифр номера, в юнитах (4 px при PPU 16).
+        private const float DigitSpacing = 0.25f;
 
         [SerializeField] private BalanceConfig balance;
         [SerializeField] private int index = 1;
         [SerializeField] private bool isLame;
         [SerializeField] private Transform leader;
         [SerializeField] private TMP_Text nameLabel;
+        // Номер на спине: два SpriteRenderer-цифры (десятки и единицы) и спрайты 0–9.
+        [SerializeField] private Transform numberMark;
+        [SerializeField] private SpriteRenderer tensDigit;
+        [SerializeField] private SpriteRenderer onesDigit;
+        [SerializeField] private Sprite[] digitSprites;
 
         private Rigidbody2D body;
         private SpriteRenderer sprite;
@@ -47,10 +58,12 @@ namespace Shal
         private float penRadius;
         private Vector2 penTarget;
         private float turnTimer;
+        private float markBaseX;
 
         public int Index => index;
         public bool IsLame => isLame;
         public string SheepName { get; private set; } = "";
+        public int SheepNumber { get; private set; }
         public SheepState State { get; private set; } = SheepState.Follow;
 
         public Transform Leader
@@ -76,13 +89,18 @@ namespace Shal
             body = GetComponent<Rigidbody2D>();
             body.gravityScale = 0f;
             body.freezeRotation = true;
-            sprite = GetComponentInChildren<SpriteRenderer>();
+            sprite = FindBodySprite();
+            if (numberMark != null)
+            {
+                markBaseX = numberMark.localPosition.x;
+            }
         }
 
         private void OnEnable()
         {
             All.Add(this);
             GameEvents.OnSheepMarked += HandleSheepMarked;
+            GameEvents.OnSheepNumbered += HandleSheepNumbered;
             GameEvents.OnWeatherChanged += HandleWeatherChanged;
             GameEvents.OnCutsceneStart += HandleCutsceneStart;
             GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
@@ -91,13 +109,19 @@ namespace Shal
         private void OnDisable()
         {
             All.Remove(this);
+            nearestFrame = -1; // кэш ближайшей устарел: эта овца могла быть ею
             GameEvents.OnSheepMarked -= HandleSheepMarked;
+            GameEvents.OnSheepNumbered -= HandleSheepNumbered;
             GameEvents.OnWeatherChanged -= HandleWeatherChanged;
             GameEvents.OnCutsceneStart -= HandleCutsceneStart;
             GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
         }
 
-        private void Start() => RefreshLabelText();
+        private void Start()
+        {
+            RefreshLabelText();
+            RefreshNumberMark();
+        }
 
         private void Update() => ShowLabelIfClose();
 
@@ -145,6 +169,13 @@ namespace Shal
         {
             SheepName = newName;
             RefreshLabelText();
+        }
+
+        // Номер на спине (1–99) из мини-игры или из сохранения. 0 — номера нет.
+        public void SetNumber(int number)
+        {
+            SheepNumber = Mathf.Clamp(number, 0, 99);
+            RefreshNumberMark();
         }
 
         public void Kill()
@@ -357,6 +388,13 @@ namespace Shal
             if (sprite != null && Mathf.Abs(speedX) > FlipSpeed)
             {
                 sprite.flipX = speedX < 0f;
+                // Цифры не зеркалим, переносим только метку на другой бок.
+                if (numberMark != null)
+                {
+                    Vector3 p = numberMark.localPosition;
+                    p.x = sprite.flipX ? -markBaseX : markBaseX;
+                    numberMark.localPosition = p;
+                }
             }
         }
 
@@ -364,7 +402,7 @@ namespace Shal
         {
             if (nameLabel != null)
             {
-                nameLabel.text = $"{index} {SheepName}".Trim();
+                nameLabel.text = SheepName;
             }
         }
 
@@ -372,8 +410,30 @@ namespace Shal
         {
             if (nameLabel != null)
             {
-                nameLabel.enabled = DistanceToLeader < balance.sheepNameShowDistance;
+                // Имя видно только у ближайшей овцы: когда овцы стоят рядом, надписи не налезают друг на друга.
+                nameLabel.enabled = GetNearestToLeader() == this && DistanceToLeader < balance.sheepNameShowDistance;
             }
+        }
+
+        private static SheepAgent GetNearestToLeader()
+        {
+            if (nearestFrame != Time.frameCount)
+            {
+                nearestFrame = Time.frameCount;
+                nearestToLeader = null;
+                float best = float.PositiveInfinity;
+                // В All только включённые овцы: убитые и выключенные из списка уже убраны.
+                foreach (SheepAgent sheep in All)
+                {
+                    float distance = sheep.DistanceToLeader;
+                    if (sheep.State != SheepState.Dead && distance < best)
+                    {
+                        best = distance;
+                        nearestToLeader = sheep;
+                    }
+                }
+            }
+            return nearestToLeader;
         }
 
         private void HandleSheepMarked(int markedIndex, string sheepName)
@@ -382,6 +442,49 @@ namespace Shal
             {
                 SetName(sheepName);
             }
+        }
+
+        private void HandleSheepNumbered(int numberedIndex, int number)
+        {
+            if (numberedIndex == index)
+            {
+                SetNumber(number);
+            }
+        }
+
+        // Спрайт тела — первый рендерер, который не цифра номера.
+        private SpriteRenderer FindBodySprite()
+        {
+            foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>())
+            {
+                if (renderer != tensDigit && renderer != onesDigit)
+                {
+                    return renderer;
+                }
+            }
+            return null;
+        }
+
+        // Одна цифра (1–9) стоит по центру, две — рядом друг с другом.
+        private void RefreshNumberMark()
+        {
+            if (numberMark == null || tensDigit == null || onesDigit == null || digitSprites == null || digitSprites.Length < 10)
+            {
+                return;
+            }
+
+            numberMark.gameObject.SetActive(SheepNumber > 0);
+            if (SheepNumber <= 0)
+            {
+                return;
+            }
+
+            bool twoDigits = SheepNumber >= 10;
+            tensDigit.gameObject.SetActive(twoDigits);
+            tensDigit.sprite = digitSprites[SheepNumber / 10];
+            onesDigit.sprite = digitSprites[SheepNumber % 10];
+            tensDigit.transform.localPosition = new Vector3(-DigitSpacing / 2f, 0f, 0f);
+            onesDigit.transform.localPosition = new Vector3(twoDigits ? DigitSpacing / 2f : 0f, 0f, 0f);
         }
 
         private void HandleWeatherChanged(WeatherType newWeather) => weather = newWeather;
