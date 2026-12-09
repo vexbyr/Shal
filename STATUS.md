@@ -123,7 +123,7 @@
 
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
-**Сейчас:** — (A14 — PR #34, B5 — готово к PR из feature/role4-cutscenes)
+**Сейчас:** — (A14 — PR #34, B5 — PR #35)
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
@@ -139,7 +139,7 @@
 - [ ] от роли 1: шрифт сменён на Press Start 2P (Tiny5 удалён); громкость и вибрация сохраняются в SettingsData — AudioManager читает их через `SaveSystem.LoadSettings()` (сигнала об изменении громкости нет: перечитывать или попросить). Иконки сердца, снежинки и ITEM_ уже есть. Новые ключи перевода: LOC_Settings_Music, LOC_Settings_Sfx, LOC_Settings_Language, LOC_Settings_Vibration, LOC_Settings_Buttons, LOC_Back, LOC_Menu_NewGameConfirm (две строки через перенос), LOC_Yes, LOC_No. На кнопке меню влезает до 15 букв → переводы и LocKey.Translator сделаны в A6 (роль 2, Localization.csv); AudioManager — задача A9
 
 **Сделано (новые сверху):**
-- 2026-12-10 · B5 `CutsceneDirector` готов к PR (ветка feature/role4-cutscenes; сливать после PR #34). Что знать всем: на корне каждого префаба катсцены `CS_XX` стоит CutsceneDirector (поле cutsceneId) рядом с PlayableDirector — он сам шлёт `GameEvents.CutsceneStart/End`. Запуск: `CutsceneDirector.Play("CS_05_Sleep")`, или как сейчас у роли 3 — `director.Play()` по ссылке (LevelController.endCutscene, LameSheepSacrifice.farewellCutscene работают без правок), или галочка playOnStart (для CS_06 в начале уровня). Кнопка «Пропустить» (+ Esc / «Назад») появляется сама во время любой катсцены, в сцены её ставить не нужно; пропуск = перемотка в конец + Stop, событие stopped приходит. Облачка в катсценах — CutsceneCues + Signal-метки. Новая катсцена: меню Shal → Role 4 → Create cutscene from template.
+- 2026-12-10 · B5 `CutsceneDirector` — PR #35 (ветка feature/role4-cutscenes; сливать после PR #34). Что знать всем: на корне каждого префаба катсцены `CS_XX` стоит CutsceneDirector (поле cutsceneId) рядом с PlayableDirector — он сам шлёт `GameEvents.CutsceneStart/End`. Запуск: `CutsceneDirector.Play("CS_05_Sleep")`, или как сейчас у роли 3 — `director.Play()` по ссылке (LevelController.endCutscene, LameSheepSacrifice.farewellCutscene работают без правок), или галочка playOnStart (для CS_06 в начале уровня). Кнопка «Пропустить» (+ Esc / «Назад») появляется сама во время любой катсцены, в сцены её ставить не нужно; пропуск = перемотка в конец + Stop, событие stopped приходит. Облачка в катсценах — CutsceneCues + Signal-метки. Новая катсцена: меню Shal → Role 4 → Create cutscene from template.
 - 2026-12-10 · A14 `UI_Objectives` — PR #34 (ветка feature/role4-ui). Префаб Prefabs/UI/UI_Objectives: справа вверху, левее паузы — только текущая цель (первая невыполненная в ObjectiveManager, «3/6» для счётных), выполнена → галочка + звук, через 1,5 с следующая; значок-листок → окно всех целей на паузе (выполненные зачёркнуты, будущие «???»). Что знать всем: в `UIScreenId` добавлен `Objectives` (в конец); новый ключ `LOC_Objectives_Title`; ObjectiveManager не менялся. Звук пока своим AudioSource (поле doneSound пустое) — после A9 переведу на AudioManager. Не проверено: открытие окна по клику (мои клики не доходили до Input System) — проверьте при ревью.
 
 ---
