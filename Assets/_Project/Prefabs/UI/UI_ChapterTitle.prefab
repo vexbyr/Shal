@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "1. \u0410\u0443\u043B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96f109d8e4569b94bbf90c16b4365ac2, type: 2}
-  m_sharedMaterial: {fileID: -1116827823470398627, guid: 96f109d8e4569b94bbf90c16b4365ac2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6d246348a7d672409175991cddc8019, type: 2}
+  m_sharedMaterial: {fileID: -4807865460479833417, guid: b6d246348a7d672409175991cddc8019, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -93,8 +93,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 128
-  m_fontSizeBase: 128
+  m_fontSize: 96
+  m_fontSizeBase: 96
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
