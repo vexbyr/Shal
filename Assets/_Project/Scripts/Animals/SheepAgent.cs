@@ -11,6 +11,10 @@ namespace Shal
         // Все овцы в сцене: нужно, чтобы они не налезали друг на друга.
         public static readonly List<SheepAgent> All = new List<SheepAgent>();
 
+        // Какая овца ближе всех к Касыму. Считаем один раз за кадр на всех овец, а не каждой заново.
+        private static SheepAgent nearestToLeader;
+        private static int nearestFrame = -1;
+
         // Касым «стоит», пока не отошёл от точки остановки дальше этого.
         private const float LeaderStillDistance = 0.05f;
         // Ближе этого считаем, что овца дошла до точки в загоне.
@@ -105,6 +109,7 @@ namespace Shal
         private void OnDisable()
         {
             All.Remove(this);
+            nearestFrame = -1; // кэш ближайшей устарел: эта овца могла быть ею
             GameEvents.OnSheepMarked -= HandleSheepMarked;
             GameEvents.OnSheepNumbered -= HandleSheepNumbered;
             GameEvents.OnWeatherChanged -= HandleWeatherChanged;
@@ -405,8 +410,30 @@ namespace Shal
         {
             if (nameLabel != null)
             {
-                nameLabel.enabled = DistanceToLeader < balance.sheepNameShowDistance;
+                // Имя видно только у ближайшей овцы: когда овцы стоят рядом, надписи не налезают друг на друга.
+                nameLabel.enabled = GetNearestToLeader() == this && DistanceToLeader < balance.sheepNameShowDistance;
             }
+        }
+
+        private static SheepAgent GetNearestToLeader()
+        {
+            if (nearestFrame != Time.frameCount)
+            {
+                nearestFrame = Time.frameCount;
+                nearestToLeader = null;
+                float best = float.PositiveInfinity;
+                // В All только включённые овцы: убитые и выключенные из списка уже убраны.
+                foreach (SheepAgent sheep in All)
+                {
+                    float distance = sheep.DistanceToLeader;
+                    if (sheep.State != SheepState.Dead && distance < best)
+                    {
+                        best = distance;
+                        nearestToLeader = sheep;
+                    }
+                }
+            }
+            return nearestToLeader;
         }
 
         private void HandleSheepMarked(int markedIndex, string sheepName)
