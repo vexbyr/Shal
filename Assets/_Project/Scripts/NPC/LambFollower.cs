@@ -22,8 +22,8 @@ namespace Shal
         // Касым отошёл дальше FollowStart. Запас между ними убирает дёрганье «стоп — бег — стоп».
         private const float FollowMin = 1f;
         private const float FollowStart = 1.4f;
-        // Скорость плавно растёт с расстоянием: на FollowMin + 1 ю — уже полная.
-        private const float FollowRamp = 1f;
+        // Насколько сильно подтягивается к своему месту позади Касыма (1/с).
+        private const float FollowPull = 3f;
         // Медленнее этого спрайт не поворачиваем, иначе он мигает влево-вправо на месте.
         private const float FlipSpeed = 0.3f;
         // Ближе этого к соседке — ягнёнок дома.
@@ -38,6 +38,7 @@ namespace Shal
         private Transform player;
         private bool objectiveSent;
         private bool walking;
+        private Rigidbody2D playerBody;
 
         public LambState State { get; private set; } = LambState.Wander;
 
@@ -124,11 +125,16 @@ namespace Shal
                 {
                     return Vector2.zero;
                 }
+                playerBody = player.GetComponent<Rigidbody2D>();
             }
 
+            Vector2 playerVelocity = playerBody != null ? playerBody.linearVelocity : Vector2.zero;
             Vector2 toPlayer = (Vector2)player.position - body.position;
             float distance = toPlayer.magnitude;
-            if (walking && distance < FollowMin)
+            bool playerMoving = playerVelocity.sqrMagnitude > 0.01f;
+
+            // Касым стоит и ягнёнок уже рядом — стоим (запас FollowMin..FollowStart против дёрганья).
+            if (walking && !playerMoving && distance < FollowMin)
             {
                 walking = false;
             }
@@ -141,9 +147,11 @@ namespace Shal
                 return Vector2.zero;
             }
 
-            // Чем дальше Касым, тем быстрее — подходит к нему плавно, без рывка.
-            float speed = FollowSpeed * Mathf.Clamp01((distance - FollowMin) / FollowRamp);
-            return toPlayer.normalized * Mathf.Max(speed, WanderSpeed);
+            // Идём с той же скоростью, что Касым, и чуть подтягиваемся к точке в FollowMin позади него.
+            // Так ягнёнок сдвигается по пикселям вместе с Касымом и камерой — без неровных шажков.
+            Vector2 behind = (Vector2)player.position - toPlayer.normalized * FollowMin;
+            Vector2 velocity = playerVelocity + (behind - body.position) * FollowPull;
+            return Vector2.ClampMagnitude(velocity, FollowSpeed);
         }
 
         private void GoHome()
