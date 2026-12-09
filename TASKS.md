@@ -19,7 +19,7 @@
 | A8 | 24 иконки `ICON_` 12×12 (PixelLab, по Арт-гайду) для облачков | — | Art/Icons | свободна |
 | A9 | `AudioManager`: музыка и SFX, громкость из SettingsData (SaveSystem) | — | Scripts/UI/Audio*, Audio/ | свободна |
 | A10 | Звуки: пиканье SFX_Beep_* и основные SFX (ElevenLabs), музыка MUS_* — сколько успеем | — | Audio/ | свободна |
-| A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | в работе: Ұлықпан |
+| A11 | Политика конфиденциальности (данные только на телефоне, рекламы нет) — страница/PDF | — | docs/ | готово к PR (feature/role3-levels, docs/PRIVACY_POLICY.md) |
 | A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | — | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | свободна |
 | A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | свободна |
 | A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives | свободна |
@@ -37,7 +37,7 @@
 
 | № | Задача | Нужно до | Файлы | Статус |
 | --- | --- | --- | --- | --- |
-| B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | свободна |
+| B1 | Тайлсеты TS_Steppe_Snow, TS_Steppe_Autumn, TS_Aul, TS_Mazar (PixelLab) | — | Art/Tilesets | в работе: Ұлықпан |
 | B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | свободна |
 | B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | свободна |
 | B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | свободна |
