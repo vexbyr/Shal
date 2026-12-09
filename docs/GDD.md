@@ -505,7 +505,7 @@ Assets/
 | `OnInteractHoldProgress(float progress)` | PlayerInteractor (1) | UIManager (4) |
 | `OnObjectiveDone(string id)` / `OnLevelComplete(int level)` | ObjectiveManager (3) | UIManager (4), GameManager (1) |
 | `OnLevelFailed(int level)` | LevelController (3) | UIManager (4) |
-| `OnKasymAction(string action)`, сейчас только `"Kneel"` | любой | KasymActions (1) |
+| `OnKasymAction(string action)`: `"Kneel"`, `"Swing"`, `"Dodge"` | любой | KasymActions (1) |
 | `OnFireLit(Vector2 pos)` | SparkGame / IgniteGame (3) | FireSource (2), ColdSystem (1) |
 | `OnCutsceneStart / OnCutsceneEnd(string csId)` | CutsceneDirector (4) | PlayerController (1), WolfPack (2) |
 | `OnShowBubble(Transform who, BubbleType type, string[] icons, string beepId)` | любой | BubbleSystem (4) |
