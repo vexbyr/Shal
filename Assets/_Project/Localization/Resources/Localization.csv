@@ -1,0 +1,57 @@
+key,kz,ru,en
+LOC_Menu_Title,ҚАРТ,ҚАРТ,QART
+LOC_Menu_Play,Ойнау,Играть,Play
+LOC_Menu_Continue,Жалғастыру,Продолжить,Continue
+LOC_Menu_Settings,Баптаулар,Настройки,Settings
+LOC_Menu_Quit,Шығу,Выход,Quit
+LOC_Menu_NewGameConfirm,"Басынан бастау?\nЖетістік өшеді","Начать заново?\nПрогресс удалится","Start over?\nProgress will be deleted"
+LOC_Yes,Иә,Да,Yes
+LOC_No,Жоқ,Нет,No
+LOC_Back,Артқа,Назад,Back
+LOC_Done,Дайын,Готово,Done
+LOC_Pause_Title,Үзіліс,Пауза,Pause
+LOC_Pause_Checkpoint,Соңғы нүкте,С чекпоинта,Checkpoint
+LOC_Pause_Menu,Мәзірге,В меню,To menu
+LOC_Win_Title,Деңгей өтілді,Уровень пройден,Level clear
+LOC_Win_Next,Әрі қарай,Дальше,Next
+LOC_Lose_Title,Жеңіліс,Поражение,Defeat
+LOC_Lose_Retry,Қайта көру,Попробовать снова,Try again
+LOC_Level_1,1. Ауыл,1. Аул,1. Village
+LOC_Level_2,2. Мазар,2. Мазар,2. Mausoleum
+LOC_Level_3,3. Кек,3. Месть,3. Revenge
+LOC_Level_4,4. Отты шеңбер,4. Огненный круг,4. Ring of Fire
+LOC_Settings_Music,Музыка,Музыка,Music
+LOC_Settings_Sfx,Дыбыстар,Звуки,Sounds
+LOC_Settings_Language,Тіл,Язык,Language
+LOC_Settings_Vibration,Діріл,Вибрация,Vibration
+LOC_Settings_Buttons,Батырма өлшемі,Размер кнопок,Button size
+LOC_NameSheep_Number,№,№,No.
+LOC_NameSheep_Name,Аты,Имя,Name
+LOC_NameSheep_Random,Кездейсоқ ат,Случайное имя,Random name
+LOC_Spark_Tap,Соқ,Удар,Strike
+LOC_Spark_Hint,Жүгіргіш жасыл аймақта тұрғанда бас!,"Тапай, когда бегунок в зелёной зоне!",Tap when the marker is in the green zone!
+LOC_Spark_Hits,Тию: {0}/{1},Попадания: {0}/{1},Hits: {0}/{1}
+LOC_Danger,Қауіп,Опасность,Danger
+LOC_Choice_Leave,{0} қалдыру,Оставить {0},Leave {0}
+LOC_Act_Take,Алу,Взять,Take
+LOC_Act_TakeBrand,Алау алу,Взять головню,Take torch
+LOC_Act_Mark,Белгілеу,Пометить,Mark
+LOC_Act_Fire,От жағу,Разжечь огонь,Light fire
+LOC_Act_Forgive,Кешіру,Простить,Forgive
+LOC_Item_Brand,Алау,Головня,Torch
+LOC_Item_Brush,Қылқалам,Кисть,Brush
+LOC_Item_Flint,Шақпақ тас,Кремень,Flint
+LOC_Item_Knife,Пышақ,Нож,Knife
+LOC_Item_Paint,Бояу,Краска,Paint
+LOC_Item_Stick,Таяқ,Палка,Stick
+LOC_Obj_L1_Paint,Сарайдан бояуды ал,Взять краску в сарае,Get paint from the barn
+LOC_Obj_L1_Mark,Барлық қойды белгіле,Пометить всех овец,Mark all sheep
+LOC_Obj_L1_OutGate,Қақпадан шық,Выйти за ворота,Go through the gate
+LOC_Obj_L1_Stone,Тасқа жет,Дойти до камня,Reach the stone
+LOC_Obj_L1_SeeMazar,Мазарды көр,Увидеть мазар,See the mazar
+LOC_Obj_L2_Forgive,Қабір басында кешір,Простить у надгробия,Forgive at the tombstone
+LOC_Obj_L2_SheepInside,Қойды мазарға кіргіз,Завести овец в мазар,Bring the sheep inside
+LOC_Obj_L2_Sticks,Таяқ жина,Собрать палки,Gather sticks
+LOC_Obj_L2_Fire,От жақ,Разжечь костёр,Light the fire
+LOC_Obj_L3_Farewell,Қоштас,Попрощаться,Say goodbye
+LOC_Obj_L3_Ravine,Қойды жыраға жеткіз,Довести отару до оврага,Lead the flock to the ravine
