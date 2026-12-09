@@ -35,10 +35,16 @@ namespace Shal
 
         private void HandleLanguageChanged(string language) => Apply();
 
-        private void Apply()
+        private void Apply() => GetComponent<TMP_Text>().text = Get(key, russianText);
+
+        // Для текста, который собирают скрипты окон (например, «Оставить {0}»).
+        public static string Get(string key, string fallback)
         {
             string translated = Translator?.Invoke(key);
-            GetComponent<TMP_Text>().text = string.IsNullOrEmpty(translated) ? russianText : translated;
+            return string.IsNullOrEmpty(translated) ? fallback : translated;
         }
+
+        public static string Format(string key, string fallback, params object[] args) =>
+            string.Format(Get(key, fallback), args);
     }
 }
