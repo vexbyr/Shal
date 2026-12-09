@@ -14,8 +14,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** боевые спрайты Касыма: Swing, Dodge, Hurt (импорт, проверка в Play)
-**Меняю файлы/системы:** Art/Characters (SPR_Kasym_Swing/Dodge/Hurt), README.md, DECISIONS.md
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно → сделано: действия "Swing" и "Dodge" в KasymActions, управление не отключается; кадров ещё нет (ветка feature/role1-player)
@@ -24,6 +24,7 @@
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-09 · Боевые спрайты Касыма: SPR_Kasym_Swing (4 кадра), Dodge (3), Hurt (2) в Art/Characters, клипы AC_Kasym заполнены (PPU 16, Point, pivot снизу); в Play через UnityMCP клипы проиграны по кадрам, консоль чистая; на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Роль 2: `GameEvents.KasymAction("Swing")` и `("Dodge")` теперь показывают кадры; `DamagePlayer` включает Hurt. Общие файлы не менялись
 - 2026-12-09 · Анимации боя Касыма: состояния Swing, Dodge, Hurt в AC_Kasym, KasymActions и импортер; кадров ещё нет, клипы пустые (длятся 1 с, спрайт в это время замирает); проверено в Play в Test_Role1, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Роль 2: вызывай `GameEvents.KasymAction("Swing")` и `("Dodge")`, урон Касым играет сам. docs/GDD.md (строка OnKasymAction) свободен
 - 2026-12-09 · Настройки (UI_Settings: музыка, звуки, язык, вибрация, размер кнопок 0,8–1,3), подтверждение «Начать заново?», шрифт Press Start 2P вместо Tiny5, иконки предметов, сердец и снежинки; клик мышью по ячейке и кнопке паузы больше не атака; проверено в редакторе на 2400×1080, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Всем: шрифт TMP по умолчанию теперь PressStart2P SDF, Tiny5 удалён; шрифт широкий (ширина буквы = размер), размеры берите кратные 8. UI_Settings уже вложен в UI_MainMenu и UI_Pause — отдельно ставить не нужно. Свой кликабельный элемент поверх игры — добавьте на него MouseAttackBlocker. Общие файлы не менялись
 - 2026-12-09 · Меню и экраны: UI_MainMenu, UI_Pause (кнопка паузы справа вверху, «Назад» Android), UI_Win, UI_Lose, UI_ChapterTitle в Prefabs/UI; шрифт Tiny5 с казахскими буквами (Art/UI/Fonts, теперь шрифт TMP по умолчанию); проверено в редакторе на 2400×1080, на телефоне не проверено (ветка feature/role1-player, PR не открыт) · Всем: добавлены TMP Essentials (Assets/TextMesh Pro) — не импортируйте их у себя повторно. Sort order: титр 19, кнопка паузы 11, окна 20. Кнопка паузы занимает правый верхний угол 176×176 — список целей ставить левее или ниже. Общие файлы не менялись
