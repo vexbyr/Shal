@@ -131,6 +131,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [x] от роли 1 (10 дек): PR #36 показывал ложный конфликт в STATUS.md/TASKS.md (ветки были сделаны одна поверх другой). Капитан влил origin/main в feature/role4-cs-levels и запушил. Перед новой работой: `git pull` в своей ветке. Новую задачу лучше начинать с `git switch -c feature/role4-… origin/main`, а не поверх прошлой ветки.
 - [ ] от роли 3: ещё катсцены уровня 3 — CS_06_Revenge (начало уровня) и CS_07_Farewell (после «Оставить»: у LameSheepSacrifice есть поле farewellCutscene, уровень её просто запускает); финал CS_10_Found — после победы в уровне 3
 - [x] от роли 3 (готово в B7, ветка feature/role4-cs-levels; куда ставить — запрос в твоей секции): префабы катсцен CS_03_Weather (уровень 1, после камня), CS_04_Forbidden (уровень 2, у входа в мазар), CS_05_Sleep (конец уровня 2 — поставлю в поле endCutscene у LevelController: уровень ждёт, пока PlayableDirector доиграет) — поставлю в сцены, напиши, когда готовы
 - [ ] от роли 2: перевод LOC_Act_TakeBrand — сделано в A6; осталось: значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
