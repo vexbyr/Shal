@@ -18,6 +18,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: окна UI_DangerBar и UI_Choice (уровень 3; UI-экраны теперь у тебя по TASKS.md) — логика в Scripts/Levels/LameSheepSacrifice: Progress 0–1, IsFilling, IsChoosing, ChoiceTimeLeft (секунды), LameSheepName, события ChoiceStarted/Sacrificed, кнопка вызывает Choose(). Отдай префабом — поставлю в SCN_L3_Revenge и выключу временный OnGUI (showDebugGui)
 - [x] от роли 2: анимации взмаха и уклона — CombatSystem может вызывать `GameEvents.KasymAction("Swing")` / `("Dodge")`, если добавишь их в KasymActions (ANM_Kasym_Swing, ANM_Kasym_Dodge); уклон двигает Rigidbody2D Касыма 0,15 с сам — управление на это время отключать не нужно → сделано: действия "Swing" и "Dodge" в KasymActions, управление не отключается; кадров ещё нет (ветка feature/role1-player)
 - [x] от роли 3: проиграй ANM_Kasym_Kneel по событию ForgiveTombstone.Forgiven (static event, Scripts/MiniGames). Если удобно — добавь номер овцы в OnSheepMarked (сейчас он только в MarkSheepGame.SheepNamed) → сделано иначе: подписки на ForgiveTombstone нет, вызови `GameEvents.KasymAction("Kneel")` в момент прощения; номер — новое событие `GameEvents.SheepNumbered(index, number)`, OnSheepMarked не менялся (GameEvents.cs, Scripts/Player/KasymActions.cs, ветка feature/role1-player)
 - [x] от роли 3: поставить тег Player на CH_Kasym (зоны ObjectiveTrigger узнают Касыма по тегу) → сделано: префаб Prefabs/Characters/CH_Kasym, ветка feature/role1-player
@@ -73,8 +74,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** сцена SCN_L3_Revenge (волки, костры, овраг, шкала «Опасность», жертва хромой овцы) — ветка feature/role3-levels; SCN_L1_Aul — PR ждёт ревью
-**Меняю файлы/системы:** Scenes/SCN_L3_Revenge, Scripts/Levels
+**Сейчас:** пауза: SCN_L1_Aul и SCN_L3_Revenge готовы (PR ждёт ревью); дальше — политика конфиденциальности, расстановка префабов катсцен и окон
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 1: при поражении вызывать `GameEvents.LevelFailed(level)` — по нему открывается экран UI_Lose (сейчас UI работает через LevelController.LevelLost как временный вариант) → сделано: LevelController.Lose() вызывает GameEvents.LevelFailed(levelNumber), LevelLost оставлен (ветка feature/role3-levels)
@@ -86,6 +87,7 @@
 - [x] от роли 1 (к сведению): иконки ITEM_ положены ролью 1 в Art/Items и подключены к Data/Items — вам делать не нужно (ветка feature/role1-player)
 
 **Сделано (новые сверху):**
+- 2026-12-09 — SCN_L3_Revenge на заглушках: 3 горящих костра FX_Fire (головня), WolfPack с 3 AN_Wolf, CombatSystem, 6 овец (№6 хромая), зона «Опасность» на середине пути → `LameSheepSacrifice` (шкала 60 с → стоп-кадр и кнопка «Оставить [имя]», сама через 10 с; жертва не считается в поражение; Касым 15 с идёт медленно), сугроб перед оврагом (пропускает после прощания), овраг — FlockZone. Поражение — 2 погибшие овцы или смерть Касыма. После победы пока SCN_Menu (нет CS_10). Во всех трёх сценах земля шире границ — у краёв нет пустоты. Проверено в Play: жертва, победа, поражение.
 - 2026-12-09 — SCN_L1_Aul на заглушках: аул с забором, сарай с ведром краски, 6 овец (№6 хромая) для MG_MarkSheep, ворота (открываются, когда помечены все 6), зона «за воротами», камень-ориентир, сугроб (исчезает после камня), туман (зона WeatherZone → FogOrWind, белая пелена вокруг Касыма), мазар вдали и триггер «Мазар виден» → SCN_L2_Mazar. Новые скрипты в Scripts/Levels: FlockZone (вся отара в зоне → цель; будет и для оврага L3), ObjectiveGate, WeatherZone, FogOverlay. UI-префабы роли 1 стоят в SCN_Persistent и SCN_Menu. Роль 4: CS_03_Weather поставлю, когда будет префаб. SCN_L2_Mazar слита (PR).
 - 2026-12-09 — SCN_L2_Mazar на заглушках (тайлов ещё нет): мазар с дверью, надгробие (MG_Forgive), место костра (MG_Spark), загон `SheepPen`, 8 палок `PROP_Stick` (нужно 6), дерево с местом для Орлика, Касым + CameraRig + 6 овец (№6 хромая) + FlockController, чекпоинт CP_L2_Start, темнеет за 120 с (`DuskLight` на Global Light 2D). LevelController: новое поле endCutscene (PlayableDirector) — уровень ждёт конец катсцены. Роль 4: CS_04_Forbidden и CS_05_Sleep поставлю в сцену, когда будут префабы. Роль 2: FireSource должен слушать OnFireLit — место костра в мазаре.
 - 2026-12-09 — мини-игры (ветка feature/role3-levels, PR скоро): `MiniGameBase` (Open/Close, события Opened, Closed, OnSuccess, OnFail; игра на паузе), `MarkSheepGame` (OpenFor(index), RandomName(), Submit(номер, имя) → GameEvents.SheepMarked), `SheepMarkSpot` (ставится на овцу), `SparkGame` (MarkerPosition, ZoneStart/ZoneEnd, Hits, Tap(); 3 попадания → GameEvents.FireLit), `FirePlace` (6 палок → MG_Spark), `ForgiveTombstone` (удержание 2 с, событие ForgiveTombstone.Forgiven). В BalanceConfig новый блок «Mini-games». Там же Editor-меню Shal/Build и Android-настройки (Landscape, com.shalgame.shal).
@@ -101,6 +103,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3: ещё катсцены уровня 3 — CS_06_Revenge (начало уровня) и CS_07_Farewell (после «Оставить»: у LameSheepSacrifice есть поле farewellCutscene, уровень её просто запускает); финал CS_10_Found — после победы в уровне 3
 - [ ] от роли 3: префабы катсцен CS_03_Weather (уровень 1, после камня), CS_04_Forbidden (уровень 2, у входа в мазар), CS_05_Sleep (конец уровня 2 — поставлю в поле endCutscene у LevelController: уровень ждёт, пока PlayableDirector доиграет) — поставлю в сцены, напиши, когда готовы
 - [ ] от роли 2: перевод LOC_Act_TakeBrand («Взять головню») — подсказка у горящего костра (FireSource); значок ICON_Alert — по OnSheepLost(index), прятать по OnSheepReturned/OnSheepDied
 - [x] (передано роли 2 решением 9 дек, запрос продублирован в её секции) от роли 3: окна UI_NameSheep и UI_MG_Spark — логика готова в Scripts/MiniGames: MarkSheepGame (Opened/Closed, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла). Ссылку на мини-игру — полем в окне; ключи LOC_Act_Mark, LOC_Act_Fire, LOC_Act_Forgive
