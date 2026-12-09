@@ -73,8 +73,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** пауза: SCN_L1_Aul готова (PR ждёт ревью); дальше SCN_L3_Revenge
-**Меняю файлы/системы:** —
+**Сейчас:** сцена SCN_L3_Revenge (волки, костры, овраг, шкала «Опасность», жертва хромой овцы) — ветка feature/role3-levels; SCN_L1_Aul — PR ждёт ревью
+**Меняю файлы/системы:** Scenes/SCN_L3_Revenge, Scripts/Levels
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 1: при поражении вызывать `GameEvents.LevelFailed(level)` — по нему открывается экран UI_Lose (сейчас UI работает через LevelController.LevelLost как временный вариант) → сделано: LevelController.Lose() вызывает GameEvents.LevelFailed(levelNumber), LevelLost оставлен (ветка feature/role3-levels)
