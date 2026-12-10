@@ -36,7 +36,7 @@
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes (+ Prefabs/Cutscenes/Resources/UI_CutsceneSkip, Localization.csv) | готово (PR #35) |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines (+ Scripts/Cutscenes/CutsceneTrigger, CutsceneCues, Editor/LevelCutscenesBuilder, Art/UI/Cutscenes) | готово (PR #36) |
-| B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines | в работе: Дария |
+| B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines (+ Scripts/Cutscenes/CutsceneAnchor, CutsceneCues, LevelIntro, Editor/LevelCutscenesBuilder, Art/UI/Cutscenes) | PR #44 |
 
 ## Б. Арт — делаем параллельно, сколько успеем до 11 дек (катсцены B5–B8 подняты в блок А)
 
@@ -46,9 +46,9 @@
 | B2 | Заменить заглушки земли в сценах на тайлы | B1 | одна сцена за раз (SCN_L1 / L2 / L3) | готово (PR #25) |
 | B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | готово (PR #25; анимации кадров нет — один кадр, поворот flipX) |
 | B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | готово (PR #25; огонь костра — FX_Fire роли 2, не трогал) |
-| B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* | свободна |
+| B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* (+ Prefabs/UI/Resources/UI_Credits, Scripts/UI/Editor/CreditsPrefabBuilder, UIScreenId, Localization.csv) | PR #45 |
 | B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | в работе: Алмасбек (арт-агент) |
-| B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters | свободна |
+| B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters (+ Editor/KasymSpriteImporter, Editor/KasymAnimatorSetup, Scripts/Player/KasymActions) | PR #46 |
 | B12 | Анимации животных по таблице «Животные» GDD: овца (Idle 2, Walk 4, Graze 2, Panic 4), хромая (Walk с прихрамыванием), волк (Idle 2, Run 4, Crouch 2, Lunge 3, Bite 2, Hurt 2, Dead 1), Орлик (Idle 2); оживить уровни: двери дома и сарая открываются рядом с Касымом, ставни на ветру, свет в окне, дым из трубы, ворота аула распахиваются (а не исчезают), сугроб тает | B3 | Art/Animals, Art/Items, Scripts/Animals/FrameAnimator, SheepAnimator, WolfAnimator (новые), Scripts/Levels, Prefabs/Animals (AN_Sheep, AN_Wolf), SCN_L1_Aul, SCN_L2_Mazar, SCN_L3_Revenge | готово (PR #32) |
 
 ## В. Сдача (11–12 дек)
