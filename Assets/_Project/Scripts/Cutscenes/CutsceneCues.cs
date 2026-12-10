@@ -7,7 +7,8 @@ namespace Shal
     // В SignalReceiver на метку вешается один из методов ниже со строкой-параметром:
     //   ShowBubble("ask")         — облачко из списка cues по ID;
     //   KasymAction("Kneel")      — разовая анимация Касыма (KasymActions роли 1);
-    //   SetWeather("FogOrWind")   — сменить погоду: туман, снег и холод включаются сами.
+    //   SetWeather("FogOrWind")   — сменить погоду: туман, снег и холод включаются сами;
+    //   PlaySfx("SFX_Wolf_Howl")  — звук через AudioManager.
     public class CutsceneCues : MonoBehaviour
     {
         [Serializable]
@@ -40,6 +41,9 @@ namespace Shal
         }
 
         public void KasymAction(string action) => GameEvents.KasymAction(action);
+
+        // Звук из AudioLibrary по ID (SFX_Wolf_Howl, SFX_Dig_Snow…). Нет AudioManager — тишина без ошибок.
+        public void PlaySfx(string id) => AudioManager.Instance?.PlaySfx(id);
 
         public void SetWeather(string weather)
         {

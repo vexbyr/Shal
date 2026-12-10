@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-3985363904829881260
+--- !u!114 &-8606541901506314294
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -23,9 +23,9 @@ MonoBehaviour:
   m_Clips: []
   m_Markers:
     m_Objects:
-    - {fileID: 5009843138445753635}
-    - {fileID: -1132820072194871892}
---- !u!114 &-1132820072194871892
+    - {fileID: 366288999495593963}
+    - {fileID: -8540439454184449597}
+--- !u!114 &-8540439454184449597
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -40,8 +40,8 @@ MonoBehaviour:
   m_Time: 5.8
   m_Retroactive: 0
   m_EmitOnce: 1
-  m_Asset: {fileID: -701069465483557473}
---- !u!114 &-701069465483557473
+  m_Asset: {fileID: -6275298366890521276}
+--- !u!114 &-6275298366890521276
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -67,26 +67,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
   m_Version: 0
   m_Tracks:
-  - {fileID: -3985363904829881260}
+  - {fileID: -8606541901506314294}
   m_FixedDuration: 9.5
   m_EditorSettings:
     m_Framerate: 60
     m_ScenePreview: 1
   m_DurationMode: 1
   m_MarkerTrack: {fileID: 0}
---- !u!114 &3041902437356816835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6fa2d92fc1b3f34da284357edf89c3b, type: 3}
-  m_Name: CS_Intro_L2_Signal0
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalAsset
---- !u!114 &5009843138445753635
+--- !u!114 &366288999495593963
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,4 +89,16 @@ MonoBehaviour:
   m_Time: 2.3
   m_Retroactive: 0
   m_EmitOnce: 1
-  m_Asset: {fileID: 3041902437356816835}
+  m_Asset: {fileID: 2878371972909315713}
+--- !u!114 &2878371972909315713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6fa2d92fc1b3f34da284357edf89c3b, type: 3}
+  m_Name: CS_Intro_L2_Signal0
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalAsset

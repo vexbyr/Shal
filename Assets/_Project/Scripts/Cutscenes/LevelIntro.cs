@@ -14,6 +14,9 @@ namespace Shal
         private const string ScenePrefix = "SCN_L";
         private const string PrefabPrefix = "CS_Intro_L";
 
+        // Катсцена из Resources, которая идёт раньше вступления (уровень 3: CS_06_Revenge). Пусто — нет.
+        [SerializeField] private string playBefore = "";
+
         private static readonly HashSet<int> played = new HashSet<int>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -62,6 +65,18 @@ namespace Shal
         // Ждём, пока закончится другая катсцена (например, CS_06 в начале уровня 3), потом играем.
         private IEnumerator Start()
         {
+            if (!string.IsNullOrEmpty(playBefore))
+            {
+                GameObject prefab = Resources.Load<GameObject>(playBefore);
+                if (prefab != null && prefab.TryGetComponent(out CutsceneDirector before))
+                {
+                    GameObject first = Instantiate(prefab);
+                    first.name = prefab.name;
+                    SceneManager.MoveGameObjectToScene(first, gameObject.scene);
+                    yield return null;
+                    CutsceneDirector.Play(before.Id);
+                }
+            }
             yield return null;
             while (CutsceneDirector.Current != null)
             {

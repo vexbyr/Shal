@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3831659782135515630
+--- !u!1 &1595522280209058149
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,12 +8,12 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2979318741515733152}
-  - component: {fileID: 8041198650533346933}
-  - component: {fileID: 7026645729575951639}
-  - component: {fileID: 6793781338119508427}
-  - component: {fileID: 3530138883236424433}
-  - component: {fileID: 4876303728932559120}
+  - component: {fileID: 8257036898667417350}
+  - component: {fileID: 9202012192222047719}
+  - component: {fileID: 7312841070020737251}
+  - component: {fileID: 1943544773435049793}
+  - component: {fileID: 1666928379851473568}
+  - component: {fileID: 5145661457155050422}
   m_Layer: 0
   m_Name: CS_Intro_L3
   m_TagString: Untagged
@@ -21,13 +21,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2979318741515733152
+--- !u!4 &8257036898667417350
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831659782135515630}
+  m_GameObject: {fileID: 1595522280209058149}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -36,13 +36,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!320 &8041198650533346933
+--- !u!320 &9202012192222047719
 PlayableDirector:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831659782135515630}
+  m_GameObject: {fileID: 1595522280209058149}
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
@@ -51,17 +51,17 @@ PlayableDirector:
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: 353667248176928576, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
-    value: {fileID: 3831659782135515630}
+  - key: {fileID: 7415063215419177248, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
+    value: {fileID: 1595522280209058149}
   m_ExposedReferences:
     m_References: []
---- !u!114 &7026645729575951639
+--- !u!114 &7312841070020737251
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831659782135515630}
+  m_GameObject: {fileID: 1595522280209058149}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f64d0ea31b51828418da092d47dcc238, type: 3}
@@ -69,13 +69,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.CutsceneDirector
   cutsceneId: CS_Intro_L3
   playOnStart: 0
---- !u!114 &6793781338119508427
+--- !u!114 &1943544773435049793
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831659782135515630}
+  m_GameObject: {fileID: 1595522280209058149}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5df68f4fcd069b4a88d5f67dbd49a03, type: 3}
@@ -96,13 +96,13 @@ MonoBehaviour:
     - ICON_Fire
     - ICON_Arrow
     beepId: SFX_Beep_Kasym_Sad
---- !u!114 &3530138883236424433
+--- !u!114 &1666928379851473568
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831659782135515630}
+  m_GameObject: {fileID: 1595522280209058149}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
@@ -110,12 +110,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
   m_Events:
     m_Signals:
-    - {fileID: -5042442677043075567, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
-    - {fileID: -3234764292106256672, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
+    - {fileID: -2420583833358523462, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
+    - {fileID: 6745716005295965506, guid: 435634a55bad67a41a5b65f0f6583a69, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 6793781338119508427}
+        - m_Target: {fileID: 1943544773435049793}
           m_TargetAssemblyTypeName: Shal.CutsceneCues, Assembly-CSharp
           m_MethodName: ShowBubble
           m_Mode: 5
@@ -129,7 +129,7 @@ MonoBehaviour:
           m_CallState: 2
     - m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 6793781338119508427}
+        - m_Target: {fileID: 1943544773435049793}
           m_TargetAssemblyTypeName: Shal.CutsceneCues, Assembly-CSharp
           m_MethodName: ShowBubble
           m_Mode: 5
@@ -141,15 +141,16 @@ MonoBehaviour:
             m_StringArgument: bubble1
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &4876303728932559120
+--- !u!114 &5145661457155050422
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831659782135515630}
+  m_GameObject: {fileID: 1595522280209058149}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d9800b86741a9d4b9499e8a57a31881, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.LevelIntro
+  playBefore: CS_06_Revenge
