@@ -433,7 +433,7 @@ MonoBehaviour:
   window: {fileID: 5207226767716020449}
   nextDelay: 1.5
   audioSource: {fileID: 6560450554556321280}
-  doneSound: {fileID: 0}
+  doneSound: {fileID: 8300000, guid: 6f69070373c6b1c4a9b77a9f28a25bdd, type: 3}
 --- !u!1 &1530975033648240805
 GameObject:
   m_ObjectHideFlags: 0
@@ -951,6 +951,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c7c81bdb78a7149bd818235abea034, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.SafeAreaFitter
+  symmetric: 0
 --- !u!1 &3154456299047271575
 GameObject:
   m_ObjectHideFlags: 0

@@ -65,13 +65,13 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b9d744aab0bc81e4791533f6932de133, type: 3}
   beeps:
   - id: SFX_Beep_Kasym
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 732cb609bd7565247a66cc978f1f0843, type: 3}
   - id: SFX_Beep_Kasym_Sad
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 9f0347eea850d6b45a780be9851a7684, type: 3}
   - id: SFX_Beep_Grandson
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: b235e241381d6c849b369fb70c679320, type: 3}
   - id: SFX_Beep_Hunter
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 3ebf5739cb67b9943a7942e9d0faf57a, type: 3}
   sayFrame: {fileID: 21300000, guid: b68cd2e3ed423b54f8fb34fd48ea9deb, type: 3}
   thinkFrame: {fileID: 21300000, guid: 0118b8a32aad51a4daced93646da23ad, type: 3}
   memoryFrame: {fileID: 21300000, guid: 61315c26cf1b4f44bbeb49e0508e5bba, type: 3}
