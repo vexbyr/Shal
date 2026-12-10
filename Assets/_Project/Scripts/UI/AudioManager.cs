@@ -6,6 +6,7 @@ namespace Shal
 {
     // Музыка и звуки. Создаёт себя сам при запуске игры (префаб Resources/AudioManager),
     // сцены править не нужно. Сам слушает GameEvents и играет звуки.
+    // Не играет: пиканье облачков (это BubbleSystem) и звук выполненной цели (это ObjectivesLine).
     // Своим системам: AudioManager.Instance?.PlaySfx("SFX_Wolf_Bite");
     public class AudioManager : MonoBehaviour
     {
@@ -13,7 +14,8 @@ namespace Shal
         private const float MusicGain = 0.5f;        // GDD: музыка тише эффектов на 6 дБ (= x0,5)
         private const float MusicFadeTime = 1.5f;    // кроссфейд музыки, секунды
         private const float AmbientFadeTime = 1f;    // плавное включение и выключение ветра
-        private const float SettingsPollInterval = 0.5f;
+        private const float SettingsPollInterval = 0.2f;
+        private const float RepeatGap = 0.1f;        // тот же эффект не чаще, чем раз в 0,1 с
 
         public static AudioManager Instance { get; private set; }
 
@@ -36,6 +38,8 @@ namespace Shal
         private float ambientLevel;
 
         private int lastHp = -1;
+        private readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
+        private AudioListener ownListener;  // «уши» для сцен без своей камеры со слушателем (меню)
 
         // Для проверки в Play.
         public string CurrentMusicId => musicId;
@@ -47,6 +51,7 @@ namespace Shal
         public AudioSource MusicSourceB => musicB;
         public AudioSource SfxSource => sfx;
         public AudioSource AmbientSource => ambient;
+        public float SfxVolume => settings.sfxVolume;
         public AudioLibrary Library { get => library; set { library = value; } }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -80,6 +85,9 @@ namespace Shal
             musicB.loop = true;
             ambient.loop = true;
             ReadSettings();
+            gameObject.AddComponent<AudioFootsteps>();
+            ownListener = gameObject.AddComponent<AudioListener>();
+            UpdateListener();
 
             if (library != null)
             {
@@ -93,10 +101,11 @@ namespace Shal
         private void OnEnable()
         {
             SceneManager.activeSceneChanged += HandleActiveSceneChanged;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+            SceneManager.sceneUnloaded += HandleSceneUnloaded;
             GameEvents.OnPlayerDamaged += HandlePlayerDamaged;
             GameEvents.OnKasymAction += HandleKasymAction;
             GameEvents.OnFireLit += HandleFireLit;
-            GameEvents.OnObjectiveDone += HandleObjectiveDone;
             GameEvents.OnLevelFailed += HandleLevelFailed;
             GameEvents.OnSheepLost += HandleSheepLost;
             GameEvents.OnSheepMarked += HandleSheepMarked;
@@ -108,10 +117,11 @@ namespace Shal
         private void OnDisable()
         {
             SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            SceneManager.sceneUnloaded -= HandleSceneUnloaded;
             GameEvents.OnPlayerDamaged -= HandlePlayerDamaged;
             GameEvents.OnKasymAction -= HandleKasymAction;
             GameEvents.OnFireLit -= HandleFireLit;
-            GameEvents.OnObjectiveDone -= HandleObjectiveDone;
             GameEvents.OnLevelFailed -= HandleLevelFailed;
             GameEvents.OnSheepLost -= HandleSheepLost;
             GameEvents.OnSheepMarked -= HandleSheepMarked;
@@ -131,7 +141,7 @@ namespace Shal
         // Всё плавное делаем по реальному времени: на паузе (timeScale 0) музыка не замирает.
         private void Update()
         {
-            // Настройки перечитываем раз в полсекунды. Почему опрос: SettingsScreen (роль 1)
+            // Настройки перечитываем 5 раз в секунду. Почему опрос: SettingsScreen (роль 1)
             // просто сохраняет ползунки и события об изменении не шлёт, а чужой код мы не меняем.
             if (Time.unscaledTime >= nextPoll)
             {
@@ -153,6 +163,12 @@ namespace Shal
             {
                 return;
             }
+            // Шесть овец могут потеряться в один кадр: шесть блеяний разом звучали бы как грохот.
+            if (lastPlayed.TryGetValue(id, out float time) && Time.unscaledTime - time < RepeatGap)
+            {
+                return;
+            }
+            lastPlayed[id] = Time.unscaledTime;
             LastSfxId = id;
             LastSfxClipName = clip.name;
             SfxCounts[id] = SfxCounts.TryGetValue(id, out int n) ? n + 1 : 1;
@@ -187,6 +203,27 @@ namespace Shal
                 activeMusic = null; // клипа нет: прежняя музыка просто затихает
             }
         }
+
+        // ----- Слушатель -----
+
+        // В уровнях слушатель стоит на камере (CameraRig), в меню его нет — тогда включаем свой.
+        // Два слушателя сразу Unity не разрешает, поэтому свой выключаем, если есть другой.
+        private void UpdateListener()
+        {
+            bool other = false;
+            foreach (AudioListener listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+            {
+                if (listener != ownListener && listener.isActiveAndEnabled)
+                {
+                    other = true;
+                }
+            }
+            ownListener.enabled = !other;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode) => UpdateListener();
+
+        private void HandleSceneUnloaded(Scene scene) => UpdateListener();
 
         // ----- Музыка -----
 
@@ -231,6 +268,11 @@ namespace Shal
                 case "SCN_L2_Mazar": id = "MUS_Fog"; break;
                 case "SCN_L3_Revenge": id = "MUS_Night_Tension"; break;
                 case "SCN_L4_FireCircle": id = "MUS_Fight"; break;
+            }
+            // В меню и прологе нет погоды: ветер прошлого уровня выключаем.
+            if (sceneName == "SCN_Menu" || sceneName == "SCN_Prologue")
+            {
+                ambientWanted = "";
             }
             if (id != null)
             {
@@ -328,8 +370,6 @@ namespace Shal
         }
 
         private void HandleFireLit(Vector2 position) => PlaySfx("SFX_Fire_Ignite");
-
-        private void HandleObjectiveDone(string id) => PlaySfx("SFX_UI_Objective");
 
         private void HandleLevelFailed(int level) => PlaySfx("SFX_Lose");
 
