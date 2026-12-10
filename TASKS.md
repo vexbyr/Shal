@@ -23,7 +23,7 @@
 | A12 | Имя и номер над овцой (шрифт Press Start 2P уже есть) | B3 | Scripts/Animals/SheepAgent, Prefabs/Animals/AN_Sheep | готово (PR #27) |
 | A13 | Название «Қарт» / QART в том, что видит игрок: Product Name (имя приложения на телефоне), заголовок в UI_MainMenu, README, заголовок docs/GDD.md. Package name, репозиторий, namespace `Shal`, папки и ID НЕ менять | — | ProjectSettings (только Product Name), Prefabs/UI/UI_MainMenu, README.md, docs/GDD.md | готово (PR #37) |
 | A14 | `UI_Objectives`: на экране — только ТЕКУЩАЯ цель (одна строка, правый верх, место в HUD оставлено); выполнена → галочка, звук SFX_UI_Objective (когда будет), через 1–2 с появляется следующая. Кнопка-значок «цели» → окно со списком всех целей уровня (выполненные зачёркнуты, будущие скрыты «???»), игра на паузе. Данные — ObjectiveManager роли 3 (только читать) и GameEvents.OnObjectiveDone | — | Scripts/UI/Objectives*, Prefabs/UI/UI_Objectives (+ Scripts/UI/ObjectiveRowView, UIScreenId, Scripts/UI/Editor/ObjectivesPrefabBuilder, Art/UI/UI_Check, UI_ObjectivesIcon, Localization.csv) | готово (PR #34) |
-| A15 | Вступление к каждому уровню «что происходит»: титр главы (UI_ChapterTitle уже есть) + 2–3 облачка с иконками (кто, где, зачем) по сюжету GDD. Точный текст сцен — после списка моментов фильма от капитана | A7, A8 | Prefabs/Cutscenes/CS_Intro_L*, сцены уровней (одна за раз) | в работе: Дария |
+| A15 | Вступление к каждому уровню «что происходит»: титр главы (UI_ChapterTitle уже есть) + 2–3 облачка с иконками (кто, где, зачем) по сюжету GDD. Точный текст сцен — после списка моментов фильма от капитана | A7, A8 | Prefabs/Cutscenes/Resources/CS_Intro_L1–L3, Timelines (+ Scripts/Cutscenes/LevelIntro, Editor/LevelCutscenesBuilder); сцены не менялись | PR #43 |
 | A16 | Спрайты NPC аула: CH_Grandson (Idle + поворот спиной), CH_Neighbor, CH_Elder (Idle 2 кадра), AN_Lamb (Idle 2, Walk 4) (ICON_Blizzard уже сделан в A8); GDD «NPC в ауле» | — | Art/Characters, Art/Animals, Art/Icons | готово к PR (feature/role1-player) |
 | A17 | Скрипты NPC: NpcTalker (наследник Interactable; облачко через GameEvents.ShowBubble, у внука 2-й раз — отворачивается), просьба соседки: AN_Lamb идёт за Касымом после «Действие», у соседки остаётся, ICON_Heart, необязательная цель OBJ_L1_Lamb; GDD «NPC в ауле» | — | Scripts/NPC, Prefabs/Characters/CH_*, Prefabs/Animals/AN_Lamb | готово (PR #37) |
 | A18 | Расставить NPC и ягнёнка в SCN_L1_Aul (внук у дома, соседка у двора, старик у ворот, ягнёнок за аулом) | A16, A17 | SCN_L1_Aul | готово к PR (feature/role1-player) |
@@ -36,7 +36,7 @@
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes (+ Prefabs/Cutscenes/Resources/UI_CutsceneSkip, Localization.csv) | готово (PR #35) |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines (+ Scripts/Cutscenes/CutsceneTrigger, CutsceneCues, Editor/LevelCutscenesBuilder, Art/UI/Cutscenes) | готово (PR #36) |
-| B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines | свободна |
+| B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines | в работе: Дария |
 
 ## Б. Арт — делаем параллельно, сколько успеем до 11 дек (катсцены B5–B8 подняты в блок А)
 
