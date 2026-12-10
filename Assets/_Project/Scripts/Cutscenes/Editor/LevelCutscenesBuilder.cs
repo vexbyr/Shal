@@ -90,6 +90,32 @@ namespace Shal
             cs.Save();
         }
 
+        // A15: вступления к уровням. Лежат в Resources — LevelIntro сам запускает их при загрузке SCN_L1/L2/L3,
+        // в сцены ставить не нужно. Первые 2 с идёт титр главы (ChapterTitle), потом 2 облачка над Касымом.
+        [MenuItem("Shal/Role 4/Build level intros CS_Intro_L1-L3")]
+        public static void BuildIntros()
+        {
+            // Уровень 1: «я и отара» → «идём в степь».
+            BuildIntro(1, "SFX_Beep_Kasym", new[] { "ICON_Person", "ICON_Sheep" }, new[] { "ICON_Arrow", "ICON_Steppe" });
+            // Уровень 2: «буран, ночь» → «отаре нужен огонь».
+            BuildIntro(2, "SFX_Beep_Kasym", new[] { "ICON_Blizzard", "ICON_Moon" }, new[] { "ICON_Sheep", "ICON_Fire" });
+            // Уровень 3: «волки идут за отарой» → «с огнём — вперёд».
+            BuildIntro(3, "SFX_Beep_Kasym_Sad", new[] { "ICON_Wolf", "ICON_Sheep" }, new[] { "ICON_Fire", "ICON_Arrow" });
+            AssetDatabase.SaveAssets();
+            Debug.Log("LevelCutscenesBuilder: готово — CS_Intro_L1, L2, L3 в " + IntroFolder);
+        }
+
+        private const string IntroFolder = "Assets/_Project/Prefabs/Cutscenes/Resources/";
+
+        private static void BuildIntro(int level, string beepId, string[] who, string[] why)
+        {
+            var cs = new CutsceneBuild("CS_Intro_L" + level, 9.5f, IntroFolder);
+            cs.Root.AddComponent<LevelIntro>();
+            cs.Bubble(2.3, BubbleType.Think, beepId, who);  // кто и где (мысль)
+            cs.Bubble(5.8, BubbleType.Say, beepId, why);    // что делать
+            cs.Save();
+        }
+
         private static void AddEyes(Transform parent, Sprite sprite, Material unlit, Vector2 position)
         {
             var go = new GameObject("Eyes");
@@ -141,10 +167,10 @@ namespace Shal
             private readonly List<CutsceneCues.BubbleCue> bubbles = new List<CutsceneCues.BubbleCue>();
             private int signalCount;
 
-            public CutsceneBuild(string id, float seconds)
+            public CutsceneBuild(string id, float seconds, string folder = Prefabs)
             {
                 this.id = id;
-                prefabPath = Prefabs + id + ".prefab";
+                prefabPath = folder + id + ".prefab";
                 string timelinePath = Timelines + id + ".playable";
                 AssetDatabase.DeleteAsset(prefabPath);   // пересборка: старое удаляем
                 AssetDatabase.DeleteAsset(timelinePath);
