@@ -1,7 +1,7 @@
 # Қарт (QART) — Құпиялылық саясаты · Политика конфиденциальности · Privacy Policy
 
 Күні / Дата / Date: 2026-12-09
-Әзірлеуші / Разработчик / Developer: ShalTeam (студенттік жоба / студенческий проект / student project)
+Әзірлеуші / Разработчик / Developer: Daniel Game Corporation (студенттік жоба / студенческий проект / student project)
 
 ---
 
