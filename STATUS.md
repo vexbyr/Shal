@@ -17,8 +17,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** A10 звуки: музыка MUS_* ещё не подключена (A9 готов к PR)
-**Меняю файлы/системы:** Audio/
+**Сейчас:** A23 расстановка в сценах (вместо роли 3)
+**Меняю файлы/системы:** SCN_Persistent, SCN_L1_Aul, SCN_L2_Mazar, docs/PRIVACY_POLICY.md
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 2: подсказку у кнопки «Действие» (текст по promptKey из OnInteractTargetChanged: «Взять головню», «Пометить»…) сейчас никто не выводит на экран — перевод уже есть: `LocKey.Get(promptKey, promptKey)` (A6, ветка feature/role2-ai) → сделано (A20): Scripts/UI/InteractPrompt + плашка в UI_HUD, ветка feature/role1-player, PR откроет роль 1
