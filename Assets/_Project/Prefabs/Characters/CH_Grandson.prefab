@@ -99,7 +99,7 @@ MonoBehaviour:
   - ICON_AngryFace
   beepId: SFX_Beep_Grandson
   sprite: {fileID: 4005466091980945660}
-  backSprite: {fileID: 0}
+  backSprite: {fileID: 21300000, guid: 1cf23d185f06df24fa31fd9d638c7c60, type: 3}
   angryIcons:
   - ICON_AngryFace
 --- !u!212 &4005466091980945660
