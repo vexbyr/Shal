@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acdbff169e7260644a49b77639ca0ee8, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AudioLibrary
+  entries:
+  - id: SFX_Jeep_Engine
+    clips:
+    - {fileID: 8300000, guid: 219f862314a527c44bbb053e8d50e399, type: 3}
+  - id: SFX_Paint
+    clips:
+    - {fileID: 8300000, guid: b7378a27b21c728479420ad6946f9812, type: 3}
+  - id: SFX_Sheep_Bleat
+    clips:
+    - {fileID: 8300000, guid: 937cfe049b6288d4790e86852ae99cf9, type: 3}
+  - id: SFX_Horse_Neigh
+    clips:
+    - {fileID: 8300000, guid: 6d255f9c813569a4f813f53cd6bf2d6a, type: 3}
+  - id: SFX_Horse_Neigh_Cut
+    clips:
+    - {fileID: 8300000, guid: ec2802e810d860d46809303793f4d7eb, type: 3}
+  - id: SFX_Steps_Grass
+    clips:
+    - {fileID: 8300000, guid: d14ae5036346bd24ca0728638b9b9923, type: 3}
+  - id: SFX_Steps_Snow
+    clips:
+    - {fileID: 8300000, guid: 09088646179c5804281fa28c60f57a83, type: 3}
+  - id: SFX_Wind_Light
+    clips:
+    - {fileID: 8300000, guid: 6ef2b5e03e5fd9a4baa63892d095c61f, type: 3}
+  - id: SFX_Wind_Blizzard
+    clips:
+    - {fileID: 8300000, guid: 2f70f92c9ae6db445b48754009f5a944, type: 3}
+  - id: SFX_Stick_Pickup
+    clips:
+    - {fileID: 8300000, guid: 04245e3eb470bda43895c06269b06280, type: 3}
+  - id: SFX_Spark
+    clips:
+    - {fileID: 8300000, guid: 79133653102d5904d8c0684389055c62, type: 3}
+  - id: SFX_Fire_Ignite
+    clips:
+    - {fileID: 8300000, guid: 6a8da8649d1c21848a6e236220210206, type: 3}
+  - id: SFX_Fire_Loop
+    clips:
+    - {fileID: 8300000, guid: 94193c723a41c904db2d1d36c17f951f, type: 3}
+  - id: SFX_Wolf_Howl
+    clips:
+    - {fileID: 8300000, guid: ebf7e080574fc4f429b3e0ec143b6434, type: 3}
+  - id: SFX_Wolf_Growl
+    clips:
+    - {fileID: 8300000, guid: 131b90fe5b7fedc41b9a9c3d4ce49ee9, type: 3}
+  - id: SFX_Wolf_Bite
+    clips:
+    - {fileID: 8300000, guid: 8b5eec83674e04b419e60e01e4c7e746, type: 3}
+  - id: SFX_Wolf_Yelp
+    clips:
+    - {fileID: 8300000, guid: 9b302b4d6201a534d8f13a676c81c600, type: 3}
+  - id: SFX_Swing
+    clips:
+    - {fileID: 8300000, guid: 4ade8d156e7b09d49b7482bae5285664, type: 3}
+  - id: SFX_Dodge
+    clips:
+    - {fileID: 8300000, guid: 8764abeccca0d6e40b29f0e9c8082bdb, type: 3}
+  - id: SFX_Hurt
+    clips:
+    - {fileID: 8300000, guid: 1dcf1a74b5f50a24aa7711ca4cb7758c, type: 3}
+  - id: SFX_Dig_Snow
+    clips:
+    - {fileID: 8300000, guid: 57a2ae066c3a84045b2a43b1256f6048, type: 3}
+  - id: SFX_Heartbeat
+    clips:
+    - {fileID: 8300000, guid: 6324b0341727583468d171cfa172cb32, type: 3}
+  - id: SFX_UI_Click
+    clips:
+    - {fileID: 8300000, guid: ba8e3e4711f2c114bb94e843e95971e7, type: 3}
+  - id: SFX_UI_Objective
+    clips:
+    - {fileID: 8300000, guid: 6f69070373c6b1c4a9b77a9f28a25bdd, type: 3}
+  - id: SFX_Lose
+    clips:
+    - {fileID: 8300000, guid: 1b3a97113d076404d89bbe4e13069801, type: 3}
+  - id: MUS_Title
+    clips: []
+  - id: MUS_Steppe
+    clips: []
+  - id: MUS_Fog
+    clips: []
+  - id: MUS_Night_Tension
+    clips: []
+  - id: MUS_Sorrow
+    clips: []
+  - id: MUS_Credits
+    clips: []
+  - id: MUS_Fight
+    clips: []
