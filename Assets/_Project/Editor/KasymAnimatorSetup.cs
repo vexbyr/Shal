@@ -7,14 +7,16 @@ namespace Shal
 {
     // Задача B11 (роль 4): добавляет в AC_Kasym анимации WalkSlow, Cry, Sleep, Fall.
     // Вызывается в конце Shal → Import Kasym Sprites. Повторный запуск ничего не дублирует.
-    //   WalkSlow — сама, когда Касым идёт медленно (горе после жертвы, глубокий снег): Speed ниже порога;
+    //   WalkSlow — когда параметр Slow = true (горе после жертвы, глубокий снег). Slow ставит PlayerController
+    //   роли 1: animator.SetBool("Slow", speedMode != SpeedMode.Walk). Не по Speed: на телефоне Speed
+    //   зависит от наклона стика, и слабый наклон включал бы «грустную» походку (ревью роли 3, PR #46);
     //   Cry, Sleep, Fall — по GameEvents.KasymAction("Cry" / "Sleep" / "Fall"), см. KasymActions;
     //   из Sleep и Fall Касым встаёт по триггеру Stand.
     public static class KasymAnimatorSetup
     {
         private const string ControllerPath = "Assets/_Project/Animations/Characters/AC_Kasym.controller";
         private const string AnimFolder = "Assets/_Project/Animations/Characters/";
-        private const string BalancePath = "Assets/_Project/Data/Balance/BalanceConfig.asset";
+        private const string Slow = "Slow";
 
         public static void AddB11States()
         {
@@ -31,6 +33,10 @@ namespace Shal
                 {
                     controller.AddParameter(trigger, AnimatorControllerParameterType.Trigger);
                 }
+            }
+            if (controller.parameters.All(p => p.name != Slow))
+            {
+                controller.AddParameter(Slow, AnimatorControllerParameterType.Bool);
             }
 
             AnimatorStateMachine machine = controller.layers[0].stateMachine;
@@ -100,7 +106,14 @@ namespace Shal
         private static void AddWalkSlow(AnimatorController controller, AnimatorStateMachine machine,
             AnimatorState idle, AnimatorState walk)
         {
-            if (Find(machine, "WalkSlow") != null || !(walk.motion is BlendTree walkTree))
+            AnimatorState slow = Find(machine, "WalkSlow");
+            if (slow != null)
+            {
+                // Состояние уже есть (прошлый запуск): только переключаем переходы Walk ↔ WalkSlow на Slow.
+                WireSlow(walk, slow);
+                return;
+            }
+            if (!(walk.motion is BlendTree walkTree))
             {
                 return;
             }
@@ -128,15 +141,10 @@ namespace Shal
                 tree.AddChild(slowClip, child.position);
             }
 
-            AnimatorState slow = machine.AddState("WalkSlow");
+            slow = machine.AddState("WalkSlow");
             slow.motion = tree;
 
-            // Порог — между обычным шагом (3) и глубоким снегом (2): берём из BalanceConfig.
-            var balance = AssetDatabase.LoadAssetAtPath<BalanceConfig>(BalancePath);
-            float threshold = balance != null ? (balance.walkSpeed + balance.deepSnowSpeed) / 2f : 2.5f;
-
-            Quick(walk.AddTransition(slow)).AddCondition(AnimatorConditionMode.Less, threshold, "Speed");
-            Quick(slow.AddTransition(walk)).AddCondition(AnimatorConditionMode.Greater, threshold, "Speed");
+            WireSlow(walk, slow);
             Quick(slow.AddTransition(idle)).AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
 
             // Взмах, уклон и урон работают и при медленной ходьбе — как у Walk.
@@ -179,7 +187,24 @@ namespace Shal
             if (player != null)
             {
                 player.SetSpeedMode(mode);
+                // Пока PlayerController (роль 1) сам не ставит Slow — ставим здесь, только для проверки.
+                player.GetComponent<Animator>().SetBool(Slow, mode != SpeedMode.Walk);
             }
+        }
+
+        // Walk → WalkSlow, когда Slow = true; обратно — когда false. Старые переходы между ними удаляем.
+        private static void WireSlow(AnimatorState walk, AnimatorState slow)
+        {
+            foreach (AnimatorStateTransition t in walk.transitions.Where(t => t.destinationState == slow).ToArray())
+            {
+                walk.RemoveTransition(t);
+            }
+            foreach (AnimatorStateTransition t in slow.transitions.Where(t => t.destinationState == walk).ToArray())
+            {
+                slow.RemoveTransition(t);
+            }
+            Quick(walk.AddTransition(slow)).AddCondition(AnimatorConditionMode.If, 0f, Slow);
+            Quick(slow.AddTransition(walk)).AddCondition(AnimatorConditionMode.IfNot, 0f, Slow);
         }
 
         private static AnimatorStateTransition Quick(AnimatorStateTransition t)
