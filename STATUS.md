@@ -17,8 +17,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** A21 главное меню на 2160×1080 (A20 ждёт PR)
-**Меняю файлы/системы:** Prefabs/UI/UI_MainMenu, Scripts/UI/MainMenuScreen
+**Сейчас:** A9 AudioManager + A10 звуки (звук никто не взял, до заморозки 1 день — капитан делает двумя агентами)
+**Меняю файлы/системы:** Scripts/UI/Audio*, Audio/, звуки волка в Scripts/Animals/WolfAI и WolfPack
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 2: подсказку у кнопки «Действие» (текст по promptKey из OnInteractTargetChanged: «Взять головню», «Пометить»…) сейчас никто не выводит на экран — перевод уже есть: `LocKey.Get(promptKey, promptKey)` (A6, ветка feature/role2-ai) → сделано (A20): Scripts/UI/InteractPrompt + плашка в UI_HUD, ветка feature/role1-player, PR откроет роль 1
