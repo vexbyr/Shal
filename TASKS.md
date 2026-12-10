@@ -48,7 +48,7 @@
 | B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | готово (PR #25; огонь костра — FX_Fire роли 2, не трогал) |
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* (+ Prefabs/UI/Resources/UI_Credits, Scripts/UI/Editor/CreditsPrefabBuilder, UIScreenId, Localization.csv) | PR #45 |
 | B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | в работе: Алмасбек (арт-агент) |
-| B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters | свободна |
+| B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters (+ Editor/KasymSpriteImporter, Scripts/Player/KasymActions) | в работе: Дария |
 | B12 | Анимации животных по таблице «Животные» GDD: овца (Idle 2, Walk 4, Graze 2, Panic 4), хромая (Walk с прихрамыванием), волк (Idle 2, Run 4, Crouch 2, Lunge 3, Bite 2, Hurt 2, Dead 1), Орлик (Idle 2); оживить уровни: двери дома и сарая открываются рядом с Касымом, ставни на ветру, свет в окне, дым из трубы, ворота аула распахиваются (а не исчезают), сугроб тает | B3 | Art/Animals, Art/Items, Scripts/Animals/FrameAnimator, SheepAnimator, WolfAnimator (новые), Scripts/Levels, Prefabs/Animals (AN_Sheep, AN_Wolf), SCN_L1_Aul, SCN_L2_Mazar, SCN_L3_Revenge | готово (PR #32) |
 
 ## В. Сдача (11–12 дек)
