@@ -7,6 +7,7 @@ namespace Shal
         Pause,
         Win,
         Lose,
-        Objectives // окно со списком целей уровня (A14)
+        Objectives, // окно со списком целей уровня (A14)
+        Credits     // титры после финала (B9)
     }
 }
