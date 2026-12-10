@@ -90,6 +90,119 @@ namespace Shal
             cs.Save();
         }
 
+        // A15: вступления к уровням. Лежат в Resources — LevelIntro сам запускает их при загрузке SCN_L1/L2/L3,
+        // в сцены ставить не нужно. Первые 2 с идёт титр главы (ChapterTitle), потом 2 облачка над Касымом.
+        [MenuItem("Shal/Role 4/Build level intros CS_Intro_L1-L3")]
+        public static void BuildIntros()
+        {
+            // Уровень 1: «я и отара» → «идём в степь».
+            BuildIntro(1, "SFX_Beep_Kasym", new[] { "ICON_Person", "ICON_Sheep" }, new[] { "ICON_Arrow", "ICON_Steppe" });
+            // Уровень 2: «буран, ночь» → «отаре нужен огонь».
+            BuildIntro(2, "SFX_Beep_Kasym", new[] { "ICON_Blizzard", "ICON_Moon" }, new[] { "ICON_Sheep", "ICON_Fire" });
+            // Уровень 3: «волки идут за отарой» → «с огнём — вперёд».
+            BuildIntro(3, "SFX_Beep_Kasym_Sad", new[] { "ICON_Wolf", "ICON_Sheep" }, new[] { "ICON_Fire", "ICON_Arrow" },
+                "CS_06_Revenge");
+            AssetDatabase.SaveAssets();
+            Debug.Log("LevelCutscenesBuilder: готово — CS_Intro_L1, L2, L3 в " + IntroFolder);
+        }
+
+        // ---------- B8: уровень 3 и финал ----------
+
+        private const string Animals = "Assets/_Project/Art/Animals/";
+        private const string RopePath = "Assets/_Project/Art/UI/Cutscenes/SPR_CS_Rope.png";
+        private const string GrandsonPath = "Assets/_Project/Art/Characters/SPR_NPC_Placeholder_Grandson.png";
+        private const string SheWolfPath = "Assets/_Project/Art/UI/Cutscenes/SPR_CS_SheWolf.png"; // волк, перекрашенный в белый
+
+        [MenuItem("Shal/Role 4/Build cutscenes CS_06, CS_07, CS_10")]
+        public static void BuildFinal()
+        {
+            LoadPixelSprite(RopePath);
+            LoadPixelSprite(SheWolfPath);
+            BuildRevenge();
+            BuildFarewell();
+            BuildFound();
+            BuildIntros(); // вступление уровня 3 запускает CS_06 перед собой
+            AssetDatabase.SaveAssets();
+            Debug.Log("LevelCutscenesBuilder: готово — CS_06_Revenge (Resources), CS_07_Farewell, CS_10_Found");
+        }
+
+        // Уровень 3, начало (25 с). Ставить никуда не надо: лежит в Resources, его запускает CS_Intro_L3.
+        // Координаты — как в SCN_L3_Revenge: Касым у CP_L3_Start (−55; 0), дерево (−53,75; −1,4), холм Hill_SheWolf (−40; 15).
+        private static void BuildRevenge()
+        {
+            var cs = new CutsceneBuild("CS_06_Revenge", 25f, IntroFolder);
+            cs.Screen((0, Color.black), (1.5, Clear(Color.black)), (25, Clear(Color.black))); // утро
+            GameObject rope = cs.Actor("Rope", RopePath, null, new Vector2(-53.1f, -1.2f));
+            cs.Active(rope, 0, 25);
+            cs.Call(1.0, cs.Cues.KasymAction, "Kneel");
+            cs.Bubble(2.0, BubbleType.Think, "SFX_Beep_Kasym_Sad", "ICON_Horse", "ICON_Tear");
+
+            // Камера на холм: стая и белая волчица впереди.
+            GameObject camera = cs.AddCamera("CM_Hill", new Vector2(-40f, 14.5f));
+            cs.Active(camera, 7.0, 14.0);
+            var pack = new GameObject("Pack");
+            pack.transform.SetParent(cs.Root.transform, false);
+            cs.Actor("Wolf", Animals + "SPR_Wolf_Idle.png", "SPR_Wolf_Idle_0", new Vector2(-42.2f, 15.8f)).transform.SetParent(pack.transform, true);
+            cs.Actor("Wolf", Animals + "SPR_Wolf_Idle.png", "SPR_Wolf_Idle_1", new Vector2(-37.6f, 15.6f), true).transform.SetParent(pack.transform, true);
+            cs.Actor("Wolf", Animals + "SPR_Wolf_Idle.png", "SPR_Wolf_Idle_0", new Vector2(-39.2f, 16.6f), true).transform.SetParent(pack.transform, true);
+            GameObject sheWolf = cs.Actor("SheWolf", SheWolfPath, null, new Vector2(-40f, 14.4f));
+            sheWolf.transform.SetParent(pack.transform, true);
+            cs.Active(pack, 6.0, 16.0);
+            cs.Call(8.0, cs.Cues.PlaySfx, "SFX_Wolf_Howl");
+            // Воспоминание волчицы: ружьё → волчонок + «умер» → красный глаз.
+            cs.BubbleOver(sheWolf.transform, 10.0, BubbleType.Memory, "", "ICON_Gun", "ICON_WolfCub+ICON_DeadMark", "ICON_RedEye");
+            cs.Call(16.0, cs.Cues.PlaySfx, "SFX_Wolf_Growl");
+            cs.Save();
+        }
+
+        // Уровень 3, после «Оставить» (15 с): поставить в SCN_L3_Revenge в любое место и указать в поле
+        // farewellCutscene у LameSheepSacrifice — катсцена сама переедет к Касыму.
+        private static void BuildFarewell()
+        {
+            var cs = new CutsceneBuild("CS_07_Farewell", 15f);
+            cs.AnchorToKasym();
+            GameObject lame = cs.Actor("LameSheep", Animals + "SPR_SheepLame_Idle.png", "SPR_SheepLame_Idle_0", new Vector2(0.9f, -0.1f), true);
+            cs.Active(lame, 0, 12.5);
+            cs.Call(0.3, cs.Cues.KasymAction, "Kneel"); // гладит овцу
+            cs.Bubble(1.2, BubbleType.Say, "SFX_Beep_Kasym_Sad", "ICON_Heart", "ICON_Tear");
+            cs.Call(5.5, cs.Cues.PlaySfx, "SFX_Sheep_Bleat");
+            cs.Screen((0, Clear(Color.black)), (9, Clear(Color.black)), (11, Color.black), (13, Color.black), (15, Clear(Color.black)));
+            cs.Save();
+        }
+
+        // Финал (30 с): поставить в SCN_L3_Revenge в любое место и указать в поле endCutscene у LevelController.
+        // Касым падает в снег → темнота и ветер → внук раскапывает → сердце → затемнение (дальше — титры B9).
+        private static void BuildFound()
+        {
+            var cs = new CutsceneBuild("CS_10_Found", 30f);
+            cs.AnchorToKasym();
+            cs.Call(0.5, cs.Cues.KasymAction, "Kneel"); // падает (анимации Fall пока нет — B11)
+            cs.Call(1.5, cs.Cues.PlaySfx, "SFX_Wind_Blizzard");
+            cs.Screen((0, Clear(Color.black)), (2, Clear(Color.black)), (5, Color.black), (10, Color.black),
+                (13, Clear(Color.black)), (24, Clear(Color.black)), (28, Color.black), (30, Color.black));
+            GameObject grandson = cs.Actor("Grandson", GrandsonPath, null, new Vector2(1.0f, 0f), true);
+            cs.Active(grandson, 9.0, 21.0);
+            cs.Call(10.0, cs.Cues.PlaySfx, "SFX_Dig_Snow");
+            cs.Call(12.5, cs.Cues.PlaySfx, "SFX_Dig_Snow");
+            cs.BubbleOver(grandson.transform, 15.0, BubbleType.Say, "SFX_Beep_Grandson", "ICON_Heart");
+            cs.Bubble(19.0, BubbleType.Say, "SFX_Beep_Kasym", "ICON_Person", "ICON_Heart");
+            cs.Save();
+        }
+
+        private const string IntroFolder = "Assets/_Project/Prefabs/Cutscenes/Resources/";
+
+        private static void BuildIntro(int level, string beepId, string[] who, string[] why, string playBefore = "")
+        {
+            var cs = new CutsceneBuild("CS_Intro_L" + level, 9.5f, IntroFolder);
+            LevelIntro intro = cs.Root.AddComponent<LevelIntro>();
+            var so = new SerializedObject(intro);
+            so.FindProperty("playBefore").stringValue = playBefore;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            cs.Bubble(2.3, BubbleType.Think, beepId, who);  // кто и где (мысль)
+            cs.Bubble(5.8, BubbleType.Say, beepId, why);    // что делать
+            cs.Save();
+        }
+
         private static void AddEyes(Transform parent, Sprite sprite, Material unlit, Vector2 position)
         {
             var go = new GameObject("Eyes");
@@ -141,12 +254,13 @@ namespace Shal
             private readonly List<CutsceneCues.BubbleCue> bubbles = new List<CutsceneCues.BubbleCue>();
             private int signalCount;
 
-            public CutsceneBuild(string id, float seconds)
+            public CutsceneBuild(string id, float seconds, string folder = Prefabs)
             {
                 this.id = id;
-                prefabPath = Prefabs + id + ".prefab";
+                prefabPath = folder + id + ".prefab";
                 string timelinePath = Timelines + id + ".playable";
-                AssetDatabase.DeleteAsset(prefabPath);   // пересборка: старое удаляем
+                // Пересборка: Timeline создаём заново, а префаб перезаписываем на месте —
+                // GUID не меняется, и ссылки из сцен (endCutscene, farewellCutscene) не ломаются.
                 AssetDatabase.DeleteAsset(timelinePath);
 
                 // Фиксированная длина: катсцена идёт ровно столько секунд, сколько в GDD.
@@ -173,10 +287,14 @@ namespace Shal
             }
 
             // Облачко над Касымом в момент time.
-            public void Bubble(double time, BubbleType type, string beepId, params string[] icons)
+            public void Bubble(double time, BubbleType type, string beepId, params string[] icons) =>
+                BubbleOver(null, time, type, beepId, icons);
+
+            // Облачко над актёром катсцены (who = null — над настоящим Касымом).
+            public void BubbleOver(Transform who, double time, BubbleType type, string beepId, params string[] icons)
             {
                 string cueId = "bubble" + bubbles.Count;
-                bubbles.Add(new CutsceneCues.BubbleCue { id = cueId, who = null, type = type, icons = icons, beepId = beepId });
+                bubbles.Add(new CutsceneCues.BubbleCue { id = cueId, who = who, type = type, icons = icons, beepId = beepId });
                 Call(time, Cues.ShowBubble, cueId);
             }
 
@@ -213,7 +331,7 @@ namespace Shal
                 rect.offsetMin = Vector2.zero;
                 rect.offsetMax = Vector2.zero;
                 Image image = imageGo.AddComponent<Image>();
-                image.color = keys[0].color;
+                image.color = Clear(keys[0].color); // вне катсцены экран прозрачный
                 image.raycastTarget = false;
                 Animator animator = imageGo.AddComponent<Animator>();
 
@@ -264,6 +382,40 @@ namespace Shal
                 return go;
             }
 
+            // Актёр катсцены — просто картинка (копия волка, овцы, внука), стоит в позиции position.
+            public GameObject Actor(string name, string spritePath, string spriteName, Vector2 position,
+                bool flipX = false, Color? tint = null, float scale = 1f)
+            {
+                var go = new GameObject(name);
+                go.transform.SetParent(Root.transform, false);
+                go.transform.localPosition = position;
+                go.transform.localScale = Vector3.one * scale;
+                SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = FindSprite(spritePath, spriteName);
+                renderer.flipX = flipX;
+                renderer.color = tint ?? Color.white;
+                if (renderer.sprite == null)
+                {
+                    Debug.LogWarning($"LevelCutscenesBuilder: нет спрайта {spriteName} в {spritePath}");
+                }
+                return go;
+            }
+
+            private static Sprite FindSprite(string path, string spriteName)
+            {
+                foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+                {
+                    if (asset is Sprite sprite && (spriteName == null || sprite.name == spriteName))
+                    {
+                        return sprite;
+                    }
+                }
+                return null;
+            }
+
+            // Катсцена начнётся там, где сейчас Касым (CutsceneAnchor).
+            public void AnchorToKasym() => Root.AddComponent<CutsceneAnchor>();
+
             // Объект виден только с start до start + duration.
             public void Active(GameObject target, double start, double duration)
             {
@@ -300,7 +452,7 @@ namespace Shal
                 {
                     SerializedProperty cue = list.GetArrayElementAtIndex(i);
                     cue.FindPropertyRelative("id").stringValue = bubbles[i].id;
-                    cue.FindPropertyRelative("who").objectReferenceValue = null;
+                    cue.FindPropertyRelative("who").objectReferenceValue = bubbles[i].who;
                     cue.FindPropertyRelative("type").enumValueIndex = (int)bubbles[i].type;
                     cue.FindPropertyRelative("beepId").stringValue = bubbles[i].beepId;
                     SerializedProperty icons = cue.FindPropertyRelative("icons");

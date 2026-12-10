@@ -59,3 +59,10 @@ LOC_Obj_L3_Farewell,Қоштас,Попрощаться,Say goodbye
 LOC_Obj_L3_Ravine,Қойды жыраға жеткіз,Довести отару до оврага,Lead the flock to the ravine
 LOC_Objectives_Title,Мақсаттар,Цели,Objectives
 LOC_Cutscene_Skip,Өткізу,Пропустить,Skip
+LOC_Credits_Based,"""Шал"" фильмі бойынша","По мотивам фильма ""Шал""","Based on the film ""Shal"""
+LOC_Credits_Cast,Рөлдерде,В ролях,Cast
+LOC_Credits_Kasym,Қасым,Касым,Kasym
+LOC_Credits_Orlik,Орлик,Орлик,Orlik
+LOC_Credits_Flock,Отар,Отара,The flock
+LOC_Credits_Team,Команда,Команда,Team
+LOC_Credits_Thanks,Рахмет!,Спасибо!,Thank you!
