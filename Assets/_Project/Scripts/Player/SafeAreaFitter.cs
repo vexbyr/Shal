@@ -6,6 +6,10 @@ namespace Shal
     [RequireComponent(typeof(RectTransform))]
     public class SafeAreaFitter : MonoBehaviour
     {
+        // Для меню по центру экрана: вырез с одной стороны не сдвигает содержимое,
+        // отступ берётся по бóльшей из двух сторон (слева/справа и сверху/снизу).
+        [SerializeField] private bool symmetric;
+
         private Rect appliedArea;
         private Vector2Int appliedScreen;
 
@@ -31,10 +35,20 @@ namespace Shal
                 return;
             }
 
+            float left = appliedArea.xMin;
+            float right = appliedScreen.x - appliedArea.xMax;
+            float bottom = appliedArea.yMin;
+            float top = appliedScreen.y - appliedArea.yMax;
+            if (symmetric)
+            {
+                left = right = Mathf.Max(left, right);
+                bottom = top = Mathf.Max(bottom, top);
+            }
+
             // Якоря — это доли экрана от 0 до 1, поэтому делим пиксели на размер экрана.
             var rect = (RectTransform)transform;
-            rect.anchorMin = new Vector2(appliedArea.xMin / appliedScreen.x, appliedArea.yMin / appliedScreen.y);
-            rect.anchorMax = new Vector2(appliedArea.xMax / appliedScreen.x, appliedArea.yMax / appliedScreen.y);
+            rect.anchorMin = new Vector2(left / appliedScreen.x, bottom / appliedScreen.y);
+            rect.anchorMax = new Vector2(1f - right / appliedScreen.x, 1f - top / appliedScreen.y);
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
         }
