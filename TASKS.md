@@ -36,7 +36,7 @@
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes (+ Prefabs/Cutscenes/Resources/UI_CutsceneSkip, Localization.csv) | готово (PR #35) |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines (+ Scripts/Cutscenes/CutsceneTrigger, CutsceneCues, Editor/LevelCutscenesBuilder, Art/UI/Cutscenes) | готово (PR #36) |
-| B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines | свободна |
+| B8 | Катсцены CS_06, CS_07 + финал CS_10 | B5 | Prefabs/Cutscenes, Timelines | в работе: Дария |
 
 ## Б. Арт — делаем параллельно, сколько успеем до 11 дек (катсцены B5–B8 подняты в блок А)
 
