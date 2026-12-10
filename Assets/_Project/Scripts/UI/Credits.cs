@@ -83,6 +83,7 @@ namespace Shal
             Fill();
 
             // Игра на паузе, HUD спрятан, Esc / «Назад» = «В меню».
+            UIManager.Instance.Changed += KeepOnTop;
             UIManager.Instance.Open(UIScreenId.Credits);
             UIManager.Instance.SetBackAction(GoToMenu);
 
@@ -96,6 +97,20 @@ namespace Shal
             if (instance == this)
             {
                 instance = null;
+            }
+            if (UIManager.Exists)
+            {
+                UIManager.Instance.Changed -= KeepOnTop;
+            }
+        }
+
+        // После CS_10 окно «Победа» открывается на кадр позже титров (ResultScreen ждёт конец катсцены)
+        // и встало бы поверх них. Возвращаем экран титров — окно победы само спрячется (ResultScreen.Refresh).
+        private void KeepOnTop()
+        {
+            if (UIManager.Instance.Current == UIScreenId.Win)
+            {
+                UIManager.Instance.Open(UIScreenId.Credits);
             }
         }
 
