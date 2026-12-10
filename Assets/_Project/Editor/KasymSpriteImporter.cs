@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ namespace Shal
         private const string ArtFolder = "Assets/_Project/Art/Characters/";
         private const string AnimFolder = "Assets/_Project/Animations/Characters/";
         private const int FrameWidth = 16;
+        private const int LyingWidth = 24; // лёжа Касым шире: кадры Sleep и Fall — 24×24
         private const int FrameHeight = 24;
         private const int PixelsPerUnit = 16;
 
@@ -29,10 +31,17 @@ namespace Shal
             ImportSheet("Swing", 4, 12f, Directions);
             ImportSheet("Dodge", 3, 12f, Directions);
             ImportSheet("Hurt", 2, 10f, Directions);
+            // B11 (роль 4): кадры собраны из готовых кадров Касыма, см. DECISIONS 2026-12-10.
+            ImportSheet("WalkSlow", 6, 5f, Directions);
+            ImportSheet("Cry", 4, 4f, DownOnly);
+            ImportSheet("Sleep", 2, 1.5f, DownOnly, LyingWidth);
+            ImportSheet("Fall", 4, 6f, DownOnly, LyingWidth, false);
             AssetDatabase.SaveAssets();
+            KasymAnimatorSetup.AddB11States();
         }
 
-        private static void ImportSheet(string action, int frames, float frameRate, string[] directions)
+        private static void ImportSheet(string action, int frames, float frameRate, string[] directions,
+            int frameWidth = FrameWidth, bool loop = true)
         {
             string path = ArtFolder + "SPR_Kasym_" + action + ".png";
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -46,16 +55,16 @@ namespace Shal
 
             // Размер самой картинки, а не импортированной текстуры (та может быть уменьшена).
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
-            if (width != frames * FrameWidth || height != directions.Length * FrameHeight)
+            if (width != frames * frameWidth || height != directions.Length * FrameHeight)
             {
                 Debug.LogWarning("Касым: " + path + " имеет размер " + width + "×" + height +
-                    ", а нужен " + frames * FrameWidth + "×" + directions.Length * FrameHeight +
+                    ", а нужен " + frames * frameWidth + "×" + directions.Length * FrameHeight +
                     " (кадров в строке: " + frames + ", строк: " + directions.Length +
                     "). Клипы " + action + " не менялись.");
                 return;
             }
 
-            Slice(importer, "SPR_Kasym_" + action, frames, directions);
+            Slice(importer, "SPR_Kasym_" + action, frames, directions, frameWidth);
 
             Dictionary<string, Sprite> sprites = AssetDatabase.LoadAllAssetsAtPath(path)
                 .OfType<Sprite>()
@@ -66,7 +75,7 @@ namespace Shal
                 // Если направление одно, в имени клипа его нет: ANM_Kasym_Kneel.
                 string clipName = "ANM_Kasym_" + action + (directions.Length > 1 ? "_" + direction : "");
                 string spriteName = "SPR_Kasym_" + action + "_" + direction + "_";
-                FillClip(clipName, spriteName, frames, frameRate, sprites);
+                FillClip(clipName, spriteName, frames, frameRate, sprites, loop);
             }
 
             Debug.Log("Касым: " + action + " готов — по " + frames + " кадров на " +
@@ -87,7 +96,8 @@ namespace Shal
         }
 
         // Режет лист сеткой 16×24, имена кадров: SPR_Kasym_Walk_Down_0 и т.д.
-        private static void Slice(TextureImporter importer, string sheetName, int frames, string[] directions)
+        private static void Slice(TextureImporter importer, string sheetName, int frames, string[] directions,
+            int frameWidth)
         {
             var factory = new SpriteDataProviderFactories();
             factory.Init();
@@ -112,7 +122,7 @@ namespace Shal
                     {
                         name = name,
                         spriteID = oldIds.TryGetValue(name, out GUID id) ? id : GUID.Generate(),
-                        rect = new Rect(column * FrameWidth, y, FrameWidth, FrameHeight),
+                        rect = new Rect(column * frameWidth, y, frameWidth, FrameHeight),
                         alignment = SpriteAlignment.BottomCenter,
                         pivot = new Vector2(0.5f, 0f)
                     });
@@ -128,14 +138,19 @@ namespace Shal
 
         // Клип — это список «в момент времени показать этот спрайт».
         private static void FillClip(string clipName, string spriteName, int frames, float frameRate,
-            Dictionary<string, Sprite> sprites)
+            Dictionary<string, Sprite> sprites, bool loop)
         {
             string clipPath = AnimFolder + clipName + ".anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
             if (clip == null)
             {
-                Debug.LogWarning("Касым: нет клипа " + clipPath);
-                return;
+                // Новых клипов (B11) раньше не было — создаём. Повтор задаём только им:
+                // у старых клипов он уже настроен (поклон, взмах — один раз).
+                clip = new AnimationClip();
+                AssetDatabase.CreateAsset(clip, clipPath);
+                AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
+                settings.loopTime = loop; // Fall не повторяется: Касым остаётся лежать
+                AnimationUtility.SetAnimationClipSettings(clip, settings);
             }
 
             var keys = new ObjectReferenceKeyframe[frames];
