@@ -340,18 +340,24 @@ def prop_tombstone():
     return c
 
 
-def prop_tree():
-    """Голое зимнее дерево: ствол и ветки линиями, снег на ветках."""
+def prop_tree(sway=0.0):
+    """Голое зимнее дерево: ствол и ветки линиями, снег на ветках.
+    sway — ветер (A26): верхушка сдвигается на sway пикселей, низ ствола стоит на месте."""
     c = Canvas(40, 52)
 
+    def bend(x, y):
+        return round(x + sway * (50 - y) / 46), y               # чем выше точка, тем сильнее качается
+
     def line(x0, y0, x1, y1, thick):
+        x0, y0 = bend(x0, y0); x1, y1 = bend(x1, y1)
         n = max(abs(x1 - x0), abs(y1 - y0), 1)
         for i in range(n + 1):
             x = round(x0 + (x1 - x0) * i / n)
             y = round(y0 + (y1 - y0) * i / n)
             c.rect(x, y, x + thick - 1, y, "wood2")
 
-    line(19, 50, 19, 20, 3)                                   # ствол
+    line(19, 50, 19, 36, 3)                                   # ствол: низ
+    line(19, 36, 19, 20, 3)                                   # ствол: верх (гнётся)
     c.rect(17, 47, 23, 50, "wood2")                           # корни
     for (x0, y0, x1, y1, t) in ((19, 34, 8, 22, 2), (21, 30, 32, 18, 2), (20, 24, 12, 10, 2),
                                 (20, 22, 27, 6, 2), (20, 20, 20, 4, 2), (10, 24, 4, 18, 1),
@@ -361,8 +367,14 @@ def prop_tree():
     c.shade("wood2", "wood", "shadow")
     c.outline()
     for (x, y) in ((8, 21), (31, 17), (12, 9), (26, 5), (20, 3), (4, 17), (35, 13)):
+        x, y = bend(x, y)
         c.set(x, y, "snow"); c.set(x + 1, y, "snow2")
     return c
+
+
+def tree_sway():
+    """Кадры ветра (A26): дерево наклоняется влево (туда дует ветер) и возвращается."""
+    return [prop_tree(0), prop_tree(-1), prop_tree(-2), prop_tree(-1)]
 
 
 def prop_bush():
@@ -537,49 +549,109 @@ def sheep_set(lame):
     return {"Idle": idle, "Walk": walk, "Graze": graze, "Panic": panic}
 
 
-def an_wolf(legs=(0, 0, 0, 0), oy=0, head=(16.5, 4), tail=0, mouth=False, eye="red", dead=False):
-    """Волк 20x12: серый, светлое брюхо, хвост поленом, красный глаз."""
+# Волк 20x12 (A27): нарисован по пикселям, а не эллипсами — длинные ноги, узкая талия,
+# глубокая грудь, вытянутая морда, стоячие уши, пушистый хвост, тёмная «седловина» на спине.
+# Буквы: D — тёмная спина, M — серый мех, L — светлый мех, W — светлые щёки и грудь,
+# K — нос и губа (цвет контура). Смотрит вправо; ноги рисуются отдельно.
+WOLF_BODY = [            # x 0..13: хвост и туловище
+    "..............",    # y0
+    "..............",    # y1
+    "..........DD..",    # y2 холка над плечами
+    ".....DDDDDDDDD",    # y3 спина
+    "...DDMMMMMMMMM",    # y4 корень хвоста
+    "..DDMMMMMMMMMM",    # y5
+    ".DD.MMMMLLLMMM",    # y6 хвост висит наискосок, отдельно от бедра
+    ".D...MMM...MMM",    # y7 бедро и грудь, талия поджата
+    "D.............",    # y8 тёмный кончик хвоста
+]
+WOLF_HEAD = [            # x 14..19: шея и голова, сужается к носу
+    "..D...",            # y0 кончик уха
+    ".DD...",            # y1 ухо
+    "DDMM..",            # y2 лоб
+    "DMMEM.",            # y3 глаз
+    "MMMMWK",            # y4 морда и нос
+    "MMWWK.",            # y5 челюсть
+    "MWW...",            # y6 щека и грудь
+    "WW....",            # y7
+]
+WOLF_COLORS = {"D": "grey3", "M": "grey2", "L": "grey", "W": "snow2", "K": "outline"}
+
+
+def draw_rows(c, rows, ox, oy, colors):
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in colors:
+                c.set(ox + x, oy + y, colors[ch])
+
+
+def an_wolf(legs=(0, 0, 0, 0), oy=0, head=(0, 0), tail=0, mouth=False, eye="ochre", dead=False,
+            ears_back=False, leg_top=8):
+    """Волк 20x12. legs — вынос лап (задняя дальняя, задняя ближняя, передняя дальняя,
+    передняя ближняя), oy — тело выше/ниже, head — сдвиг головы, tail — хвост поднят на 1."""
     c = Canvas(20, 12)
-    if dead:   # лежит на боку: тело у земли, лапы вперёд
-        c.ellipse(10, 8.5, 8, 2.5, "grey2")
-        c.rect(1, 8, 3, 9, "grey2")
-        c.ellipse(17, 8, 2.5, 2, "grey2")
-        c.shade("grey2", "grey", "grey3")
-        for x in (6, 9, 12, 14):
-            c.rect(x, 10, x + 2, 10, "grey3")
-        c.set(17, 7, "outline"); c.set(18, 8, "outline")      # глаз закрыт
+    if dead:   # лежит на боку, лапы вытянуты, глаз закрыт
+        draw_rows(c, [
+            "....................",
+            "..........DD.DD.....",
+            "...DDDDDDDMMDMMM....",
+            ".DDMMMMMMMMMMMMWWK..",
+            ".L..MM.MM..MM.MM....",
+        ], 0, 7, WOLF_COLORS)
+        c.set(13, 9, "outline")
         c.outline()
         return c
-    for (x, dx) in zip((5, 7, 13, 15), legs):
-        leg(c, x, 7 + oy, 11, dx, "grey3")
-    c.ellipse(10, 6 + oy, 7, 3.5, "grey2")                     # туловище
-    c.rect(1, 4 + oy - tail, 4, 5 + oy - tail, "grey2")        # хвост
-    c.rect(0, 5 + oy - tail, 2, 6 + oy - tail, "grey2")
+    # Лапы: дальние темнее ближних. Задняя лапа с изгибом (скакательный сустав).
+    for (x, dx, far, hind) in ((6, legs[0], True, True), (7, legs[1], False, True),
+                               (12, legs[2], True, False), (13, legs[3], False, False)):
+        color = "grey3" if far else "grey2"
+        top = leg_top + oy
+        if hind:
+            c.set(x, top, color)
+            c.set(x - 1 + (1 if dx > 0 else 0), top + 1, color)       # сустав чуть назад
+            leg(c, x - 1 + (1 if dx > 0 else 0), top + 1, 11, dx, color)
+        else:
+            leg(c, x, top, 11, dx, color)
+        c.set(round(x + dx) + (0 if hind else 0), 11, "grey3" if far else "grey")  # лапа
+    body = [row for row in WOLF_BODY]
+    if tail:   # хвост приподнят: кончик выше
+        body[4] = "..DD" + body[4][4:]
+        body[5] = ".DD." + body[5][4:]
+        body[6] = "D..." + body[6][4:]
+        body[7] = "...." + body[7][4:]
+        body[8] = ".............."
+    draw_rows(c, body, 0, oy, WOLF_COLORS)
     hx, hy = head
-    c.ellipse(hx, hy + oy, 2.5, 2.5, "grey2")                  # голова
-    c.rect(round(hx) + 1, round(hy) + oy, round(hx) + 2, round(hy) + 1 + oy, "grey2")  # морда
-    c.set(round(hx) - 2, round(hy) - 3 + oy, "grey2"); c.set(round(hx), round(hy) - 3 + oy, "grey2")  # уши
-    c.shade("grey2", "grey", "grey3")
-    c.rect(8, 8 + oy, 13, 8 + oy, "grey")                      # светлое брюхо
-    c.set(round(hx), round(hy) - 1 + oy, eye)                  # глаз
-    if mouth:
-        c.rect(round(hx) + 1, round(hy) + 2 + oy, round(hx) + 3, round(hy) + 2 + oy, "red")
-        c.set(round(hx) + 2, round(hy) + 1 + oy, "snow")       # клык
+    head_rows = [row for row in WOLF_HEAD]
+    if ears_back:   # уши прижаты: больно или страшно
+        head_rows[0] = "......"
+        head_rows[1] = "......"
+        head_rows[2] = "DDDM.."
+    draw_rows(c, head_rows, 14 + hx, oy + hy, WOLF_COLORS)
+    c.set(17 + hx, 3 + oy + hy, eye)                                     # глаз
+    if mouth:   # пасть открыта: красный язык и белые клыки
+        c.set(18 + hx, 5 + oy + hy, "red"); c.set(19 + hx, 5 + oy + hy, CLEAR)
+        c.set(18 + hx, 6 + oy + hy, "outline")
+        c.set(19 + hx, 4 + oy + hy, "outline")
+        c.set(18 + hx, 4 + oy + hy, "snow")                              # клык
+        c.set(17 + hx, 6 + oy + hy, "snow")
     c.outline()
     return c
 
 
 def wolf_set():
-    R = ((-2, 2, 2, -2), (0, 0, 0, 0), (2, -2, -2, 2), (0, 0, 0, 0))
+    R = ((-2, -2, 2, 2), (-1, 1, 1, -1), (2, 2, -2, -2), (1, -1, -1, 1))   # галоп: лапы парами
     return {
         "Idle": [an_wolf(), an_wolf(tail=1)],
-        "Run": [an_wolf(R[i], -(i % 2), tail=i % 2) for i in range(4)],
-        "Crouch": [an_wolf(oy=2, head=(16.5, 5)), an_wolf(oy=2, head=(17.5, 5))],   # прижался перед прыжком
-        "Lunge": [an_wolf((-3, -3, 1, 1), 1, head=(17.5, 5)),
-                  an_wolf((-3, -3, 3, 3), -1, head=(17.5, 3), mouth=True),
-                  an_wolf((-2, -2, 2, 2), 0, head=(17.5, 4), mouth=True)],
-        "Bite": [an_wolf(head=(17.5, 5), mouth=True), an_wolf(head=(16.5, 4))],
-        "Hurt": [an_wolf(oy=1, head=(15.5, 4), eye="snow"), an_wolf(head=(16.5, 4), eye="snow")],
+        "Run": [an_wolf(R[i], -1 if i in (0, 2) else 0, head=(0, 1 if i == 1 else 0), tail=1) for i in range(4)],
+        # Пригнулся перед прыжком: тело ниже, голова к земле, глаз красный (как контур-предупреждение).
+        "Crouch": [an_wolf((-1, -1, 1, 1), 2, head=(0, 1), eye="red", ears_back=True, leg_top=8),
+                   an_wolf((-1, -1, 1, 1), 2, head=(0, 2), eye="red", ears_back=True, leg_top=8)],
+        "Lunge": [an_wolf((-2, -2, 2, 2), 1, head=(0, 1), eye="red"),
+                  an_wolf((-3, -3, 3, 3), -1, head=(0, -1), mouth=True, eye="red", tail=1),
+                  an_wolf((-2, -2, 2, 2), 0, mouth=True, eye="red", tail=1)],
+        "Bite": [an_wolf((0, 0, 1, 1), 0, head=(0, 1), mouth=True, eye="red"), an_wolf(eye="red")],
+        "Hurt": [an_wolf((1, 1, -1, -1), 1, head=(-1, 1), eye="outline", ears_back=True),
+                 an_wolf(eye="ochre", ears_back=True)],
         "Dead": [an_wolf(dead=True)],
     }
 
@@ -699,6 +771,7 @@ if __name__ == "__main__":
         for anim, frames in anims.items():
             strip(frames).save(os.path.join(ANIMALS, prefix + anim + ".png"))
     strip([an_horse(), an_horse(1, 1)]).save(os.path.join(ANIMALS, "SPR_Orlik_Idle.png"))
+    strip(tree_sway()).save(os.path.join(ITEMS, "PROP_Tree_Sway.png"))
     strip([house_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Door.png"))
     strip([house_window(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Window.png"))
     strip([barn_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_Barn_Door.png"))

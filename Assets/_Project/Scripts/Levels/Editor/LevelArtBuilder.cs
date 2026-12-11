@@ -206,6 +206,7 @@ namespace Shal
             if (file.StartsWith("PROP_House_Door")) return 10;
             if (file.StartsWith("PROP_House_Window") || file.StartsWith("PROP_Barn_Door")) return 16;
             if (file.StartsWith("PROP_Gate_Swing")) return 56;
+            if (file.StartsWith("PROP_Tree_Sway")) return 40;
             return 0;
         }
 
@@ -305,6 +306,7 @@ namespace Shal
             Scatter(map, "PROP_Tree", 10, new Rect(20, -19, 29, 38), avoid, 103);
             AddSnowFall(map);
             DressCreatures();
+            AnimateTrees();
             // Поздняя осень, пасмурно: свет тусклый и холодный.
             AddMood(map, 0.72f, new Color(0.86f, 0.84f, 0.93f));
         }
@@ -353,6 +355,7 @@ namespace Shal
             }
             DressFires();
             DressCreatures();
+            AnimateTrees();
             // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
             AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
             SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
@@ -394,6 +397,7 @@ namespace Shal
             AddSnowFall(map);
             DressFires();
             DressCreatures();
+            AnimateTrees();
             // Ночь после бурана: тёмно-синий свет, тёплые круги только у костров.
             AddMood(map, 0.55f, new Color(0.62f, 0.7f, 0.95f));
         }
@@ -904,6 +908,39 @@ namespace Shal
             sr.sprite = sprite;
             sr.sortingOrder = 1; // внутри SortingGroup — поверх стены
             return sr;
+        }
+
+        // A26: деревья качаются на ветру. Можно запускать отдельно на открытой сцене —
+        // весь арт уровня заново собирать не нужно. Повторный запуск ничего не дублирует.
+        [MenuItem("Shal/Role 3/Animate Trees (open scene)")]
+        public static void AnimateTreesMenu()
+        {
+            int count = AnimateTrees();
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log("LevelArtBuilder: деревьев на ветру — " + count + ". Сохрани сцену (Ctrl+S)");
+        }
+
+        // Каждому дереву — AmbientFrames: качнулось влево и обратно, постояло, снова качнулось.
+        // Паузы случайные, поэтому деревья качаются не хором.
+        private static int AnimateTrees()
+        {
+            Sprite[] sway = Frames(Items + "PROP_Tree_Sway.png");
+            if (sway.Length == 0)
+            {
+                Debug.LogWarning("LevelArtBuilder: нет PROP_Tree_Sway — запусти Import Level Art");
+                return 0;
+            }
+            int count = 0;
+            foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (sr.sprite == null || sr.sprite.name != "PROP_Tree" || sr.GetComponent<AmbientFrames>() != null)
+                {
+                    continue;
+                }
+                Ambient(sr.gameObject, sr, sway, 0.2f, 0.3f, 2.5f);
+                count++;
+            }
+            return count;
         }
 
         private static void Ambient(GameObject go, SpriteRenderer target, Sprite[] frames, float frameTime, float minPause, float maxPause)
