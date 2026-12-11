@@ -613,6 +613,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3194296250937208175, guid: 0bd0aeb3fbc363945b52a80c497e08db, type: 3}
   m_PrefabInstance: {fileID: 150314281}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &178403313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 178403314}
+  - component: {fileID: 178403315}
+  m_Layer: 0
+  m_Name: SnowTrail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &178403314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 178403313}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1357244970}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &178403315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 178403313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1687878f42c20a846a137335c3e500fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.SnowTrail
+  ground: {fileID: 1461513479}
+  footprint: {fileID: 21300000, guid: 2f7b47c57b46f22448416272642b587b, type: 3}
+  step: 0.45
+  side: 0.15
+  lifetime: 12
+  maxPrints: 80
 --- !u!1001 &183198102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11201,6 +11251,7 @@ Transform:
   - {fileID: 1210881876}
   - {fileID: 286227267}
   - {fileID: 407772169}
+  - {fileID: 178403314}
   m_Father: {fileID: 1218781214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &1357244971

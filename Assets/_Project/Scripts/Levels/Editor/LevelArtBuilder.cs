@@ -191,7 +191,7 @@ namespace Shal
                 return false;
             }
             return file.StartsWith("TS_") || file.StartsWith("PROP_") || file.StartsWith("AN_")
-                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake")
+                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint")
                 || file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")
                 || file.StartsWith("SPR_Wolf_") || file.StartsWith("SPR_Orlik_");
         }
@@ -307,6 +307,7 @@ namespace Shal
             AddSnowFall(map);
             DressCreatures();
             AnimateTrees();
+            AddSnowTrail();
             // Поздняя осень, пасмурно: свет тусклый и холодный.
             AddMood(map, 0.72f, new Color(0.86f, 0.84f, 0.93f));
         }
@@ -356,6 +357,7 @@ namespace Shal
             DressFires();
             DressCreatures();
             AnimateTrees();
+            AddSnowTrail();
             // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
             AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
             SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
@@ -398,6 +400,7 @@ namespace Shal
             DressFires();
             DressCreatures();
             AnimateTrees();
+            AddSnowTrail();
             // Ночь после бурана: тёмно-синий свет, тёплые круги только у костров.
             AddMood(map, 0.55f, new Color(0.62f, 0.7f, 0.95f));
         }
@@ -908,6 +911,37 @@ namespace Shal
             sr.sprite = sprite;
             sr.sortingOrder = 1; // внутри SortingGroup — поверх стены
             return sr;
+        }
+
+        // A28: следы Касыма на снегу. Один объект SnowTrail в LevelArt; повторный запуск его заменяет.
+        [MenuItem("Shal/Role 3/Add Snow Trail (open scene)")]
+        public static void AddSnowTrailMenu()
+        {
+            AddSnowTrail();
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log("LevelArtBuilder: следы на снегу добавлены. Сохрани сцену (Ctrl+S)");
+        }
+
+        private static void AddSnowTrail()
+        {
+            Transform root = GameObject.Find("Map")?.transform.Find(ArtRootName);
+            Tilemap ground = root != null ? root.Find("Ground")?.GetComponent<Tilemap>() : null;
+            if (ground == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: нет LevelArt/Ground — сначала Build Level Art");
+                return;
+            }
+            Transform old = root.Find("SnowTrail");
+            if (old != null)
+            {
+                Object.DestroyImmediate(old.gameObject);
+            }
+            var go = new GameObject("SnowTrail", typeof(SnowTrail));
+            go.transform.SetParent(root, false);
+            var so = new SerializedObject(go.GetComponent<SnowTrail>());
+            so.FindProperty("ground").objectReferenceValue = ground;
+            so.FindProperty("footprint").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/SPR_Footprint.png");
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // A26: деревья качаются на ветру. Можно запускать отдельно на открытой сцене —
