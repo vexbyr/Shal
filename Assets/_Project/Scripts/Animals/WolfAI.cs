@@ -17,6 +17,12 @@ namespace Shal
         private const float BiteTime = 0.3f;
         // Насколько дальше точки цели волк может пролететь в рывке.
         private const float LungeOvershoot = 1f;
+        // A29: наведение в рывке — на сколько градусов в секунду волк доворачивает к цели.
+        // По овце — почти без промаха. По Касыму слабее: от рывка можно уйти уклоном в сторону.
+        private const float SheepTurnSpeed = 360f;
+        private const float PlayerTurnSpeed = 110f;
+        // С наведением путь длиннее прямой: запас дистанции рывка.
+        private const float LungeRangeFactor = 1.4f;
         // Скорость по X меньше этой не разворачивает спрайт (чтобы не мигал).
         private const float FlipSpeed = 0.05f;
 
@@ -277,7 +283,7 @@ namespace Shal
 
             Vector2 toTarget = target.position - transform.position;
             lungeDirection = toTarget.normalized;
-            lungeDistanceLeft = toTarget.magnitude + LungeOvershoot;
+            lungeDistanceLeft = toTarget.magnitude * LungeRangeFactor + LungeOvershoot;
             ChangeState(WolfState.Lunge);
         }
 
@@ -289,11 +295,31 @@ namespace Shal
                 return;
             }
 
+            if (IsTargetAlive())
+            {
+                SteerToTarget();
+            }
+
             lungeDistanceLeft -= balance.wolfLungeSpeed * Time.fixedDeltaTime;
             if (lungeDistanceLeft <= 0f)
             {
                 StartCircle(); // промахнулся
             }
+        }
+
+        // A29: в полёте волк немного поворачивает к тому месту, где цель сейчас,
+        // а не летит в точку, где она стояла в начале рывка. Повернуть можно только
+        // на ограниченный угол за кадр — поэтому от рывка всё ещё можно увернуться.
+        private void SteerToTarget()
+        {
+            Vector2 toTarget = target.position - transform.position;
+            if (toTarget.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+            float turnSpeed = targetSheep != null ? SheepTurnSpeed : PlayerTurnSpeed;
+            float maxRadians = turnSpeed * Mathf.Deg2Rad * Time.fixedDeltaTime;
+            lungeDirection = Vector3.RotateTowards(lungeDirection, toTarget.normalized, maxRadians, 0f);
         }
 
         // Достал, если подлетел к цели ближе BiteRange.
