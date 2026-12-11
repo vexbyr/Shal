@@ -26,6 +26,13 @@ namespace Shal
         private const float PanicCenterWeight = 0.5f;
         // Скорость по X меньше этой не разворачивает спрайт (чтобы не мигал).
         private const float FlipSpeed = 0.05f;
+        // A30: отставшая овца догоняет Касыма быстрее, чем он идёт (иначе при равной скорости не догнать).
+        // Ускорение растёт от sheepFollowMax до sheepFollowMax + CatchUpRamp.
+        private const float CatchUpFactor = 1.4f;
+        private const float CatchUpRamp = 2f;
+        // A30: сколько секунд овца гуляет в стороне, потом сама идёт к отаре.
+        private const float WanderTimeMin = 2f;
+        private const float WanderTimeMax = 4f;
         // Паника проходит, только когда волк ушёл на столько дальше радиуса паники.
         // Без этого запаса овца дёргалась бы на границе. В GDD этого числа нет.
         private const float PanicExitMargin = 1f;
@@ -52,6 +59,7 @@ namespace Shal
         private float leaderStillTime;
         private float wanderRollTimer;
         private bool wentAway;
+        private float wanderTimeLeft;
 
         private Vector2 wanderDirection;
         private Vector2 penCenter;
@@ -263,14 +271,25 @@ namespace Shal
             {
                 State = SheepState.Wander;
                 wentAway = false;
+                wanderTimeLeft = Random.Range(WanderTimeMin, WanderTimeMax);
                 PickWanderDirection();
             }
         }
 
         // Возвращаемся, только если овца уже отходила, а теперь Касым снова рядом.
         // Иначе овца, стоявшая у ног Касыма, вернулась бы в тот же миг.
+        // A30: погуляв 2–4 с, овца сама идёт обратно к отаре и догоняет её.
+        // Отстать надолго теперь можно только редко: хромая (медленнее Касыма)
+        // или овца, которую волк разогнал паникой далеко от Касыма.
         private void TryReturn()
         {
+            wanderTimeLeft -= Time.fixedDeltaTime;
+            if (wanderTimeLeft <= 0f)
+            {
+                State = SheepState.Follow;
+                return;
+            }
+
             if (DistanceToLeader > balance.sheepReturnDistance)
             {
                 wentAway = true;
@@ -308,7 +327,10 @@ namespace Shal
                 move -= toLeader.normalized * (1f - distance / balance.sheepFollowMin);
             }
 
-            return Vector2.ClampMagnitude(move, 1f) * Speed;
+            // A30: отстала — бежит быстрее, чтобы догнать.
+            float catchUp = Mathf.Lerp(1f, CatchUpFactor,
+                Mathf.InverseLerp(balance.sheepFollowMax, balance.sheepFollowMax + CatchUpRamp, distance));
+            return Vector2.ClampMagnitude(move, 1f) * Speed * catchUp;
         }
 
         // Толчок в сторону от слишком близких овец: чем ближе, тем сильнее.
