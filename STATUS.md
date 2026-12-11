@@ -70,6 +70,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3 (A29, с твоего разрешения 11 дек): меняю в WolfAI.cs только рывок — волк доворачивает к цели во время Lunge, чтобы укус был точным. Ветка feature/role3-levels; посмотри PR, это твоя система на защите
 - [x] от роли 1 (9 дек): PR #26 — конфликт только в `DECISIONS.md` (обе ветки дописали записи). `git merge origin/main` в `feature/role2-ai`, оставить обе записи, push. После этого PR можно ревьюить и сливать. → сделал капитан: main влит в feature/role2-ai, обе записи оставлены. Перед новой работой сделай `git pull`.
 - [x] от роли 3: окна UI_NameSheep и UI_MG_Spark (теперь твоя задача по TASKS.md) → переадресовано роли 1 решением капитана — логика в Scripts/MiniGames: MarkSheepGame (Opened/Closed, SheepIndex, RandomName(), Submit(номер, имя)), SparkGame (MarkerPosition 0–1, ZoneStart/ZoneEnd, Hits/HitsNeeded, Tap(), OnFail = искра погасла, Close()). Ссылку на мини-игру — полем в окне. Готовое окно отдай префабом — поставлю в SCN_L1_Aul (MG_MarkSheep) и SCN_L2_Mazar (MG_Spark) вместо временной MiniGameTester
 - [x] от роли 3: добавь компонент SheepMarkSpot (Scripts/MiniGames) в префаб овцы, promptKey = LOC_Act_Mark — по нему Касым метит овцу → сделано в префабе AN_Sheep (ветка feature/role2-ai, PR); на уровнях 2–3 без мини-игры CanInteract() = false, можно не убирать
@@ -99,7 +100,7 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** — (A25–A28 и CS_07/CS_10 в SCN_L3 — в ветке feature/role3-levels, ждут PR и ревью; SCN_L1–L3 свободны после слияния)
+**Сейчас:** A29 — наведение рывка в WolfAI (система роли 2, Даниял разрешил; WolfAI.cs занят). A25–A28 и CS_07/CS_10 ждут PR
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
