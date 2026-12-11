@@ -64817,6 +64817,7 @@ GameObject:
   m_Component:
   - component: {fileID: 289824165}
   - component: {fileID: 289824166}
+  - component: {fileID: 289824167}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -64899,6 +64900,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &289824167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289824164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 289824166}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1 &338846849
 GameObject:
   m_ObjectHideFlags: 0
@@ -65077,6 +65099,7 @@ GameObject:
   m_Component:
   - component: {fileID: 362501407}
   - component: {fileID: 362501408}
+  - component: {fileID: 362501409}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -65159,6 +65182,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &362501409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362501406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 362501408}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1 &362553524
 GameObject:
   m_ObjectHideFlags: 0
@@ -65325,6 +65369,7 @@ GameObject:
   m_Component:
   - component: {fileID: 411844913}
   - component: {fileID: 411844914}
+  - component: {fileID: 411844915}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -65407,6 +65452,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &411844915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411844912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 411844914}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1 &413354733
 GameObject:
   m_ObjectHideFlags: 0
@@ -66121,6 +66187,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.SnowFall
   heightAboveCamera: 7
   onlyInBadWeather: 1
+  wind:
+    perSecond: 240
+    wind: 1.4
+    fall: 2.4
+    gusts: 0.3
+    stretch: 0
+  blizzard:
+    perSecond: 520
+    wind: 4.5
+    fall: 3.2
+    gusts: 0.5
+    stretch: 0.06
 --- !u!199 &525208040
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -71732,6 +71810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 706796469}
   - component: {fileID: 706796470}
+  - component: {fileID: 706796471}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -71814,6 +71893,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &706796471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706796468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 706796470}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1 &708185413
 GameObject:
   m_ObjectHideFlags: 0
@@ -72851,6 +72951,7 @@ GameObject:
   m_Component:
   - component: {fileID: 947282507}
   - component: {fileID: 947282508}
+  - component: {fileID: 947282509}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -72933,6 +73034,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &947282509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947282506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 947282508}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1 &953825677
 GameObject:
   m_ObjectHideFlags: 0
@@ -73689,6 +73811,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1073427971}
   - component: {fileID: 1073427972}
+  - component: {fileID: 1073427973}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -73771,6 +73894,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1073427973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073427970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 1073427972}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1 &1100136412
 GameObject:
   m_ObjectHideFlags: 0
@@ -76299,6 +76443,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1849476221}
   - component: {fileID: 1849476222}
+  - component: {fileID: 1849476223}
   m_Layer: 0
   m_Name: _Art
   m_TagString: Untagged
@@ -76381,6 +76526,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1849476223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849476220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 1849476222}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1001 &1861460164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76616,6 +76782,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1895516878}
   - component: {fileID: 1895516879}
+  - component: {fileID: 1895516880}
   m_Layer: 0
   m_Name: PROP_Tree
   m_TagString: Untagged
@@ -76698,6 +76865,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1895516880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1895516877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f827813550811f4aaf724a919941df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.AmbientFrames
+  target: {fileID: 1895516879}
+  frames:
+  - {fileID: -3139783435580000061, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 4687582178704549204, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: 3126350424261100117, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  - {fileID: -6672322817592418113, guid: 767a171d87f5c2e42a8c388e01c503bb, type: 3}
+  frameTime: 0.2
+  minPause: 0.3
+  maxPause: 2.5
 --- !u!1001 &1908844149
 PrefabInstance:
   m_ObjectHideFlags: 0
