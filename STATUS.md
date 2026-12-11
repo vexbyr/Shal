@@ -101,7 +101,7 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** — (A30 в ветке feature/role3-levels, ждёт PR и ревью Данияла)
+**Сейчас:** A31 — новые звуки волка (Audio/Clips/SFX_Wolf_*, папка роли 4, Дария разрешила). A30 ждёт PR
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
@@ -148,6 +148,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3 (A31, с твоего разрешения 11 дек): заменяю SFX_Wolf_Howl/Growl/Bite/Yelp синтезированными звуками (mp3 → wav, GUID те же — AudioLibrary не трогаю). Ветка feature/role3-levels, послушай в PR
 - [ ] от роли 3 (A27): волк перерисован (Art/Animals/SPR_Wolf_*, ветка feature/role3-levels). Стая в CS_06 берёт SPR_Wolf_Idle и обновится сама, а белая волчица SPR_CS_SheWolf сделана из старого кадра — после слияния перекрась новый SPR_Wolf_Idle_0 в белый, чтобы она была в том же стиле
 - [x] от роли 3 (ревью PR #46): WalkSlow включается по Speed < 2,5, а Speed = наклон стика × скорость → на телефоне при наклоне стика меньше 83% Касым идёт «грустной» походкой в обычной игре. Решение: переход Walk ↔ WalkSlow в KasymAnimatorSetup — по bool-параметру Slow (true в режимах Sorrow и DeepSnow), а не по Speed; Slow ставит PlayerController (запрос роли 1 ниже, или сделай с их разрешения и запиши в DECISIONS) → сделано в PR #46: переходы Walk ↔ WalkSlow по bool Slow (параметр есть в AC_Kasym). Пока роль 1 не добавит SetBool("Slow") в PlayerController, WalkSlow не включается — обычная ходьба как раньше
 - [x] от роли 3 (ревью PR #45): в конце игры окно «Победа» открывается поверх титров — CS_10 кончилась → титры Open(Credits) на кадр N+1, а ResultScreen.ShowWin ждёт конец катсцены и Open(Win) на кадр N+2; «Дальше» грузит меню, а титры (DontDestroyOnLoad) остаются поверх него. Решение в Credits.cs: подписаться на UIManager.Instance.Changed (отписаться в OnDestroy) и, если Current == UIScreenId.Win, снова UIManager.Instance.Open(UIScreenId.Credits) — окно победы спрячется само (ResultScreen.Refresh). nextScene у L3 оставляю пустым: в меню ведут твои титры (с SCN_Menu меню грузилось бы под титрами) → сделано в PR #45 (Credits.KeepOnTop): окно победы прячется, Esc/«В меню» из титров → SCN_Menu
