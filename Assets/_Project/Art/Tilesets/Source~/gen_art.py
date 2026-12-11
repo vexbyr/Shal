@@ -473,6 +473,15 @@ def snowflake():
     return c
 
 
+def footprint():
+    """След в снегу 3x4 (A28): вдавленный снег — по краю голубовато-серый, в середине тёмный."""
+    c = Canvas(3, 4)
+    for (x, y) in ((1, 0), (0, 1), (2, 1), (0, 2), (2, 2), (1, 3)):
+        c.set(x, y, "ice2")
+    c.set(1, 1, "grey3"); c.set(1, 2, "grey3")
+    return c
+
+
 def shadow(w, h):
     """Тень под объектом: белый овал, цвет задаёт SpriteRenderer.color (цвет из палитры)."""
     c = Canvas(w, h)
@@ -754,6 +763,7 @@ if __name__ == "__main__":
     aul().save(os.path.join(ROOT, "TS_Aul.png"))
     mazar().save(os.path.join(ROOT, "TS_Mazar.png"))
     snowflake().save(os.path.join(ROOT, "SPR_Snowflake.png"))
+    footprint().save(os.path.join(ROOT, "SPR_Footprint.png"))
     props = {
         "PROP_Stone": prop_stone, "PROP_Tombstone": prop_tombstone, "PROP_Tree": prop_tree,
         "PROP_Bush": prop_bush, "PROP_FirePit": prop_firepit, "PROP_Barn": prop_barn,
