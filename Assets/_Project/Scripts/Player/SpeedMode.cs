@@ -5,6 +5,7 @@ namespace Shal
     {
         Walk,
         DeepSnow,
-        Sorrow
+        Sorrow,
+        Ride // верхом на Орлике (A45)
     }
 }
