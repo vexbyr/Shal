@@ -502,6 +502,33 @@ def flame(frame):
     return c
 
 
+def prop_jeep():
+    """B6: джип охотника 40x22, едет вправо (влево — flipX). В окне — охотник: кепка, борода."""
+    c = Canvas(40, 22)
+    c.rect(2, 9, 37, 16, "camo")                              # кузов
+    c.rect(8, 3, 27, 9, "camo")                               # кабина
+    c.rect(2, 16, 37, 16, "green2")                           # низ кузова темнее
+    c.rect(10, 4, 17, 8, "ice")                               # заднее окно
+    c.rect(19, 4, 26, 8, "ice")                               # переднее окно (охотник)
+    c.rect(18, 3, 18, 9, "green2")                            # стойка между окнами
+    c.rect(21, 5, 24, 8, "skin")                              # лицо
+    c.rect(21, 7, 24, 8, "outline")                           # чёрная борода
+    c.rect(20, 4, 25, 4, "red")                               # кепка (в джипе — другой цвет)
+    c.rect(25, 5, 26, 5, "red")                               # козырёк
+    c.set(23, 6, "outline")                                   # глаз
+    c.rect(36, 10, 37, 11, "fire")                            # фара
+    c.rect(2, 10, 3, 11, "red")                               # задний фонарь
+    c.rect(29, 10, 29, 15, "green2"); c.rect(14, 10, 14, 15, "green2")  # двери
+    for (x, y) in ((4, 12), (7, 14), (24, 11), (31, 13), (11, 6), (33, 15)):
+        c.set(x, y, "green2")                                 # пятна камуфляжа
+    c.rect(0, 13, 1, 15, "grey3")                             # запаска сзади
+    for cx in (9, 30):                                        # колёса
+        c.ellipse(cx, 17.5, 3.5, 3.5, "outline")
+        c.ellipse(cx, 17.5, 1.5, 1.5, "grey2")
+    c.outline()
+    return c
+
+
 # ---------- животные: кадры анимаций ----------
 # Все смотрят вправо (влево — flipX в игре). Земля (низ ног) всегда на одной линии,
 # двигается только тело: так при смене кадров контур не «прыгает» (арт-гайд).
@@ -789,5 +816,6 @@ if __name__ == "__main__":
     smoke().save(os.path.join(ROOT, "SPR_Smoke.png"))
     flame(0).save(os.path.join(ITEMS, "PROP_Flame_0.png"))
     flame(1).save(os.path.join(ITEMS, "PROP_Flame_1.png"))
+    prop_jeep().save(os.path.join(ITEMS, "PROP_Jeep.png"))
     for name, (w, h) in {"S": (14, 4), "M": (26, 6), "L": (58, 10)}.items():
         shadow(w, h).save(os.path.join(ROOT, "SPR_Shadow_" + name + ".png"))
