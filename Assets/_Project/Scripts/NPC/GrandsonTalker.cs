@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Shal
 {
-    // Внук обижен: в первый раз сердито отвечает, потом только отворачивается.
+    // Внук обижен: в первый раз сердито отвечает (окно диалога), потом только отворачивается.
     public class GrandsonTalker : NpcTalker
     {
         [SerializeField] private SpriteRenderer sprite;
@@ -40,7 +40,7 @@ namespace Shal
             if (!talkedOnce)
             {
                 talkedOnce = true;
-                Say(angryIcons);
+                Talk(Dialogue, angryIcons);
                 return;
             }
 

@@ -23,6 +23,7 @@ namespace Shal
         public static event Action<float> OnColdChanged;
         public static event Action OnPlayerRestored; // здоровье и холод сброшены (чекпоинт)
         public static event Action<string> OnKasymAction; // разовая анимация: "Kneel"
+        public static event Action<int> OnHealPlayer; // лечение: сколько здоровья добавить
 
         // Погода: от неё зависит, как быстро растёт холод
         public static event Action<WeatherType> OnWeatherChanged;
@@ -63,6 +64,7 @@ namespace Shal
         public static void PlayerDamaged(int hp) => OnPlayerDamaged?.Invoke(hp);
         public static void PlayerDied() => OnPlayerDied?.Invoke();
         public static void ColdChanged(float value) => OnColdChanged?.Invoke(value);
+        public static void HealPlayer(int amount) => OnHealPlayer?.Invoke(amount);
         public static void KasymAction(string action) => OnKasymAction?.Invoke(action);
         // Вызывают уровни (роль 3) или катсцена CS_03 (роль 4).
         public static void WeatherChanged(WeatherType weather) => OnWeatherChanged?.Invoke(weather);

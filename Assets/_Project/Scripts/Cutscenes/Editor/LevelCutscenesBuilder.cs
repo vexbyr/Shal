@@ -23,6 +23,7 @@ namespace Shal
     {
         private const string Prefabs = "Assets/_Project/Prefabs/Cutscenes/";
         private const string Timelines = "Assets/_Project/Timelines/";
+        private const string DialogueFolder = "Assets/_Project/Data/Dialogue/";
         private const string EyesPath = "Assets/_Project/Art/UI/Cutscenes/SPR_CS_WolfEyes.png";
         private const string UnlitMaterial =
             "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat";
@@ -42,7 +43,7 @@ namespace Shal
             Debug.Log("LevelCutscenesBuilder: готово — CS_03_Weather, CS_04_Forbidden, CS_05_Sleep в " + Prefabs);
         }
 
-        // Уровень 1, после камня (12 с): небо темнеет и сереет → туман и снег → Касым: ICON_ArrowsAll.
+        // Уровень 1, после камня (12 с): небо темнеет и сереет → туман и снег → Касым: «надо собрать отару».
         // Ставить в SCN_L1_Aul в точку Zone_Fog (x = 18): полоса-триггер поперёк дороги.
         private static void BuildWeather()
         {
@@ -50,7 +51,7 @@ namespace Shal
             cs.Trigger(Vector2.zero, new Vector2(1.5f, 40f));
             cs.Screen((0, Clear(Gray)), (4, WithAlpha(Gray, 0.35f)), (10.5, WithAlpha(Gray, 0.35f)), (12, Clear(Gray)));
             cs.Call(4.0, cs.Cues.SetWeather, nameof(WeatherType.FogOrWind));
-            cs.Bubble(8.0, BubbleType.Say, "SFX_Beep_Kasym", "ICON_ArrowsAll");
+            cs.Dialogue(8.0, "DLG_CS03_Weather"); // «погода портится, надо собрать отару»
             cs.Save();
         }
 
@@ -174,7 +175,7 @@ namespace Shal
             GameObject lame = cs.Actor("LameSheep", Animals + "SPR_SheepLame_Idle.png", "SPR_SheepLame_Idle_0", new Vector2(0.9f, -0.1f), true);
             cs.Active(lame, 0, 12.5);
             cs.Call(0.3, cs.Cues.KasymAction, "Kneel"); // гладит овцу
-            cs.Bubble(1.2, BubbleType.Say, "SFX_Beep_Kasym_Sad", "ICON_Heart", "ICON_Tear");
+            cs.Dialogue(1.2, "DLG_CS07_Farewell"); // «прости меня, родная»
             cs.Call(5.5, cs.Cues.PlaySfx, "SFX_Sheep_Bleat");
             cs.Screen((0, Clear(Color.black)), (9, Clear(Color.black)), (11, Color.black), (13, Color.black), (15, Clear(Color.black)));
             cs.Save();
@@ -194,8 +195,8 @@ namespace Shal
             cs.Active(grandson, 9.0, 21.0);
             cs.Call(10.0, cs.Cues.PlaySfx, "SFX_Dig_Snow");
             cs.Call(12.5, cs.Cues.PlaySfx, "SFX_Dig_Snow");
-            cs.BubbleOver(grandson.transform, 15.0, BubbleType.Say, "SFX_Beep_Grandson", "ICON_Heart");
-            cs.Bubble(19.0, BubbleType.Say, "SFX_Beep_Kasym", "ICON_Person", "ICON_Heart");
+            cs.Dialogue(15.0, "DLG_CS10_Found"); // «ата, проснись» — «отара дома?» — «все дома, прости»
+            cs.BubbleOver(grandson.transform, 19.0, BubbleType.Say, "SFX_Beep_Grandson", "ICON_Heart"); // без слов
             cs.Save();
         }
 
@@ -262,6 +263,7 @@ namespace Shal
             private readonly SignalReceiver receiver;
             private readonly SignalTrack signals;
             private readonly List<CutsceneCues.BubbleCue> bubbles = new List<CutsceneCues.BubbleCue>();
+            private readonly List<DialogueData> dialogues = new List<DialogueData>();
             private int signalCount;
 
             public CutsceneBuild(string id, float seconds, string folder = Prefabs)
@@ -308,6 +310,31 @@ namespace Shal
                 Call(time, Cues.ShowBubble, cueId);
             }
 
+            // Реплики словами: в момент time открывается окно диалога, Timeline ждёт, пока его не закроют.
+            public void Dialogue(double time, string dialogueId)
+            {
+                var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(DialogueFolder + dialogueId + ".asset");
+                if (dialogue == null)
+                {
+                    Debug.LogError("Нет диалога " + dialogueId + " в " + DialogueFolder);
+                    return;
+                }
+                dialogues.Add(dialogue);
+                Call(time, Cues.ShowDialogue, dialogueId);
+            }
+
+            private void SaveDialogues()
+            {
+                var so = new SerializedObject(Cues);
+                SerializedProperty list = so.FindProperty("dialogues");
+                list.arraySize = dialogues.Count;
+                for (int i = 0; i < dialogues.Count; i++)
+                {
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = dialogues[i];
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+
             // Метка на дорожке Signals → метод CutsceneCues со строкой.
             public void Call(double time, UnityAction<string> method, string argument)
             {
@@ -331,7 +358,7 @@ namespace Shal
                 canvasGo.transform.SetParent(Root.transform, false);
                 Canvas canvas = canvasGo.AddComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 19; // под кнопкой «Пропустить» (20)
+                canvas.sortingOrder = 19; // под кнопкой «Пропустить» (22)
 
                 var imageGo = new GameObject("Tint", typeof(RectTransform));
                 imageGo.transform.SetParent(canvasGo.transform, false);
@@ -473,6 +500,7 @@ namespace Shal
                     }
                 }
                 so.ApplyModifiedPropertiesWithoutUndo();
+                SaveDialogues();
 
                 EditorUtility.SetDirty(timeline);
                 PrefabUtility.SaveAsPrefabAsset(Root, prefabPath);

@@ -24,6 +24,7 @@ namespace Shal
             GameEvents.DamagePlayerRequest = TakeDamage;
             GameEvents.PlayerHealthRequest = GetHealth;
             GameEvents.OnPlayerRestored += Restore;
+            GameEvents.OnHealPlayer += Heal; // A39
             GameEvents.OnCutsceneStart += HandleCutsceneStart;
             GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
         }
@@ -31,6 +32,7 @@ namespace Shal
         private void OnDisable()
         {
             GameEvents.OnPlayerRestored -= Restore;
+            GameEvents.OnHealPlayer -= Heal; // A39
             GameEvents.OnCutsceneStart -= HandleCutsceneStart;
             GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
 
@@ -70,6 +72,18 @@ namespace Shal
             Health = balance.playerMaxHealth;
             invulnerableUntil = 0f;
             GameEvents.PlayerDamaged(Health);
+        }
+
+        // A39: лечение (баурсак). Не выше максимума; мёртвого не лечим.
+        private void Heal(int amount)
+        {
+            if (amount <= 0 || IsDead)
+            {
+                return;
+            }
+
+            Health = Mathf.Min(Health + amount, balance.playerMaxHealth);
+            GameEvents.PlayerDamaged(Health); // HUD перерисует сердечки
         }
 
         private int GetHealth() => Health;
