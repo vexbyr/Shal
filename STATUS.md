@@ -107,8 +107,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** — (A45, A50, A52, A47, A33 слиты, PR #55)
-**Меняю файлы/системы:** —
+**Сейчас:** A48 переход L1→L2 у мазара, A58 погода между уровнями, A51 CS_04 текстом + «Простите, аруахи…» — одной веткой feature/role3-levels
+**Меняю файлы/системы:** SCN_L1_Aul, SCN_L2_Mazar, SCN_L3_Revenge, Scripts/Levels, Prefabs/Cutscenes/CS_04 (только метод CS_04 в LevelCutscenesBuilder), Scripts/MiniGames/ForgiveTombstone, Localization.csv (новые строки)
 **Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
