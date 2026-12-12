@@ -49,14 +49,14 @@ LOC_Item_Stick,Таяқ,Палка,Stick
 LOC_Obj_L1_Paint,Сарайдан бояуды ал,Взять краску в сарае,Get paint from the barn
 LOC_Obj_L1_Mark,Барлық қойды белгіле,Пометить всех овец,Mark all sheep
 LOC_Obj_L1_OutGate,Қақпадан шық,Выйти за ворота,Go through the gate
-LOC_Obj_L1_Stone,Тасқа жет,Дойти до камня,Reach the stone
+LOC_Obj_L1_Stone,Отарды жайылымға айда,Выгони отару на пастбище,Drive the flock to the pasture
 LOC_Obj_L1_SeeMazar,Мазарды көр,Увидеть мазар,See the mazar
 LOC_Obj_L2_Forgive,Қабір басында кешір,Простить у надгробия,Forgive at the tombstone
 LOC_Obj_L2_SheepInside,Қойды мазарға кіргіз,Завести овец в мазар,Bring the sheep inside
 LOC_Obj_L2_Sticks,Таяқ жина,Собрать палки,Gather sticks
 LOC_Obj_L2_Fire,От жақ,Разжечь костёр,Light the fire
 LOC_Obj_L3_Farewell,Қоштас,Попрощаться,Say goodbye
-LOC_Obj_L3_Ravine,Қойды жыраға жеткіз,Довести отару до оврага,Lead the flock to the ravine
+LOC_Obj_L3_Ravine,Отарды үйге жеткіз,Доведи отару домой,Bring the flock home
 LOC_Objectives_Title,Мақсаттар,Цели,Objectives
 LOC_Cutscene_Skip,Өткізу,Пропустить,Skip
 LOC_Credits_Based,"""Шал"" фильмі бойынша","По мотивам фильма ""Шал""","Based on the film ""Shal"""
