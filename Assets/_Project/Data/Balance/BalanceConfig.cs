@@ -12,6 +12,7 @@ namespace Shal
         public float walkSpeed = 3f;
         public float deepSnowSpeed = 2f;
         public float sorrowSpeed = 1.5f;
+        public float rideSpeed = 3.6f;             // уровень 1: верхом на Орлике (+20 % к 3)
         // A42 (решение капитана 12 дек): было 1,5 — прыжок на целый рост выглядел «по-супергеройски».
         public float dodgeDistance = 0.7f;
         public float dodgeCooldown = 1f;

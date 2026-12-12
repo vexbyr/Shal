@@ -37,6 +37,7 @@ namespace Shal
                 {
                     case SpeedMode.DeepSnow: return balance.deepSnowSpeed;
                     case SpeedMode.Sorrow: return balance.sorrowSpeed;
+                    case SpeedMode.Ride: return balance.rideSpeed;
                     default: return balance.walkSpeed;
                 }
             }

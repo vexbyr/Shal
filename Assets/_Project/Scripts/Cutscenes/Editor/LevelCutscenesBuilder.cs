@@ -18,7 +18,7 @@ namespace Shal
     // Дорожки Timeline:
     //   Signals    — облачка, погода, «Kneel» (CutsceneCues);
     //   Screen     — полупрозрачный экран поверх игры: серое небо, ночь, затемнение;
-    //   Activation — камера на Орлика и глаза волков (CS_05).
+    //   Activation — подпись «Касым уснул…» (CS_05, A52).
     public static class LevelCutscenesBuilder
     {
         private const string Prefabs = "Assets/_Project/Prefabs/Cutscenes/";
@@ -64,29 +64,39 @@ namespace Shal
             cs.Save();
         }
 
-        // Уровень 2, конец (15 с): Касым ложится у огня → ночь, буран, камера на Орлика у дерева →
-        // глаза в темноте → затемнение. Ставить в SCN_L2_Mazar в (0, 0) и указать в поле endCutscene у LevelController.
+        // Уровень 2, конец (12 с), A52: Касым ложится у огня и засыпает → «Касым уснул…» →
+        // экран темнеет, вдали воет волк → затемнение. Атаку на Орлика НЕ показываем: о ней узнаём утром (CS_06).
+        // Ставить в SCN_L2_Mazar в (0, 0) и указать в поле endCutscene у LevelController.
         private static void BuildSleep()
         {
-            var cs = new CutsceneBuild("CS_05_Sleep", 15f);
-            cs.Call(0.3, cs.Cues.KasymAction, "Kneel");
-            cs.Call(3.0, cs.Cues.SetWeather, nameof(WeatherType.NightOrBlizzard));
-            cs.Screen((0, Clear(Night)), (3, Clear(Night)), (5, WithAlpha(Night, 0.45f)), (12, WithAlpha(Night, 0.45f)),
-                (14.5, Color.black), (15, Color.black));
+            var cs = new CutsceneBuild("CS_05_Sleep", 12f);
+            cs.Call(0.3, cs.Cues.KasymAction, "Sleep");
+            cs.Call(1.5, cs.Cues.SetWeather, nameof(WeatherType.NightOrBlizzard));
+            cs.Screen((0, Clear(Night)), (2, Clear(Night)), (5, WithAlpha(Night, 0.45f)), (8, WithAlpha(Night, 0.75f)),
+                (10, Color.black), (12, Color.black));
+            cs.Call(8.0, cs.Cues.PlaySfx, "SFX_Wolf_Howl");
 
-            // Камера едет к Орлику (Orlik_Placeholder в SCN_L2_Mazar стоит в 10,6; 10,2).
-            GameObject camera = cs.AddCamera("CM_Orlik", new Vector2(10.6f, 10.2f));
-            cs.Active(camera, 3.0, 9.5);
-
-            // Глаза волков вокруг Орлика.
-            Sprite eyes = LoadPixelSprite(EyesPath);
-            Material unlit = AssetDatabase.LoadAssetAtPath<Material>(UnlitMaterial);
-            var eyesRoot = new GameObject("WolfEyes");
-            eyesRoot.transform.SetParent(cs.Root.transform, false);
-            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(8.6f, 11.4f));
-            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(12.8f, 11.8f));
-            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(12.2f, 8.6f));
-            cs.Active(eyesRoot, 8.5, 6.5);
+            // Подпись по центру экрана, поверх затемнения (на том же холсте Screen).
+            var caption = new GameObject("Caption", typeof(RectTransform));
+            caption.transform.SetParent(cs.Root.transform.Find("Screen"), false);
+            var rect = (RectTransform)caption.transform;
+            rect.anchorMin = new Vector2(0.1f, 0.42f);
+            rect.anchorMax = new Vector2(0.9f, 0.58f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            var text = caption.AddComponent<TMPro.TextMeshProUGUI>();
+            text.font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/_Project/Art/UI/Fonts/PressStart2P SDF.asset");
+            text.fontSize = 56;
+            text.alignment = TMPro.TextAlignmentOptions.Center;
+            text.color = new Color(0.957f, 0.965f, 0.973f); // #F4F6F8, как текст окон
+            text.raycastTarget = false;
+            text.text = "Касым уснул…";
+            var captionText = caption.AddComponent<CutsceneCaption>();
+            var so = new SerializedObject(captionText);
+            so.FindProperty("textKey").stringValue = "LOC_CS05_Asleep";
+            so.FindProperty("fallback").stringValue = "Касым уснул…";
+            so.ApplyModifiedPropertiesWithoutUndo();
+            cs.Active(caption, 4.0, 4.5);
             cs.Save();
         }
 
