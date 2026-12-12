@@ -348,7 +348,7 @@ namespace Shal
                 canvasGo.transform.SetParent(Root.transform, false);
                 Canvas canvas = canvasGo.AddComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 19; // под кнопкой «Пропустить» (20)
+                canvas.sortingOrder = 19; // под кнопкой «Пропустить» (22)
 
                 var imageGo = new GameObject("Tint", typeof(RectTransform));
                 imageGo.transform.SetParent(canvasGo.transform, false);
