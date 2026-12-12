@@ -48,7 +48,7 @@ namespace Shal
 
         public bool IsOpen => current != null;
         public bool IsTyping => IsOpen && letters < letterCount;
-        public bool IsChoosing => choicePanel.activeSelf;
+        public bool IsChoosing => IsOpen && choicePanel.activeSelf;
         public int LineIndex => lineIndex;
         public int BeepsPlayed { get; private set; } // для проверки в Play
 
