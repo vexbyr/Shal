@@ -18,7 +18,7 @@
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
 **Сейчас:** —
-**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (ревью PR #46 роли 4): в PlayerController рядом с animator.SetFloat("Speed", …) добавить animator.SetBool("Slow", speedMode != SpeedMode.Walk) — иначе медленная походка WalkSlow включается от слабого наклона стика. Параметр Slow в AC_Kasym добавит роль 4 (KasymAnimatorSetup)
@@ -102,7 +102,7 @@
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
 **Сейчас:** — (A30, A31 в ветке feature/role3-levels, ждут PR и ревью)
-**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
@@ -146,7 +146,7 @@
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
 **Сейчас:** — (A15, B8, B9, B11 слиты; B6 ждёт спрайт охотника B10)
-**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A31, с твоего разрешения 11 дек): заменяю SFX_Wolf_Howl/Growl/Bite/Yelp синтезированными звуками (mp3 → wav, GUID те же — AudioLibrary не трогаю). Ветка feature/role3-levels, послушай в PR
