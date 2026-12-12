@@ -13,6 +13,7 @@ namespace Shal
         [SerializeField] private ItemData[] allItems;
 
         private InventorySlot[] slots;
+        private int selectedIndex = -1;
 
         public IReadOnlyList<InventorySlot> Slots => slots;
 
@@ -124,6 +125,7 @@ namespace Shal
                     slot.item = null;
                 }
             }
+            ForgetEmptySelection();
 
             GameEvents.InventoryChanged();
             return true;
@@ -142,7 +144,9 @@ namespace Shal
             return total;
         }
 
-        // Только сообщает, что предмет использовали. Тратит его тот, кто слушает.
+        // A40: тап по ячейке. Первый тап — выбрать предмет (рамка и название на экране),
+        // второй тап по той же ячейке — использовать: съесть баурсак, взмахнуть головнёй.
+        // Само использование только сообщает GameEvents.ItemUsed; тратит предмет тот, кто слушает.
         public void UseSlot(int index)
         {
             if (index < 0 || index >= slots.Length || slots[index].IsEmpty)
@@ -150,7 +154,33 @@ namespace Shal
                 return;
             }
 
+            if (index != selectedIndex)
+            {
+                Select(index);
+                return;
+            }
+
             GameEvents.ItemUsed(slots[index].item.id);
+        }
+
+        private void Select(int index)
+        {
+            selectedIndex = index;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                slots[i].selected = i == index;
+            }
+            GameEvents.InventoryChanged(); // UI перерисует рамку
+        }
+
+        // Выбранный предмет закончился — рамку снимаем.
+        private void ForgetEmptySelection()
+        {
+            if (selectedIndex >= 0 && slots[selectedIndex].IsEmpty)
+            {
+                slots[selectedIndex].selected = false;
+                selectedIndex = -1;
+            }
         }
 
         // Кладёт в ячейку, сколько влезает, и возвращает это число.
