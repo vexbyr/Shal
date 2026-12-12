@@ -255,6 +255,13 @@ namespace Shal
 
             foreach (SheepAgent sheep in SheepAgent.All)
             {
+                // Хромую овцу волки не трогают: по сюжету (GDD «Жертва хромой овцы»)
+                // она доживает до прощания с Касымом. Решение Данияла 12 дек.
+                if (sheep.IsLame)
+                {
+                    continue;
+                }
+
                 bool lagging = sheep.State != SheepState.Dead && sheep.Leader != null
                     && sheep.DistanceToLeader > balance.sheepLostDistance;
                 float distance = Vector2.Distance(transform.position, sheep.transform.position);
