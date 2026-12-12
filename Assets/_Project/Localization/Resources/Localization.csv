@@ -54,8 +54,13 @@ LOC_Obj_L1_Mark,Барлық қойды белгіле,Пометить всех
 LOC_Obj_L1_OutGate,Қақпадан шық,Выйти за ворота,Go through the gate
 LOC_Obj_L1_Stone,Отарды жайылымға айда,Выгони отару на пастбище,Drive the flock to the pasture
 LOC_Obj_L1_SeeMazar,Мазарды көр,Увидеть мазар,See the mazar
+LOC_Obj_L1_ReachMazar,Мазарға жет,Дойти до мазара,Reach the mazar
+LOC_Dlg_L1_Mazar,"Боран күшейіп барады. Мазарда күте тұрайық.","Буран усиливается. Переждём там, в мазаре.","The blizzard is getting worse. We'll wait it out in the mazar."
 LOC_Obj_L2_TieOrlik,Орлықты ағашқа байла,Привязать Орлика к дереву,Tie Orlik to the tree
 LOC_Obj_L2_Forgive,Қабір басында кешір,Простить у надгробия,Forgive at the tombstone
+LOC_Dlg_L2_Forgive,"Кешіріңдер, аруақтар… Бір түнге ғана.","Простите, аруахи… Только на одну ночь.","Forgive me, spirits of the ancestors… Just for one night."
+LOC_Dlg_CS04_1,"Мазарда түнеуге болмайды — ата-бабалардың аруағын мазалаймыз.","В мазаре ночевать нельзя — потревожишь духов предков.","You must not sleep in a mazar — it disturbs the spirits of the ancestors."
+LOC_Dlg_CS04_2,"Бірақ басқа амал жоқ: далада қойлар үсіп өледі.","Но выхода нет: в степи овцы замёрзнут.","But there is no choice: out in the steppe the sheep will freeze."
 LOC_Obj_L2_SheepInside,Қойды мазарға кіргіз,Завести овец в мазар,Bring the sheep inside
 LOC_Obj_L2_Sticks,Таяқ жина,Собрать палки,Gather sticks
 LOC_Obj_L2_Fire,От жақ,Разжечь костёр,Light the fire

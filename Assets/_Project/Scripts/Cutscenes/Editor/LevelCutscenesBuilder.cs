@@ -55,13 +55,14 @@ namespace Shal
             cs.Save();
         }
 
-        // Уровень 2, у входа в мазар (8 с): Касым останавливается → мысль: мазар, луна, постель, крест.
+        // Уровень 2, у входа в мазар (8 с), A51: Касым останавливается → словами: «ночевать в мазаре нельзя —
+        // потревожишь духов предков» → «но иначе овцы замёрзнут». Timeline ждёт, пока окно диалога закроют.
         // Ставить в SCN_L2_Mazar в (0, 0) — триггер сам стоит в дверном проёме (0, −1,5).
         private static void BuildForbidden()
         {
             var cs = new CutsceneBuild("CS_04_Forbidden", 8f);
             cs.Trigger(new Vector2(0f, -1.5f), new Vector2(3f, 1f));
-            cs.Bubble(0.5, BubbleType.Think, "SFX_Beep_Kasym_Sad", "ICON_Mazar", "ICON_Moon", "ICON_Bed", "ICON_Cross");
+            cs.Dialogue(0.5, "DLG_CS04_Forbidden");
             cs.Save();
         }
 

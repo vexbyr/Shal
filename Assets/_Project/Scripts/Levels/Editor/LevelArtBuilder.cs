@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
@@ -191,7 +193,7 @@ namespace Shal
                 return false;
             }
             return file.StartsWith("TS_") || file.StartsWith("PROP_") || file.StartsWith("AN_")
-                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint")
+                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint") || file.StartsWith("SPR_KneeSnow")
                 || file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")
                 || file.StartsWith("SPR_Wolf_") || file.StartsWith("SPR_Orlik_");
         }
@@ -321,6 +323,7 @@ namespace Shal
             Scatter(map, "PROP_Tree", 10, new Rect(40, -19, 29, 38), avoid, 103);
             AddSnowFall(map);
             AddWeatherGradient(map);
+            AddMazarReveal();
             DressCreatures();
             AnimateTrees();
             AddSnowTrail();
@@ -347,6 +350,7 @@ namespace Shal
                 DressTiled(wall, "TS_Mazar_0");
             }
             DressProp("Tombstone", "PROP_Tombstone");
+            AddForgiveLine();
             // A50: дерево для Орлика — у самого входа в мазар, справа от двери (было далеко, в (9; 11)).
             Transform tieTree = GameObject.Find("Tree")?.transform;
             if (tieTree != null)
@@ -375,9 +379,11 @@ namespace Shal
             AnimateTrees();
             AddSnowTrail();
             AddMazarRoof(map);
-            // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
-            AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
-            SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
+            // A58: вечер и буран — свет такой же, каким кончился уровень 1 (WeatherGradient: 0,5 и синеватый),
+            // дальше DuskLight ведёт его к ночи за 120 с. Погода с первого кадра — буран.
+            AddMood(map, L1EndLight, L1EndColor);
+            SetDusk(L1EndLight, 0.2f, new Color(0.45f, 0.52f, 0.8f));
+            SetStartWeather(WeatherType.NightOrBlizzard);
         }
 
         // A47: камень (пастбище) уровня 1 после расширения степи.
@@ -432,6 +438,118 @@ namespace Shal
 
         // A50: Касым въезжает в уровень 2 верхом на Орлике (префаб A45, startMounted)
         // и привязывает его к дереву у мазара (HorseTie на дереве, цель OBJ_L2_TieOrlik — первой в списке).
+        // A48: мазар виден только в конце пути. Зона Mazar_Reveal (x = 50): камера 2 с показывает мазар,
+        // Касым «Переждём там» → цель «Увидеть мазар». Trigger_MazarVisible переезжает к самому мазару
+        // и даёт новую последнюю цель «Дойти до мазара» — после неё уровень 2.
+        private const float MazarRevealX = 50f;
+
+        // Компонент есть — вернуть его, нет — добавить. (Оператор ?? с компонентами Unity не работает.)
+        private static T Need<T>(GameObject go) where T : Component
+        {
+            T found = go.GetComponent<T>();
+            return found != null ? found : go.AddComponent<T>();
+        }
+
+        private static void AddMazarReveal()
+        {
+            GameObject mazar = GameObject.Find("Mazar_Far");
+            GameObject reach = GameObject.Find("Trigger_MazarVisible");
+            var objectives = Object.FindAnyObjectByType<ObjectiveManager>();
+            var follow = GameObject.Find("CM_Follow");
+            if (mazar == null || reach == null || objectives == null || follow == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: для A48 нет Mazar_Far, Trigger_MazarVisible, ObjectiveManager или CM_Follow");
+                return;
+            }
+            Scene scene = mazar.scene;
+            Vector3 mazarPos = mazar.transform.position;
+
+            // Силуэт: тёмная копия картинки мазара поверх тумана (туман — порядок 50).
+            Transform art = mazar.transform.Find("_Art");
+            Transform sil = mazar.transform.Find("_Silhouette");
+            if (sil == null)
+            {
+                sil = new GameObject("_Silhouette").transform;
+                sil.SetParent(mazar.transform, false);
+            }
+            var silRenderer = Need<SpriteRenderer>(sil.gameObject);
+            if (art != null)
+            {
+                sil.localPosition = art.localPosition;
+                sil.localScale = art.localScale;
+                silRenderer.sprite = art.GetComponent<SpriteRenderer>().sprite;
+            }
+            silRenderer.sortingOrder = 51;
+            silRenderer.color = new Color(0.2f, 0.22f, 0.3f, 0f);
+
+            // Камера на мазар: включается скриптом, CinemachineBrain сам плавно переводит кадр.
+            GameObject camObject = GameObject.Find("CM_Mazar");
+            if (camObject == null)
+            {
+                camObject = new GameObject("CM_Mazar");
+                SceneManager.MoveGameObjectToScene(camObject, scene);
+            }
+            camObject.transform.position = new Vector3(mazarPos.x, mazarPos.y, -10f);
+            var cam = Need<CinemachineCamera>(camObject);
+            cam.Lens = follow.GetComponent<CinemachineCamera>().Lens;
+            cam.Priority.Value = 10;
+            if (camObject.GetComponent<CinemachinePixelPerfect>() == null)
+            {
+                camObject.AddComponent<CinemachinePixelPerfect>();
+            }
+
+            // Диалог «Переждём там».
+            var dialogue = MakeKasymLine("DLG_L1_Mazar", "LOC_Dlg_L1_Mazar");
+
+            // Зона, где мазар показывают.
+            GameObject zone = GameObject.Find("Mazar_Reveal");
+            if (zone == null)
+            {
+                zone = new GameObject("Mazar_Reveal");
+                SceneManager.MoveGameObjectToScene(zone, scene);
+            }
+            zone.transform.position = new Vector3(MazarRevealX, 0f, 0f);
+            var box = Need<BoxCollider2D>(zone);
+            box.isTrigger = true;
+            box.size = new Vector2(4f, 40f);
+            var reveal = Need<MazarReveal>(zone);
+            var so = new SerializedObject(reveal);
+            so.FindProperty("objectives").objectReferenceValue = objectives;
+            so.FindProperty("objectiveId").stringValue = "OBJ_L1_SeeMazar";
+            so.FindProperty("mazarCamera").objectReferenceValue = cam;
+            so.FindProperty("line").objectReferenceValue = dialogue;
+            so.FindProperty("silhouette").objectReferenceValue = silRenderer;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            // Старая зона «мазар виден» становится «дошёл до мазара»: прямоугольник вокруг мазара.
+            reach.transform.position = mazarPos + new Vector3(0f, 1f, 0f);
+            var reachBox = reach.GetComponent<BoxCollider2D>();
+            reachBox.size = new Vector2(10f, 9f);
+            so = new SerializedObject(reach.GetComponent<ObjectiveTrigger>());
+            so.FindProperty("objectiveId").stringValue = "OBJ_L1_ReachMazar";
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            so = new SerializedObject(objectives);
+            SerializedProperty list = so.FindProperty("objectives");
+            bool has = false;
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                has |= list.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == "OBJ_L1_ReachMazar";
+            }
+            if (!has)
+            {
+                int last = list.arraySize;
+                list.InsertArrayElementAtIndex(last);
+                SerializedProperty o = list.GetArrayElementAtIndex(last);
+                o.FindPropertyRelative("id").stringValue = "OBJ_L1_ReachMazar";
+                o.FindPropertyRelative("textKey").stringValue = "LOC_Obj_L1_ReachMazar";
+                o.FindPropertyRelative("source").enumValueIndex = (int)ObjectiveSource.Manual;
+                o.FindPropertyRelative("itemId").stringValue = "";
+                o.FindPropertyRelative("required").intValue = 1;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
         private static void AddTieOrlik(Transform tree)
         {
             GameObject placeholder = GameObject.Find("Orlik_Placeholder"); // старая картинка Орлика у дальнего дерева
@@ -528,8 +646,11 @@ namespace Shal
             DressCreatures();
             AnimateTrees();
             AddSnowTrail();
-            // Ночь после бурана: тёмно-синий свет, тёплые круги только у костров.
-            AddMood(map, 0.55f, new Color(0.62f, 0.7f, 0.95f));
+            // A58: утро после бурана — светло, чуть тёплый свет; снег почти кончился, ветер остался
+            // (погода уровня FogOrWind: холод растёт, костры нужны). Снег по колено — сугробы у ног.
+            AddMood(map, 0.9f, new Color(1f, 0.95f, 0.88f));
+            SetStartWeather(WeatherType.FogOrWind);
+            AddMorningSnow();
         }
 
         // ---------- правила выбора тайла ----------
@@ -906,6 +1027,77 @@ namespace Shal
             var volume = mood.GetComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = GloomProfileAsset();
+        }
+
+        // A58: каким светом кончается уровень 1 (как в WeatherGradient) — с него начинается уровень 2.
+        private const float L1EndLight = 0.5f;
+        private static readonly Color L1EndColor = new Color(0.72f, 0.76f, 0.9f);
+
+        private static void SetStartWeather(WeatherType weather)
+        {
+            var level = Object.FindAnyObjectByType<LevelController>();
+            if (level == null)
+            {
+                return;
+            }
+            var so = new SerializedObject(level);
+            so.FindProperty("startWeather").enumValueIndex = (int)weather;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // A58, уровень 3: снегопад слабый (SnowAmount) и сугробы по колено (KneeSnow).
+        private static void AddMorningSnow()
+        {
+            var snow = Object.FindAnyObjectByType<SnowFall>();
+            if (snow != null && snow.GetComponent<SnowAmount>() == null)
+            {
+                snow.gameObject.AddComponent<SnowAmount>();
+            }
+            Transform root = GameObject.Find("Map").transform.Find(ArtRootName);
+            var go = new GameObject("KneeSnow", typeof(KneeSnow));
+            go.transform.SetParent(root, false);
+            var so = new SerializedObject(go.GetComponent<KneeSnow>());
+            so.FindProperty("mound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Items/SPR_KneeSnow.png");
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // A51: реплика Касыма у надгробия «Простите, аруахи…» — диалог DLG_L2_Forgive для ForgiveTombstone.
+        private static void AddForgiveLine()
+        {
+            var tomb = Object.FindAnyObjectByType<ForgiveTombstone>();
+            if (tomb == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: нет ForgiveTombstone в сцене");
+                return;
+            }
+            var dialogue = MakeKasymLine("DLG_L2_Forgive", "LOC_Dlg_L2_Forgive");
+            var so = new SerializedObject(tomb);
+            so.FindProperty("line").objectReferenceValue = dialogue;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Диалог из одной реплики Касыма (Data/Dialogue/<id>.asset). Есть — обновляет, нет — создаёт.
+        private static DialogueData MakeKasymLine(string id, string textKey)
+        {
+            string path = "Assets/_Project/Data/Dialogue/" + id + ".asset";
+            var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(path);
+            if (dialogue == null)
+            {
+                dialogue = ScriptableObject.CreateInstance<DialogueData>();
+                AssetDatabase.CreateAsset(dialogue, path);
+            }
+            var so = new SerializedObject(dialogue);
+            so.FindProperty("id").stringValue = id;
+            SerializedProperty lines = so.FindProperty("lines");
+            lines.arraySize = 1;
+            lines.GetArrayElementAtIndex(0).FindPropertyRelative("speaker").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<DialogueSpeaker>("Assets/_Project/Data/Dialogue/Speakers/CH_Kasym.asset");
+            lines.GetArrayElementAtIndex(0).FindPropertyRelative("textKey").stringValue = textKey;
+            so.FindProperty("choiceKeys").arraySize = 0;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(dialogue);
+            AssetDatabase.SaveAssets();
+            return dialogue;
         }
 
         private static void SetDusk(float day, float night, Color nightColor)
