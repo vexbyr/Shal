@@ -193,7 +193,7 @@ namespace Shal
                 return false;
             }
             return file.StartsWith("TS_") || file.StartsWith("PROP_") || file.StartsWith("AN_")
-                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint")
+                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint") || file.StartsWith("SPR_KneeSnow")
                 || file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")
                 || file.StartsWith("SPR_Wolf_") || file.StartsWith("SPR_Orlik_");
         }
@@ -378,9 +378,11 @@ namespace Shal
             AnimateTrees();
             AddSnowTrail();
             AddMazarRoof(map);
-            // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
-            AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
-            SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
+            // A58: вечер и буран — свет такой же, каким кончился уровень 1 (WeatherGradient: 0,5 и синеватый),
+            // дальше DuskLight ведёт его к ночи за 120 с. Погода с первого кадра — буран.
+            AddMood(map, L1EndLight, L1EndColor);
+            SetDusk(L1EndLight, 0.2f, new Color(0.45f, 0.52f, 0.8f));
+            SetStartWeather(WeatherType.NightOrBlizzard);
         }
 
         // A47: камень (пастбище) уровня 1 после расширения степи.
@@ -660,8 +662,11 @@ namespace Shal
             DressCreatures();
             AnimateTrees();
             AddSnowTrail();
-            // Ночь после бурана: тёмно-синий свет, тёплые круги только у костров.
-            AddMood(map, 0.55f, new Color(0.62f, 0.7f, 0.95f));
+            // A58: утро после бурана — светло, чуть тёплый свет; снег почти кончился, ветер остался
+            // (погода уровня FogOrWind: холод растёт, костры нужны). Снег по колено — сугробы у ног.
+            AddMood(map, 0.9f, new Color(1f, 0.95f, 0.88f));
+            SetStartWeather(WeatherType.FogOrWind);
+            AddMorningSnow();
         }
 
         // ---------- правила выбора тайла ----------
@@ -1038,6 +1043,38 @@ namespace Shal
             var volume = mood.GetComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = GloomProfileAsset();
+        }
+
+        // A58: каким светом кончается уровень 1 (как в WeatherGradient) — с него начинается уровень 2.
+        private const float L1EndLight = 0.5f;
+        private static readonly Color L1EndColor = new Color(0.72f, 0.76f, 0.9f);
+
+        private static void SetStartWeather(WeatherType weather)
+        {
+            var level = Object.FindAnyObjectByType<LevelController>();
+            if (level == null)
+            {
+                return;
+            }
+            var so = new SerializedObject(level);
+            so.FindProperty("startWeather").enumValueIndex = (int)weather;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // A58, уровень 3: снегопад слабый (SnowAmount) и сугробы по колено (KneeSnow).
+        private static void AddMorningSnow()
+        {
+            var snow = Object.FindAnyObjectByType<SnowFall>();
+            if (snow != null && snow.GetComponent<SnowAmount>() == null)
+            {
+                snow.gameObject.AddComponent<SnowAmount>();
+            }
+            Transform root = GameObject.Find("Map").transform.Find(ArtRootName);
+            var go = new GameObject("KneeSnow", typeof(KneeSnow));
+            go.transform.SetParent(root, false);
+            var so = new SerializedObject(go.GetComponent<KneeSnow>());
+            so.FindProperty("mound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Items/SPR_KneeSnow.png");
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void SetDusk(float day, float night, Color nightColor)
