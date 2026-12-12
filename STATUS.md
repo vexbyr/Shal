@@ -22,6 +22,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3 (A40, к сведению): выбор предмета в инвентаре — Inventory.UseSlot теперь: первый тап выбирает (InventorySlot.selected), второй вызывает GameEvents.ItemUsed; рамка и название — в InventoryBar и InventorySlotView (Scripts/UI). Посмотри PR ветки feature/role3-levels
 - [ ] от роли 3 (ревью PR #46 роли 4): в PlayerController рядом с animator.SetFloat("Speed", …) добавить animator.SetBool("Slow", speedMode != SpeedMode.Walk) — иначе медленная походка WalkSlow включается от слабого наклона стика. Параметр Slow в AC_Kasym добавит роль 4 (KasymAnimatorSetup)
 - [ ] от роли 4 (B11, PR #46): я добавила в твою систему анимации Касыма WalkSlow, Cry, Sleep, Fall (AC_Kasym, KasymActions, KasymSpriteImporter) — посмотри PR, пожалуйста; кадры собраны из твоих спрайтов, перерисовать в PixelLab — по желанию
 - [x] от роли 2: подсказку у кнопки «Действие» (текст по promptKey из OnInteractTargetChanged: «Взять головню», «Пометить»…) сейчас никто не выводит на экран — перевод уже есть: `LocKey.Get(promptKey, promptKey)` (A6, ветка feature/role2-ai) → сделано (A20): Scripts/UI/InteractPrompt + плашка в UI_HUD, ветка feature/role1-player, PR откроет роль 1
@@ -104,8 +105,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** A35 аул (забор, труба, ставни), A43 MG_Spark, A49 крыша мазара, A40 выбор предмета в инвентаре, A34 UI красивее — одной веткой feature/role3-levels
-**Меняю файлы/системы:** gen_art.py, LevelArtBuilder, Art/Tilesets, Art/Items, SCN_L1_Aul, SCN_L2_Mazar, Scripts/MiniGames/SparkGame, Scripts/UI/SparkWindow, Scripts/Player/Inventory*, Prefabs/UI (UI_HUD, окна), Art/UI
+**Сейчас:** — (A35, A43, A49, A40, A34 ждут ревью PR из feature/role3-levels)
+**Меняю файлы/системы:** — (до слияния PR не трогайте SCN_L1_Aul, SCN_L2_Mazar и Prefabs/UI — иначе конфликт)
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
@@ -124,6 +125,11 @@
 - [x] от роли 1 (к сведению): иконки ITEM_ положены ролью 1 в Art/Items и подключены к Data/Items — вам делать не нужно (ветка feature/role1-player)
 
 **Сделано (новые сверху):**
+- 2026-12-12 · A34 единый стиль окон: пиксельные кнопки UI_Button и рамка окон UI_Frame (Art/UI, 9-slice), фон меню UI_MenuBackground (аул, юрта, отара), табличка под «ҚАРТ». Что знать всем: стиль кладёт меню Shal → Role 3 → Apply UI Theme (A34) во все Prefabs/UI. Пересобрал окно своим построителем (ObjectivesPrefabBuilder, CreditsPrefabBuilder…) — запусти этот пункт снова. Цвет кнопки задаёт Image.color, как раньше
+- 2026-12-12 · A40 инвентарь: первый тап — выбор (жёлтая рамка + название), второй — использовать (GameEvents.ItemUsed). Что знать всем: роль 1 — тронуты InventoryBar и InventorySlotView (Scripts/UI), InventorySlot.selected; кто берёт A39 (баурсак) — слушай OnItemUsed
+- 2026-12-12 · A49 крыша мазара: снаружи мазар закрыт крышей с куполом, Касым внутри — крыша исчезает (Scripts/Levels/MazarRoof, PROP_Mazar_Roof). Что знать всем: SCN_L2_Mazar пересобран; A50 (дерево Орлика у входа) — крыша в зоне (0,4) 9×7
+- 2026-12-12 · A43 MG_Spark: попадание по всей ширине бегунка; искры, рывок ножа, звук SFX_Spark, вспышка огня (SparkWindowEffects). Что знать всем: новое событие SparkGame.Struck(bool hit); префаб UI_MG_Spark не менялся
+- 2026-12-12 · A35 аул: вертикальный забор по бокам (тайл TS_Aul_6), труба с дымом у дома внука, ставня не сплющивает окно. Что знать всем: TS_Aul, PROP_House, PROP_House_Window теперь из PixelLab — gen_art.py их не перезаписывает; SCN_L1_Aul пересобран (A47 будет менять его же — после слияния)
 - 2026-12-12 · B6 пролог: «Новая игра» → SCN_Prologue (CS_01_Hunters → CS_02_Family) → уровень 1; «Продолжить» пролог пропускает. Что знать всем: MainMenuScreen чуть изменён (поле prologueScene); пересобрать пролог — меню Shal → Role 3 → Build Prologue (B6); охотник нарисован в джипе (PROP_Jeep), CH_Hunter (B10) для пролога не обязателен — Даниял, если захочешь показать охотника вне джипа, скажи
 - 2026-12-11 · A31 новые звуки волка (вой, рык, укус, визг; синтез, Audio/Source~/wolf_sfx.py; с разрешения роли 4). Что знать всем: SFX_Wolf_* теперь .wav с теми же GUID — AudioLibrary не менялась
 - 2026-12-11 · A30 овцы не отстают (SheepAgent, с разрешения роли 2): догоняют Касыма до ×1,4, из Wander сами возвращаются через 2–4 с. Что знать всем: отставших овец стало мало, волки чаще идут на Касыма; хромая по-прежнему отстаёт
@@ -153,6 +159,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3 (A34, к сведению): все окна Prefabs/UI получили единый стиль (UI_Button, UI_Frame, фон меню) через меню Shal → Role 3 → Apply UI Theme (A34). Если пересобираешь окно своим построителем — после него запусти этот пункт; справа вверху строка цели «Қабір басында кешір…» обрезается краем экрана (UI_Objectives)
 - [ ] от роли 3 (A31, с твоего разрешения 11 дек): заменяю SFX_Wolf_Howl/Growl/Bite/Yelp синтезированными звуками (mp3 → wav, GUID те же — AudioLibrary не трогаю). Ветка feature/role3-levels, послушай в PR
 - [ ] от роли 3 (A27): волк перерисован (Art/Animals/SPR_Wolf_*, ветка feature/role3-levels). Стая в CS_06 берёт SPR_Wolf_Idle и обновится сама, а белая волчица SPR_CS_SheWolf сделана из старого кадра — после слияния перекрась новый SPR_Wolf_Idle_0 в белый, чтобы она была в том же стиле
 - [x] от роли 3 (ревью PR #46): WalkSlow включается по Speed < 2,5, а Speed = наклон стика × скорость → на телефоне при наклоне стика меньше 83% Касым идёт «грустной» походкой в обычной игре. Решение: переход Walk ↔ WalkSlow в KasymAnimatorSetup — по bool-параметру Slow (true в режимах Sorrow и DeepSnow), а не по Speed; Slow ставит PlayerController (запрос роли 1 ниже, или сделай с их разрешения и запиши в DECISIONS) → сделано в PR #46: переходы Walk ↔ WalkSlow по bool Slow (параметр есть в AC_Kasym). Пока роль 1 не добавит SetBool("Slow") в PlayerController, WalkSlow не включается — обычная ходьба как раньше
