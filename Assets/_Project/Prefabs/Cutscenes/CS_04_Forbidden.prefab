@@ -51,7 +51,7 @@ PlayableDirector:
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: -635137731296316533, guid: 9d629d3a18efec4458f923caec3d9ed1, type: 2}
+  - key: {fileID: -7863702456097976025, guid: 9d629d3a18efec4458f923caec3d9ed1, type: 2}
     value: {fileID: 7023118162111505127}
   m_ExposedReferences:
     m_References: []
@@ -81,16 +81,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5df68f4fcd069b4a88d5f67dbd49a03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.CutsceneCues
-  cues:
-  - id: bubble0
-    who: {fileID: 0}
-    type: 1
-    icons:
-    - ICON_Mazar
-    - ICON_Moon
-    - ICON_Bed
-    - ICON_Cross
-    beepId: SFX_Beep_Kasym_Sad
+  cues: []
+  dialogues:
+  - {fileID: 11400000, guid: 6135c9fa06de28b4d940ef16b37a31ed, type: 2}
 --- !u!114 &6764708134488325528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,20 +98,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
   m_Events:
     m_Signals:
-    - {fileID: -4267502776729533883, guid: 9d629d3a18efec4458f923caec3d9ed1, type: 2}
+    - {fileID: 4562713652364865161, guid: 9d629d3a18efec4458f923caec3d9ed1, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 7670180476773766671}
           m_TargetAssemblyTypeName: Shal.CutsceneCues, Assembly-CSharp
-          m_MethodName: ShowBubble
+          m_MethodName: ShowDialogue
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: bubble0
+            m_StringArgument: DLG_CS04_Forbidden
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!1 &8137747579398945458
