@@ -350,6 +350,7 @@ namespace Shal
                 DressTiled(wall, "TS_Mazar_0");
             }
             DressProp("Tombstone", "PROP_Tombstone");
+            AddForgiveLine();
             // A50: дерево для Орлика — у самого входа в мазар, справа от двери (было далеко, в (9; 11)).
             Transform tieTree = GameObject.Find("Tree")?.transform;
             if (tieTree != null)
@@ -498,24 +499,7 @@ namespace Shal
             }
 
             // Диалог «Переждём там».
-            const string dialoguePath = "Assets/_Project/Data/Dialogue/DLG_L1_Mazar.asset";
-            var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(dialoguePath);
-            if (dialogue == null)
-            {
-                dialogue = ScriptableObject.CreateInstance<DialogueData>();
-                AssetDatabase.CreateAsset(dialogue, dialoguePath);
-            }
-            var dso = new SerializedObject(dialogue);
-            dso.FindProperty("id").stringValue = "DLG_L1_Mazar";
-            SerializedProperty lines = dso.FindProperty("lines");
-            lines.arraySize = 1;
-            lines.GetArrayElementAtIndex(0).FindPropertyRelative("speaker").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<DialogueSpeaker>("Assets/_Project/Data/Dialogue/Speakers/CH_Kasym.asset");
-            lines.GetArrayElementAtIndex(0).FindPropertyRelative("textKey").stringValue = "LOC_Dlg_L1_Mazar";
-            dso.FindProperty("choiceKeys").arraySize = 0;
-            dso.ApplyModifiedPropertiesWithoutUndo();
-            EditorUtility.SetDirty(dialogue);
-            AssetDatabase.SaveAssets();
+            var dialogue = MakeKasymLine("DLG_L1_Mazar", "LOC_Dlg_L1_Mazar");
 
             // Зона, где мазар показывают.
             GameObject zone = GameObject.Find("Mazar_Reveal");
@@ -1075,6 +1059,45 @@ namespace Shal
             var so = new SerializedObject(go.GetComponent<KneeSnow>());
             so.FindProperty("mound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Items/SPR_KneeSnow.png");
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // A51: реплика Касыма у надгробия «Простите, аруахи…» — диалог DLG_L2_Forgive для ForgiveTombstone.
+        private static void AddForgiveLine()
+        {
+            var tomb = Object.FindAnyObjectByType<ForgiveTombstone>();
+            if (tomb == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: нет ForgiveTombstone в сцене");
+                return;
+            }
+            var dialogue = MakeKasymLine("DLG_L2_Forgive", "LOC_Dlg_L2_Forgive");
+            var so = new SerializedObject(tomb);
+            so.FindProperty("line").objectReferenceValue = dialogue;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Диалог из одной реплики Касыма (Data/Dialogue/<id>.asset). Есть — обновляет, нет — создаёт.
+        private static DialogueData MakeKasymLine(string id, string textKey)
+        {
+            string path = "Assets/_Project/Data/Dialogue/" + id + ".asset";
+            var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(path);
+            if (dialogue == null)
+            {
+                dialogue = ScriptableObject.CreateInstance<DialogueData>();
+                AssetDatabase.CreateAsset(dialogue, path);
+            }
+            var so = new SerializedObject(dialogue);
+            so.FindProperty("id").stringValue = id;
+            SerializedProperty lines = so.FindProperty("lines");
+            lines.arraySize = 1;
+            lines.GetArrayElementAtIndex(0).FindPropertyRelative("speaker").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<DialogueSpeaker>("Assets/_Project/Data/Dialogue/Speakers/CH_Kasym.asset");
+            lines.GetArrayElementAtIndex(0).FindPropertyRelative("textKey").stringValue = textKey;
+            so.FindProperty("choiceKeys").arraySize = 0;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(dialogue);
+            AssetDatabase.SaveAssets();
+            return dialogue;
         }
 
         private static void SetDusk(float day, float night, Color nightColor)
