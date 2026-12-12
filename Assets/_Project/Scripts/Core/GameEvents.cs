@@ -48,6 +48,10 @@ namespace Shal
         public static event Action<Transform, BubbleType, string[], string> OnShowBubble;
         public static event Action<string> OnLanguageChanged;
 
+        // Диалоги: показать разговор; номер ответа −1 — ответов не было, 0 или 1 — какой нажали
+        public static event Action<DialogueData> OnShowDialogue;
+        public static event Action<string, int> OnDialogueEnded;
+
         // C# разрешает вызывать событие только внутри его класса,
         // поэтому у каждого события есть метод для вызова.
         public static void SheepMarked(int index, string name) => OnSheepMarked?.Invoke(index, name);
@@ -106,5 +110,7 @@ namespace Shal
         public static void ShowBubble(Transform who, BubbleType type, string[] icons, string beepId) =>
             OnShowBubble?.Invoke(who, type, icons, beepId);
         public static void LanguageChanged(string language) => OnLanguageChanged?.Invoke(language);
+        public static void ShowDialogue(DialogueData dialogue) => OnShowDialogue?.Invoke(dialogue);
+        public static void DialogueEnded(string id, int choice) => OnDialogueEnded?.Invoke(id, choice);
     }
 }
