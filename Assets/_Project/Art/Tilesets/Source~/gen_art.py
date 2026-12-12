@@ -783,11 +783,19 @@ def smoke():
     return c
 
 
+# A35: эти картинки дорисованы в PixelLab (вертикальный забор TS_Aul_6, труба на доме,
+# кадр ставни). Скрипт их больше не перезаписывает, иначе правки пропадут.
+PIXELLAB = {"TS_Aul.png", "PROP_House.png", "PROP_House_Window.png"}
+
+
+def keep(path):
+    return os.path.basename(path) in PIXELLAB
+
+
 if __name__ == "__main__":
     steppe_autumn().save(os.path.join(ROOT, "TS_Steppe_Autumn.png"))
     steppe_snow().save(os.path.join(ROOT, "TS_Steppe_Snow.png"))
     steppe_thaw().save(os.path.join(ROOT, "TS_Steppe_Thaw.png"))
-    aul().save(os.path.join(ROOT, "TS_Aul.png"))
     mazar().save(os.path.join(ROOT, "TS_Mazar.png"))
     snowflake().save(os.path.join(ROOT, "SPR_Snowflake.png"))
     footprint().save(os.path.join(ROOT, "SPR_Footprint.png"))
@@ -797,6 +805,8 @@ if __name__ == "__main__":
         "PROP_House": prop_house, "PROP_Mazar": prop_mazar, "PROP_Gate": prop_gate,
     }
     for name, fn in props.items():
+        if keep(name + ".png"):
+            continue
         fn().save(os.path.join(ITEMS, name + ".png"))
     ANIMALS = os.path.join(os.path.dirname(ROOT), "Animals")
     sheep, lame, wolf = sheep_set(False), sheep_set(True), wolf_set()
@@ -810,7 +820,6 @@ if __name__ == "__main__":
     strip([an_horse(), an_horse(1, 1)]).save(os.path.join(ANIMALS, "SPR_Orlik_Idle.png"))
     strip(tree_sway()).save(os.path.join(ITEMS, "PROP_Tree_Sway.png"))
     strip([house_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Door.png"))
-    strip([house_window(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Window.png"))
     strip([barn_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_Barn_Door.png"))
     strip([gate_swing(i) for i in range(4)]).save(os.path.join(ITEMS, "PROP_Gate_Swing.png"))
     smoke().save(os.path.join(ROOT, "SPR_Smoke.png"))
