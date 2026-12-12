@@ -33,7 +33,7 @@ namespace Shal
                 Debug.LogError("CutscenePrefabBuilder: нет шрифта " + FontPath);
                 return;
             }
-
+            // Сортировка 22 — поверх HUD, облачков, окон и окна диалога (21): «Пропустить» нажимается всегда.
             // Сортировка 20 — поверх HUD, облачков и окон: кнопка должна быть видна всегда.
             var root = new GameObject("UI_CutsceneSkip", typeof(RectTransform));
             Canvas canvas = root.AddComponent<Canvas>();
@@ -51,12 +51,12 @@ namespace Shal
             safeArea.offsetMin = Vector2.zero;
             safeArea.offsetMax = Vector2.zero;
             safeArea.gameObject.AddComponent<SafeAreaFitter>();
-
+            // Правый верхний угол: внизу экрана окно диалога (A57) со своей кнопкой «Дальше».
             // Правый нижний угол: в катсцене тач-кнопки спрятаны, место свободно.
             RectTransform buttonRect = Child("SkipButton", safeArea);
-            buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(1f, 0f);
-            buttonRect.pivot = new Vector2(1f, 0f);
-            buttonRect.anchoredPosition = new Vector2(-32f, 32f);
+            buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(1f, 1f); // правый верх: внизу окно диалога со своим «Дальше»
+            buttonRect.pivot = new Vector2(1f, 1f);
+            buttonRect.anchoredPosition = new Vector2(-32f, -32f);
             buttonRect.sizeDelta = new Vector2(440f, 112f);
             Image back = buttonRect.gameObject.AddComponent<Image>();
             back.color = Outline;

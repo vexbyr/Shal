@@ -94,6 +94,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.NpcTalker
   promptKey: LOC_Act_Talk
   holdSeconds: 0
+  dialogue: {fileID: 11400000, guid: 7e6848f83ba80b04ab56b3f2de9a2b02, type: 2}
   bubbleType: 0
   icons:
   - ICON_Moon

@@ -94,11 +94,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.NeighborTalker
   promptKey: LOC_Act_Talk
   holdSeconds: 0
+  dialogue: {fileID: 0}
   bubbleType: 0
   icons:
   - ICON_Sheep
   - ICON_Question
   beepId: 
+  askDialogue: {fileID: 11400000, guid: 4ce7aa0d2c7bdca47b4317f3838f073e, type: 2}
+  yesDialogue: {fileID: 11400000, guid: 3be386a2ff8414e4799f3fe85af5e8c3, type: 2}
+  noDialogue: {fileID: 11400000, guid: 3360e9e0fa24190488b9b322cb78802e, type: 2}
+  waitDialogue: {fileID: 11400000, guid: dc584b655693d7440b590c74f6c671ec, type: 2}
+  thanksDialogue: {fileID: 11400000, guid: d4a716ec63bfd4c44a3527aa5b98fe8b, type: 2}
+  doneDialogue: {fileID: 11400000, guid: 046c30acb132ea74ea91acb819455ceb, type: 2}
   requestIcons:
   - ICON_Sheep
   - ICON_Question

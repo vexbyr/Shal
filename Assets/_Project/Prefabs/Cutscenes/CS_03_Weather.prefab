@@ -205,9 +205,9 @@ PlayableDirector:
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: 8106567281553471295, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
+  - key: {fileID: 7624926097838554192, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
     value: {fileID: 8710752542142647371}
-  - key: {fileID: -6850807683359088929, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
+  - key: {fileID: 6345785366009249580, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
     value: {fileID: 3896661009015121937}
   m_ExposedReferences:
     m_References: []
@@ -237,13 +237,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5df68f4fcd069b4a88d5f67dbd49a03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.CutsceneCues
-  cues:
-  - id: bubble0
-    who: {fileID: 0}
-    type: 0
-    icons:
-    - ICON_ArrowsAll
-    beepId: SFX_Beep_Kasym
+  cues: []
+  dialogues:
+  - {fileID: 11400000, guid: 638440098c4ca874cb209a43eea9124f, type: 2}
 --- !u!114 &6856144490254626586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,8 +254,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
   m_Events:
     m_Signals:
-    - {fileID: -596477536894154925, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
-    - {fileID: 8332383204994432077, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
+    - {fileID: -3438960316355673466, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
+    - {fileID: -2093258975401652033, guid: 75fb825dc164afc4bbb8774a78b07c56, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -279,14 +275,14 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 6127611665814368474}
           m_TargetAssemblyTypeName: Shal.CutsceneCues, Assembly-CSharp
-          m_MethodName: ShowBubble
+          m_MethodName: ShowDialogue
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: bubble0
+            m_StringArgument: DLG_CS03_Weather
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!1 &9009186793927627856

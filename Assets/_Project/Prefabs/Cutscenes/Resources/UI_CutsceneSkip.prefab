@@ -186,11 +186,11 @@ RectTransform:
   - {fileID: 6732641712780575094}
   m_Father: {fileID: 58517120622111145}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -32, y: 32}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -32, y: -32}
   m_SizeDelta: {x: 440, y: 112}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 1, y: 1}
 --- !u!222 &7963230641130653126
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -322,6 +322,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c7c81bdb78a7149bd818235abea034, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.SafeAreaFitter
+  symmetric: 0
 --- !u!1 &4966053302979327654
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,7 +384,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 22
   m_TargetDisplay: 0
 --- !u!114 &5266132862977261621
 MonoBehaviour:

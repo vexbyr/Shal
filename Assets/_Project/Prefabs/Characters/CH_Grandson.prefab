@@ -94,6 +94,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.GrandsonTalker
   promptKey: LOC_Act_Talk
   holdSeconds: 0
+  dialogue: {fileID: 11400000, guid: ba08c0bd2f3ccb14196d083b5ad68bf5, type: 2}
   bubbleType: 0
   icons:
   - ICON_AngryFace

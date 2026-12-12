@@ -145,17 +145,17 @@ PlayableDirector:
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: -8575855863300079101, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+  - key: {fileID: -4124128674192687745, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     value: {fileID: 1938871740403198678}
-  - key: {fileID: -1555424464360887969, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+  - key: {fileID: 6106580612730031250, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     value: {fileID: 1124976500507264480}
-  - key: {fileID: -8089890902501521196, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+  - key: {fileID: 2182812765335404969, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     value: {fileID: 3596297086863323477}
-  - key: {fileID: -822989401385367221, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+  - key: {fileID: -8391825700485652593, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     value: {fileID: 4613247542258420104}
-  - key: {fileID: 6242533900465140146, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+  - key: {fileID: 6796385357751411288, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     value: {fileID: 5894584385522012410}
-  - key: {fileID: 7057624714070794553, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+  - key: {fileID: 2611916703586944939, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     value: {fileID: 8656037332314648289}
   m_ExposedReferences:
     m_References: []
@@ -187,17 +187,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shal.CutsceneCues
   cues:
   - id: bubble0
-    who: {fileID: 7410706565560880211}
-    type: 0
-    icons:
-    - ICON_AngryFace
-    beepId: SFX_Beep_Grandson
-  - id: bubble1
     who: {fileID: 8302854393038493821}
     type: 1
     icons:
     - ICON_Tear
     beepId: SFX_Beep_Kasym_Sad
+  dialogues:
+  - {fileID: 11400000, guid: 5ec33dfcd0d315f489f5c1da1c697ec3, type: 2}
 --- !u!114 &9171364840619469215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,21 +208,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
   m_Events:
     m_Signals:
-    - {fileID: -8331045601606040722, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
-    - {fileID: 2846035926338619951, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+    - {fileID: -3632281967881578745, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
+    - {fileID: 8011436573617043118, guid: 37fe17128e6ea0f47bdb20627bf0258d, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 7754148545166253974}
           m_TargetAssemblyTypeName: Shal.CutsceneCues, Assembly-CSharp
-          m_MethodName: ShowBubble
+          m_MethodName: ShowDialogue
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: bubble0
+            m_StringArgument: DLG_CS02_Family
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -240,7 +236,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: bubble1
+            m_StringArgument: bubble0
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!1 &3596297086863323477

@@ -53,11 +53,11 @@ PlayableDirector:
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: 732504089003340850, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+  - key: {fileID: -966694483044850887, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
     value: {fileID: 3225437020843730403}
-  - key: {fileID: 537330311971727920, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+  - key: {fileID: 8593119284973410031, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
     value: {fileID: 3296223777061220345}
-  - key: {fileID: 25964616397451821, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+  - key: {fileID: 3824422825918673722, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
     value: {fileID: 7585903337384646324}
   m_ExposedReferences:
     m_References: []
@@ -94,13 +94,8 @@ MonoBehaviour:
     icons:
     - ICON_Heart
     beepId: SFX_Beep_Grandson
-  - id: bubble1
-    who: {fileID: 0}
-    type: 0
-    icons:
-    - ICON_Person
-    - ICON_Heart
-    beepId: SFX_Beep_Kasym
+  dialogues:
+  - {fileID: 11400000, guid: d81cf827044bb9843a5648aaa277c7ad, type: 2}
 --- !u!114 &8409789837370044180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,12 +110,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
   m_Events:
     m_Signals:
-    - {fileID: 1136267468323708223, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
-    - {fileID: 6971541144962799492, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
-    - {fileID: 7876109583124085881, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
-    - {fileID: -3647634162134428319, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
-    - {fileID: -983762091403433681, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
-    - {fileID: 6323390835109189126, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+    - {fileID: -7393787012338890805, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+    - {fileID: 1864442328538876800, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+    - {fileID: 3428487832759926245, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+    - {fileID: -6674990007805956778, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+    - {fileID: 5841924646665962196, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
+    - {fileID: 1765235100680239667, guid: 84ccad885b70165479c0a01fe4828d0b, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -182,14 +177,14 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 2207085726639579241}
           m_TargetAssemblyTypeName: Shal.CutsceneCues, Assembly-CSharp
-          m_MethodName: ShowBubble
+          m_MethodName: ShowDialogue
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: bubble0
+            m_StringArgument: DLG_CS10_Found
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -203,7 +198,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: bubble1
+            m_StringArgument: bubble0
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!114 &4877721940249787125

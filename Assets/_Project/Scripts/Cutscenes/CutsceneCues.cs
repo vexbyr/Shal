@@ -6,6 +6,7 @@ namespace Shal
     // Что катсцена делает по Signal-меткам Timeline (GDD: «облачка и звуки запускаются Signal-метками»).
     // В SignalReceiver на метку вешается один из методов ниже со строкой-параметром:
     //   ShowBubble("ask")         — облачко из списка cues по ID;
+    //   ShowDialogue("DLG_…")     — реплики словами из списка dialogues;
     //   KasymAction("Kneel")      — разовая анимация Касыма (KasymActions роли 1);
     //   SetWeather("FogOrWind")   — сменить погоду: туман, снег и холод включаются сами;
     //   PlaySfx("SFX_Wolf_Howl")  — звук через AudioManager.
@@ -22,6 +23,21 @@ namespace Shal
         }
 
         [SerializeField] private BubbleCue[] cues = new BubbleCue[0];
+        [SerializeField] private DialogueData[] dialogues = new DialogueData[0]; // реплики словами (окно диалога)
+
+        // Разговор по ID (DLG_CS…). Пока окно открыто, игра и Timeline стоят на паузе.
+        public void ShowDialogue(string id)
+        {
+            foreach (DialogueData dialogue in dialogues)
+            {
+                if (dialogue != null && dialogue.Id == id)
+                {
+                    GameEvents.ShowDialogue(dialogue);
+                    return;
+                }
+            }
+            Debug.LogWarning($"CutsceneCues: диалога {id} нет в списке на {name}");
+        }
 
         public void ShowBubble(string cueId)
         {

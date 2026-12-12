@@ -122,7 +122,7 @@ namespace Shal
             plate.sizeDelta = new Vector2(0f, 72f);
             Panel(plate.gameObject, Wood);
             HorizontalLayoutGroup plateLayout = plate.gameObject.AddComponent<HorizontalLayoutGroup>();
-            plateLayout.padding = new RectOffset(32, 32, 16, 16);
+            plateLayout.padding = new RectOffset(56, 56, 16, 16); // 56: рамка UI_Frame 8 px × 6 — имя не налезает на неё
             plateLayout.childAlignment = TextAnchor.MiddleLeft;
             plateLayout.childControlWidth = true;
             plateLayout.childControlHeight = true;

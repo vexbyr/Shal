@@ -14,7 +14,7 @@ namespace Shal
 {
     // B6: собирает пролог целиком. Меню: Shal → Role 3 → Build Prologue (B6). Можно запускать снова.
     //   1) катсцены CS_01_Hunters и CS_02_Family — префабы Prefabs/Cutscenes + Timeline в Timelines
-    //      (так же, как катсцены роли 4: облачка — метками Signals, затемнения — экраном поверх игры);
+    //      (так же, как катсцены роли 4: реплики и облачка — метками Signals, затемнения — экраном поверх игры);
     //   2) сцену SCN_Prologue: двор у дома, дорога, камера, свет, обе катсцены и PrologueController.
     // Касым, внук и джип в прологе — картинки-актёры внутри катсцен: управлять здесь некем.
     public static class PrologueBuilder
@@ -22,6 +22,7 @@ namespace Shal
         private const string ScenePath = "Assets/_Project/Scenes/SCN_Prologue.unity";
         private const string Prefabs = "Assets/_Project/Prefabs/Cutscenes/";
         private const string Timelines = "Assets/_Project/Timelines/";
+        private const string DialogueFolder = "Assets/_Project/Data/Dialogue/";
         private const string Items = "Assets/_Project/Art/Items/";
         private const string Tiles = "Assets/_Project/Art/Tilesets/Tiles/";
         private const string Characters = "Assets/_Project/Art/Characters/";
@@ -75,9 +76,7 @@ namespace Shal
             hunter.transform.localPosition = new Vector2(-0.2f, 1.1f);
 
             cs.Call(1.0, cs.Cues.PlaySfx, "SFX_Jeep_Engine");
-            cs.BubbleOver(hunter.transform, 6.0, BubbleType.Say, "SFX_Beep_Hunter", "ICON_Question+ICON_Steppe");
-            cs.BubbleOver(kasym.transform, 10.0, BubbleType.Say, "SFX_Beep_Kasym",
-                "ICON_Arrow", "ICON_Wolf", "ICON_WolfCub+ICON_Cross");
+            cs.Dialogue(6.0, "DLG_CS01_Hunters"); // «где волки?» — «в овраге, волчат не трогайте» — смех
             cs.BubbleOver(hunter.transform, 17.0, BubbleType.Say, "SFX_Beep_Hunter", "ICON_Wave");
             cs.Call(20.5, cs.Cues.PlaySfx, "SFX_Jeep_Engine");
             cs.Save();
@@ -92,7 +91,7 @@ namespace Shal
             cs.Active(kasym, 0, 20);
             GameObject front = cs.Actor("GrandsonFront", GrandsonFront, null, GrandsonSpot);
             cs.Active(front, 0, 3.5);
-            cs.BubbleOver(front.transform, 0.5, BubbleType.Say, "SFX_Beep_Grandson", "ICON_AngryFace");
+            cs.Dialogue(0.5, "DLG_CS02_Family"); // внук: «зачем сказал?» — Касым: «обещали…»
 
             GameObject back = cs.Mover("GrandsonBack", GrandsonBack, flipX: false,
                 (0, GrandsonSpot), (3.5, GrandsonSpot), (7.0, HouseDoor));
@@ -238,6 +237,7 @@ namespace Shal
             private readonly SignalReceiver receiver;
             private readonly SignalTrack signals;
             private readonly List<CutsceneCues.BubbleCue> bubbles = new List<CutsceneCues.BubbleCue>();
+            private readonly List<DialogueData> dialogues = new List<DialogueData>();
             private int signalCount;
 
             public CutsceneBuild(string id, float seconds)
@@ -272,6 +272,31 @@ namespace Shal
                 string cueId = "bubble" + bubbles.Count;
                 bubbles.Add(new CutsceneCues.BubbleCue { id = cueId, who = who, type = type, icons = icons, beepId = beepId });
                 Call(time, Cues.ShowBubble, cueId);
+            }
+
+            // Реплики словами: в момент time открывается окно диалога, Timeline ждёт, пока его не закроют.
+            public void Dialogue(double time, string dialogueId)
+            {
+                var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(DialogueFolder + dialogueId + ".asset");
+                if (dialogue == null)
+                {
+                    Debug.LogError("Нет диалога " + dialogueId + " в " + DialogueFolder);
+                    return;
+                }
+                dialogues.Add(dialogue);
+                Call(time, Cues.ShowDialogue, dialogueId);
+            }
+
+            private void SaveDialogues()
+            {
+                var so = new SerializedObject(Cues);
+                SerializedProperty list = so.FindProperty("dialogues");
+                list.arraySize = dialogues.Count;
+                for (int i = 0; i < dialogues.Count; i++)
+                {
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = dialogues[i];
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
             }
 
             public void Call(double time, UnityAction<string> method, string argument)
@@ -376,6 +401,7 @@ namespace Shal
                     }
                 }
                 so.ApplyModifiedPropertiesWithoutUndo();
+                SaveDialogues();
                 EditorUtility.SetDirty(timeline);
                 PrefabUtility.SaveAsPrefabAsset(Root, Prefabs + id + ".prefab");
                 Object.DestroyImmediate(Root);
