@@ -76,3 +76,13 @@ LOC_Choice_Accept,Қабылдау,Принять,Accept
 LOC_Choice_Decline,Бас тарту,Отказать,Decline
 LOC_Dlg_Test_1,"Қасым, қозым жоғалып кетті. Ауылдың сыртынан өзің қарап келші, өтінемін.","Касым, у меня ягнёнок пропал. Посмотри, пожалуйста, за аулом, будь добр.","Kasym, my lamb is missing. Please look for it outside the village, will you?"
 LOC_Dlg_Test_2,"Жарайды, көрші. Қар қалыңдамай тұрып іздеп көрейін.","Хорошо, соседка. Поищу, пока снег не повалил.","All right, neighbor. I will look before the snow gets heavy."
+LOC_Item_Baursak,Бауырсақ,Баурсак,Baursak
+LOC_Dlg_L1_Elder,"Қасым, аспан ауыр. Түнге қарай боран болады — отарды алысқа апарма.","Касым, небо тяжёлое. К ночи будет буран — не уводи отару далеко.","Kasym, the sky is heavy. A blizzard is coming tonight — don't take the flock far."
+LOC_Dlg_L1_Grandson_1,"Кетші, ата. Мен саған өкпеледім.","Уходи, ата. Я на тебя обиделся.","Go away, grandpa. I'm upset with you."
+LOC_Dlg_L1_Grandson_2,"Кешірші, балам… Кешке сөйлесейік.","Прости, балам… Вечером поговорим.","I'm sorry, kid… Let's talk tonight."
+LOC_Dlg_L1_Neighbor_Ask,"Қасым, қозым ауылдан қашып кетті. Тауып бересің бе?","Касым, мой ягнёнок убежал за аул. Поможешь найти?","Kasym, my lamb ran off past the aul. Will you help me find it?"
+LOC_Dlg_L1_Neighbor_Yes,"Рақмет! Ол ақ, кішкентай — алысқа кетпеген шығар.","Спасибо! Он белый, маленький — далеко не уйдёт.",Thank you! It's small and white — it can't be far.
+LOC_Dlg_L1_Neighbor_No,"Жарайды… Көрсең, әкеле сал.",Ну что ж… Если увидишь — приведи.,"Oh well… If you see it, bring it back."
+LOC_Dlg_L1_Neighbor_Wait,Қозымды көрдің бе?,Не видел моего ягнёнка?,Seen my lamb?
+LOC_Dlg_L1_Neighbor_Thanks,"Таптың ба! Мә, бауырсақ ал — жолға.",Ты нашёл его! Возьми баурсак — в дорогу.,You found it! Take some baursak for the road.
+LOC_Dlg_L1_Neighbor_Done,"Рақмет саған, Қасым.","Спасибо тебе, Касым.","Thank you, Kasym."
