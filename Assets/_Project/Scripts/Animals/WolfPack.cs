@@ -155,7 +155,7 @@ namespace Shal
 
         private bool IsLagging(SheepAgent sheep) =>
             sheep.State != SheepState.Dead && sheep.Leader != null
-            && sheep.DistanceToLeader > balance.sheepLostDistance;
+            && sheep.DistanceToFlock > balance.sheepLostDistance;
 
         private void LogAttack(WolfAI wolf)
         {

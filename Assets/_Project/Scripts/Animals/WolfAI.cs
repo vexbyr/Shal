@@ -263,7 +263,7 @@ namespace Shal
                 }
 
                 bool lagging = sheep.State != SheepState.Dead && sheep.Leader != null
-                    && sheep.DistanceToLeader > balance.sheepLostDistance;
+                    && sheep.DistanceToFlock > balance.sheepLostDistance;
                 float distance = Vector2.Distance(transform.position, sheep.transform.position);
 
                 if (lagging && distance < best)

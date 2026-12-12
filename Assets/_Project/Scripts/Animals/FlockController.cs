@@ -82,6 +82,7 @@ namespace Shal
             }
 
             UpdateFlockCenter();
+            UpdateDistancesToFlock();
 
             // На паузе и в катсцене событий об отставших не шлём.
             bool paused = GameManager.Instance != null && GameManager.Instance.IsPaused;
@@ -128,11 +129,35 @@ namespace Shal
             }
         }
 
+        // Для каждой овцы — расстояние до центра остальных живых овец (без неё самой,
+        // иначе отставшая подтягивала бы центр к себе). Одна овца — отставать не от кого.
+        private void UpdateDistancesToFlock()
+        {
+            Vector2 sum = Vector2.zero;
+            int count = 0;
+            foreach (SheepAgent sheep in SheepAgent.All)
+            {
+                if (sheep.State != SheepState.Dead)
+                {
+                    sum += (Vector2)sheep.transform.position;
+                    count++;
+                }
+            }
+
+            foreach (SheepAgent sheep in SheepAgent.All)
+            {
+                Vector2 position = sheep.transform.position;
+                sheep.DistanceToFlock = sheep.State != SheepState.Dead && count > 1
+                    ? Vector2.Distance(position, (sum - position) / (count - 1))
+                    : 0f;
+            }
+        }
+
         private void UpdateLostSheep()
         {
             foreach (SheepAgent sheep in SheepAgent.All)
             {
-                // Новую овцу без Касыма пропускаем: расстояние до него ещё не посчитать.
+                // Новую овцу без Касыма пропускаем: она ещё не в отаре.
                 if (sheep.State == SheepState.Dead || sheep.Leader != leader)
                 {
                     continue;
@@ -142,11 +167,11 @@ namespace Shal
                 {
                     MarkReturned(sheep.Index); // в загоне овца не потеряна
                 }
-                else if (sheep.DistanceToLeader > balance.sheepLostDistance)
+                else if (sheep.DistanceToFlock > balance.sheepLostDistance)
                 {
                     MarkLost(sheep.Index);
                 }
-                else if (sheep.DistanceToLeader < balance.sheepLostDistance - LostReturnMargin)
+                else if (sheep.DistanceToFlock < balance.sheepLostDistance - LostReturnMargin)
                 {
                     MarkReturned(sheep.Index);
                 }
