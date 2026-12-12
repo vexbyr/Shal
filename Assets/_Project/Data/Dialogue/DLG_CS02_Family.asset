@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9313c3812cfaa284b9ddcab254f8a7a3, type: 3}
+  m_Name: DLG_CS02_Family
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.DialogueData
+  id: DLG_CS02_Family
+  lines:
+  - speaker: {fileID: 11400000, guid: 44daa2b914183c549aed1506b143a029, type: 2}
+    textKey: LOC_Dlg_CS02_1
+  - speaker: {fileID: 11400000, guid: badcc6352fb44d0458fcdd247eb3aba8, type: 2}
+    textKey: LOC_Dlg_CS02_2
+  choiceKeys: []
