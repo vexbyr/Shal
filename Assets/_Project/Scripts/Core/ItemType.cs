@@ -6,6 +6,7 @@ namespace Shal
         Quest,
         Tool,
         Resource,
-        Weapon
+        Weapon,
+        Consumable // A39: еда (баурсак); только в конец — номера в ассетах не сдвигаются
     }
 }
