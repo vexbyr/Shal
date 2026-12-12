@@ -41,7 +41,6 @@
 | A30 | Овцы не отстают: догоняют Касыма (×1,4, если дальше sheepFollowMax), Wander длится 2–4 с и овца сама возвращается; потеряться может только в тумане/ветре (и хромая — из-за скорости). Только SheepAgent.cs, BalanceConfig не трогать. Система роли 2 — Даниял разрешил (11 дек) | — | Scripts/Animals/SheepAgent.cs | готово к PR (feature/role3-levels) |
 | A31 | Звуки волка похожи на волка: заменить SFX_Wolf_Howl/Growl/Bite/Yelp синтезированными (вой, рык, укус, визг); те же имена и GUID — AudioLibrary и код не меняются. Папка роли 4 — Дария разрешила (11 дек) | — | Audio/Clips/SFX_Wolf_* (+ Audio/Source~/wolf_sfx.py) | готово к PR (feature/role3-levels) |
 | A32 | Уровень 3 проходим (баг роли 2, найден 12 дек): взмах головнёй во время предупреждения (красный контур) или рывка отгоняет волка, даже если он дальше 2 ю (в радиусе кружения от Касыма); доворот рывка на овцу слабее (было 360°/с); волки не нападают на хромую овцу — она доживает до прощания (решение Данияла 12 дек, капитану сообщено) | — | Scripts/Animals/WolfAI, Scripts/Combat/CombatSystem | готово к PR (feature/role2-ai) |
-| A33 | Головня горит в руке Касыма: взял у костра — в руке горящий факел (пламя мигает) и тёплый свет вокруг, при взмахе вспыхивает, догорела — пропадает. Отдельный скрипт уровня, сам создаётся при запуске; код Касыма, CombatSystem, префабы и сцены не трогать | — | Scripts/Levels/KasymTorch.cs, Art/Items/Resources/PROP_TorchFlame, gen_art.py, LevelArtBuilder.cs | в работе: Ұлықпан |
 | B5 | `CutsceneDirector` (запуск по CS_ ID, CutsceneStart/End, кнопка «Пропустить») | — | Scripts/Cutscenes (+ Prefabs/Cutscenes/Resources/UI_CutsceneSkip, Localization.csv) | готово (PR #35) |
 | B6 | Катсцены пролога CS_01, CS_02 (префабы Prefabs/Cutscenes) + сцена SCN_Prologue | B5 | Prefabs/Cutscenes, Timelines, SCN_Prologue | свободна |
 | B7 | Катсцены CS_03, CS_04, CS_05 | B5 | Prefabs/Cutscenes, Timelines (+ Scripts/Cutscenes/CutsceneTrigger, CutsceneCues, Editor/LevelCutscenesBuilder, Art/UI/Cutscenes) | готово (PR #36) |
@@ -71,6 +70,10 @@
 | — | Личное видео 2–3 мин и доказательство своей части — каждый сам, не с доски | — | — | — |
 
 ## Г. Расширения — только если блок А готов и есть время до 11 дек
+
+| № | Задача | Нужно до | Файлы | Статус |
+| --- | --- | --- | --- | --- |
+| A33 | Головня горит в руке Касыма: взял у костра — в руке горящий факел (пламя мигает) и тёплый свет вокруг, при взмахе вспыхивает, догорела — пропадает. Отдельный скрипт уровня, сам создаётся при запуске; код Касыма, CombatSystem, префабы и сцены не трогать | — | Scripts/Levels/KasymTorch.cs, Art/Items/Resources/PROP_TorchFlame, gen_art.py, LevelArtBuilder.cs | отложена (решение Ұлықпана 12 дек) — код в ветке feature/role3-torch-wip, не проверен |
 
 Уровень 4 «Огненный круг» и остальное из раздела «Расширения» в `docs/GDD.md`. Добавлять на доску строкой, когда блок А закрыт.
 
