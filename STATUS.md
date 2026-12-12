@@ -69,7 +69,7 @@
 
 **Сейчас:** A41 перегон отары, A42 уклон короче, A44 волк/Орлик/ягнёнок, A37 портреты, A36 окно диалога — одним PR (A4 FPS — после сборки A2
 **Меняю файлы/системы:** Scripts/Animals/SheepAgent, FlockController (A41); Art/Animals (A44); Art/Characters/Portraits (A37); Scripts/UI/Dialogue*, Prefabs/UI/UI_Dialogue, Localization.csv (A36); BalanceConfig — займу отдельно на время A42
-**Занял общие файлы:** —
+**Занял общие файлы:** Scripts/Core/GameEvents.cs (A36: только 2 события диалога — OnShowDialogue, OnDialogueEnded)
 **Входящие запросы:**
 - [x] от роли 3 (A30, с твоего разрешения 11 дек): меняю в SheepAgent.cs следование — овца догоняет Касыма ×1,4, Wander 2–4 с и сама возвращается (потеряться — только в тумане). Ветка feature/role3-levels, посмотри PR → посмотрел (72b483d, уже в main через PR #50): догоняет до ×1,4 при отставании, через 2–4 с Wander сама в Follow; счёт потерянных в FlockController по расстоянию не сломан; замечаний нет
 - [x] от роли 3 (A29, с твоего разрешения 11 дек): меняю в WolfAI.cs только рывок — волк доворачивает к цели во время Lunge, чтобы укус был точным. Ветка feature/role3-levels; посмотри PR, это твоя система на защите → код в ветке посмотрел (cf52bd8): меняется только рывок, по овце 360°/с, по Касыму 110°/с — от рывка по-прежнему можно уйти уклоном; замечаний нет, PR можно сливать
@@ -103,8 +103,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** — (B6 пролог в ветке feature/role3-levels, ждёт PR и ревью)
-**Меняю файлы/системы:** —
+**Сейчас:** A35 аул (забор, труба, ставни), A43 MG_Spark, A49 крыша мазара, A40 выбор предмета в инвентаре, A34 UI красивее — одной веткой feature/role3-levels
+**Меняю файлы/системы:** gen_art.py, LevelArtBuilder, Art/Tilesets, Art/Items, SCN_L1_Aul, SCN_L2_Mazar, Scripts/MiniGames/SparkGame, Scripts/UI/SparkWindow, Scripts/Player/Inventory*, Prefabs/UI (UI_HUD, окна), Art/UI
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
