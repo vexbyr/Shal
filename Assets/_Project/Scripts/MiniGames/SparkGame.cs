@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Shal
@@ -7,6 +8,8 @@ namespace Shal
     // 3 попадания подряд = огонь. Промах — искра гаснет (попадания с нуля), можно сразу снова.
     // Окно UI_MG_Spark (роль 4) рисует бегунок по MarkerPosition, зону по ZoneStart/ZoneEnd
     // и вызывает Tap() по большой кнопке.
+    // A43: бегунок на экране широкий, поэтому попадание считается по всей его ширине
+    // (MarkerHalfWidth задаёт окно), а не только по центру.
     public class SparkGame : MiniGameBase
     {
         [SerializeField] private BalanceConfig balance;
@@ -20,6 +23,12 @@ namespace Shal
         public int HitsNeeded => balance.sparkHitsToFire;
         public float ZoneStart { get; private set; }
         public float ZoneEnd { get; private set; }
+        // Половина ширины бегунка в долях шкалы (0–0,5). Окно знает размеры и ставит её само.
+        public float MarkerHalfWidth { get; set; }
+
+        // Каждый удар ножом о кремень: true — попал в зону (искра), false — промах.
+        // Окно по нему играет звук и рисует искры.
+        public event Action<bool> Struck;
 
         // Игра на паузе (timeScale = 0), поэтому время берём без масштаба.
         // PingPong ходит 0 → 1 → 0, скорость — проходов шкалы в секунду.
@@ -53,8 +62,12 @@ namespace Shal
                 return;
             }
 
+            // Попал, если хоть часть бегунка заходит в зелёную зону.
             float marker = MarkerPosition;
-            if (marker >= ZoneStart && marker <= ZoneEnd)
+            float half = Mathf.Clamp(MarkerHalfWidth, 0f, 0.5f);
+            bool hit = marker + half >= ZoneStart && marker - half <= ZoneEnd;
+            Struck?.Invoke(hit);
+            if (hit)
             {
                 Hits++;
                 if (Hits >= HitsNeeded)
@@ -77,7 +90,7 @@ namespace Shal
         private void PlaceZone()
         {
             float width = Mathf.Clamp(balance.sparkZoneWidth, 0.05f, 1f);
-            ZoneStart = Random.Range(0f, 1f - width);
+            ZoneStart = UnityEngine.Random.Range(0f, 1f - width);
             ZoneEnd = ZoneStart + width;
         }
     }

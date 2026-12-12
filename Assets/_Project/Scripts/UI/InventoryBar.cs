@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Shal
 {
@@ -19,6 +20,12 @@ namespace Shal
 
         private Coroutine flash;
 
+        // A40: название выбранного предмета над полосой, видно 1,5 с.
+        private const float NameSeconds = 1.5f;
+        private Text nameLabel;
+        private ItemData shownItem;
+        private float hideNameAt;
+
         private void OnEnable()
         {
             GameEvents.OnInventoryChanged += Redraw;
@@ -36,11 +43,65 @@ namespace Shal
         private void Redraw()
         {
             IReadOnlyList<InventorySlot> slots = GameEvents.GetInventorySlots();
+            ItemData selected = null;
             for (int i = 0; i < cells.Length; i++)
             {
                 InventorySlot slot = i < slots.Count ? slots[i] : null;
                 cells[i].Show(slot, PlaceholderColor(slot));
+                if (slot != null && !slot.IsEmpty && slot.selected)
+                {
+                    selected = slot.item;
+                }
             }
+            // Выбрали другой предмет — показываем его название.
+            if (selected != null && selected != shownItem)
+            {
+                ShowName(selected);
+            }
+            shownItem = selected;
+        }
+
+        private void ShowName(ItemData item)
+        {
+            if (nameLabel == null)
+            {
+                nameLabel = CreateNameLabel();
+            }
+            nameLabel.text = LocKey.Get(item.nameKey, item.id);
+            nameLabel.enabled = true;
+            hideNameAt = Time.unscaledTime + NameSeconds;
+        }
+
+        private void Update()
+        {
+            if (nameLabel != null && nameLabel.enabled && Time.unscaledTime >= hideNameAt)
+            {
+                nameLabel.enabled = false;
+            }
+        }
+
+        // Надпись над полосой ячеек, тем же шрифтом, что цифры в ячейках.
+        private Text CreateNameLabel()
+        {
+            var go = new GameObject("SelectedName", typeof(RectTransform), typeof(Text), typeof(Outline));
+            var rect = (RectTransform)go.transform;
+            // Над рядом ячеек (их общий родитель): прячется вместе с ним.
+            Transform row = cells.Length > 0 ? cells[0].transform.parent : transform;
+            rect.SetParent(row, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(0.5f, 0f);
+            rect.anchoredPosition = new Vector2(0f, 12f);
+            rect.sizeDelta = new Vector2(0f, 48f);
+            var text = go.GetComponent<Text>();
+            text.font = cells.Length > 0 ? cells[0].CountFont : null;
+            text.fontSize = 36;
+            text.alignment = TextAnchor.LowerCenter;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.color = Color.white;
+            text.raycastTarget = false;
+            go.GetComponent<Outline>().effectColor = Color.black;
+            return text;
         }
 
         private Color PlaceholderColor(InventorySlot slot)
