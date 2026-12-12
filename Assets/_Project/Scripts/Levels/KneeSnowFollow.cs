@@ -30,8 +30,8 @@ namespace Shal
                 return;
             }
             // Низ картинки хозяина (ноги) — там и сугроб. Невысоким (овца ниже Касыма) сугроб опускаем,
-            // иначе он закроет всё туловище: у Касыма (1,5 юнита) — 0, у овцы (~0,75) — до 0,2 юнита ниже.
-            float drop = Mathf.Lerp(0.2f, 0f, Mathf.InverseLerp(0.75f, 1.5f, body.bounds.size.y));
+            // иначе он закроет всё туловище: у Касыма (1,5 юнита) — 0, у овцы (~0,75) — на 1 пиксель ниже.
+            float drop = Mathf.Lerp(0.06f, 0f, Mathf.InverseLerp(0.75f, 1.5f, body.bounds.size.y));
             transform.position = new Vector3(body.bounds.center.x, body.bounds.min.y - drop, transform.parent.position.z);
             snow.sortingLayerID = body.sortingLayerID;
             snow.sortingOrder = body.sortingOrder + 1;
