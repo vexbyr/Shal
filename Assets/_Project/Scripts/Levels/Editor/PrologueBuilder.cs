@@ -1,0 +1,443 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.Playables;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.Tilemaps;
+using UnityEngine.Timeline;
+using UnityEngine.UI;
+
+namespace Shal
+{
+    // B6: собирает пролог целиком. Меню: Shal → Role 3 → Build Prologue (B6). Можно запускать снова.
+    //   1) катсцены CS_01_Hunters и CS_02_Family — префабы Prefabs/Cutscenes + Timeline в Timelines
+    //      (так же, как катсцены роли 4: облачка — метками Signals, затемнения — экраном поверх игры);
+    //   2) сцену SCN_Prologue: двор у дома, дорога, камера, свет, обе катсцены и PrologueController.
+    // Касым, внук и джип в прологе — картинки-актёры внутри катсцен: управлять здесь некем.
+    public static class PrologueBuilder
+    {
+        private const string ScenePath = "Assets/_Project/Scenes/SCN_Prologue.unity";
+        private const string Prefabs = "Assets/_Project/Prefabs/Cutscenes/";
+        private const string Timelines = "Assets/_Project/Timelines/";
+        private const string Items = "Assets/_Project/Art/Items/";
+        private const string Tiles = "Assets/_Project/Art/Tilesets/Tiles/";
+        private const string Characters = "Assets/_Project/Art/Characters/";
+        private const string KasymSheet = Characters + "SPR_Kasym_Idle.png";
+        private const string GrandsonFront = Characters + "SPR_NPC_Placeholder_Grandson.png";
+        private const string GrandsonBack = Characters + "SPR_NPC_Grandson_Back.png";
+        private const string JeepPath = Items + "PROP_Jeep.png";
+        private const string CameraRigPath = "Assets/_Project/Prefabs/Characters/CameraRig.prefab";
+
+        // Где кто стоит (камера смотрит в (0; −0,5), видно 20 × 11,25 юнита).
+        private static readonly Vector2 KasymSpot = new Vector2(1.2f, -1.6f);
+        private static readonly Vector2 GrandsonSpot = new Vector2(-0.2f, -1.5f);
+        private static readonly Vector2 HouseDoor = new Vector2(-3.2f, 0.6f);
+        private const float RoadY = -3.9f;
+        private const float JeepStopX = 4.2f;
+        private const float JeepFarX = 14f;
+
+        private static readonly Color Sunset = new Color(0.88f, 0.48f, 0.23f); // закат
+        private static readonly Color Night = new Color(0.122f, 0.153f, 0.251f); // #1F2740
+
+        [MenuItem("Shal/Role 3/Build Prologue (B6)")]
+        public static void Build()
+        {
+            ImportJeep();
+            BuildHunters();
+            BuildFamily();
+            AssetDatabase.SaveAssets();
+            BuildScene();
+            Debug.Log("PrologueBuilder: готово — CS_01_Hunters, CS_02_Family и SCN_Prologue");
+        }
+
+        // CS_01 (25 с): джип подъезжает → охотник: где волки? → Касым: туда, волки, но волчат нельзя →
+        // охотник машет → джип уезжает.
+        private static void BuildHunters()
+        {
+            var cs = new CutsceneBuild("CS_01_Hunters", 25f);
+            cs.Screen((0, Color.black), (1.5, Clear(Color.black)), (25, Clear(Color.black)));
+            GameObject kasym = cs.Actor("Kasym", KasymSheet, "Side_0", KasymSpot); // смотрит вправо, на дорогу
+            GameObject grandson = cs.Actor("Grandson", GrandsonFront, null, GrandsonSpot);
+            cs.Active(kasym, 0, 25);
+            cs.Active(grandson, 0, 25);
+
+            GameObject jeep = cs.Mover("Jeep", JeepPath, flipX: true,
+                (0, new Vector2(JeepFarX, RoadY)), (1.0, new Vector2(JeepFarX, RoadY)),
+                (5.0, new Vector2(JeepStopX, RoadY)), (20.5, new Vector2(JeepStopX, RoadY)),
+                (24.5, new Vector2(-JeepFarX, RoadY)));
+            cs.Active(jeep, 0, 25);
+            // Голова охотника в окне джипа (джип смотрит влево — окно слева от центра).
+            var hunter = new GameObject("HunterHead");
+            hunter.transform.SetParent(jeep.transform.GetChild(0), false);
+            hunter.transform.localPosition = new Vector2(-0.2f, 1.1f);
+
+            cs.Call(1.0, cs.Cues.PlaySfx, "SFX_Jeep_Engine");
+            cs.BubbleOver(hunter.transform, 6.0, BubbleType.Say, "SFX_Beep_Hunter", "ICON_Question+ICON_Steppe");
+            cs.BubbleOver(kasym.transform, 10.0, BubbleType.Say, "SFX_Beep_Kasym",
+                "ICON_Arrow", "ICON_Wolf", "ICON_WolfCub+ICON_Cross");
+            cs.BubbleOver(hunter.transform, 17.0, BubbleType.Say, "SFX_Beep_Hunter", "ICON_Wave");
+            cs.Call(20.5, cs.Cues.PlaySfx, "SFX_Jeep_Engine");
+            cs.Save();
+        }
+
+        // CS_02 (20 с): внук обижен, отворачивается и уходит в дом → Касым вздыхает →
+        // закат, ночь, утро → дальше уровень 1.
+        private static void BuildFamily()
+        {
+            var cs = new CutsceneBuild("CS_02_Family", 20f);
+            GameObject kasym = cs.Actor("Kasym", KasymSheet, "Down_0", KasymSpot);
+            cs.Active(kasym, 0, 20);
+            GameObject front = cs.Actor("GrandsonFront", GrandsonFront, null, GrandsonSpot);
+            cs.Active(front, 0, 3.5);
+            cs.BubbleOver(front.transform, 0.5, BubbleType.Say, "SFX_Beep_Grandson", "ICON_AngryFace");
+
+            GameObject back = cs.Mover("GrandsonBack", GrandsonBack, flipX: false,
+                (0, GrandsonSpot), (3.5, GrandsonSpot), (7.0, HouseDoor));
+            cs.Active(back, 3.5, 3.6); // дошёл до двери — скрылся в доме
+
+            cs.BubbleOver(kasym.transform, 8.5, BubbleType.Think, "SFX_Beep_Kasym_Sad", "ICON_Tear");
+            cs.Screen((0, Clear(Sunset)), (11, Clear(Sunset)), (12.5, WithAlpha(Sunset, 0.4f)),
+                (14, WithAlpha(Night, 0.75f)), (15.5, Color.black), (17, Color.black), (19, Clear(Color.black)),
+                (20, Clear(Color.black)));
+            cs.Save();
+        }
+
+        // ---------- сцена ----------
+
+        private static void BuildScene()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                Object.DestroyImmediate(root);
+            }
+
+            // Камера — та же, что в уровнях (Pixel Perfect, Cinemachine); следить ей не за кем — стоит.
+            var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CameraRigPath));
+            rig.transform.position = new Vector3(0f, -0.5f, 0f);
+
+            var light = new GameObject("GlobalLight2D", typeof(Light2D));
+            Light2D global = light.GetComponent<Light2D>();
+            global.lightType = Light2D.LightType.Global;
+            global.intensity = 0.95f;
+            global.color = new Color(1f, 0.95f, 0.88f); // тёплый осенний вечер
+
+            BuildYard();
+
+            foreach (string id in new[] { "CS_01_Hunters", "CS_02_Family" })
+            {
+                PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + id + ".prefab"));
+            }
+            new GameObject("Prologue", typeof(PrologueController));
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        // Двор аула: земля двора, вокруг осенняя степь, дорога внизу, дом, забор с проходом, деревья.
+        private static void BuildYard()
+        {
+            var map = new GameObject("Map", typeof(Grid));
+            var groundGo = new GameObject("Ground", typeof(Tilemap), typeof(TilemapRenderer));
+            groundGo.transform.SetParent(map.transform, false);
+            Tilemap ground = groundGo.GetComponent<Tilemap>();
+            groundGo.GetComponent<TilemapRenderer>().sortingOrder = -10;
+
+            TileBase yard = Tile("TS_Aul_0");
+            TileBase road = Tile("TS_Steppe_Autumn_4");
+            TileBase[] steppe = { Tile("TS_Steppe_Autumn_0"), Tile("TS_Steppe_Autumn_1"), Tile("TS_Steppe_Autumn_2") };
+            for (int x = -15; x < 15; x++)
+            {
+                for (int y = -10; y < 10; y++)
+                {
+                    TileBase tile;
+                    if (y == -5 || y == -4) tile = road;                                   // дорога
+                    else if (x >= -9 && x < 9 && y >= -3 && y < 5) tile = yard;           // двор
+                    else tile = steppe[Mathf.Abs(x * 7 + y * 13) % steppe.Length];
+                    ground.SetTile(new Vector3Int(x, y, 0), tile);
+                }
+            }
+
+            Prop(map.transform, "House", "PROP_House", new Vector2(-3.2f, 0.4f));
+            Prop(map.transform, "Barn", "PROP_Barn", new Vector2(5.5f, 1.2f));
+            Fence(map.transform, "Fence_Left", new Vector2(-5f, -2.6f), 8f);   // от −9 до −1
+            Fence(map.transform, "Fence_Right", new Vector2(5f, -2.6f), 8f);   // от 1 до 9 (проход посередине)
+            foreach (Vector2 p in new[] { new Vector2(-8f, 3.5f), new Vector2(-11.5f, -1f), new Vector2(10.5f, 3f), new Vector2(12f, -1.5f) })
+            {
+                Prop(map.transform, "Tree", "PROP_Tree", p);
+            }
+            foreach (Vector2 p in new[] { new Vector2(-6.5f, -6.5f), new Vector2(7.5f, -6.8f), new Vector2(-12f, 4f), new Vector2(2.5f, 4.2f) })
+            {
+                Prop(map.transform, "Bush", "PROP_Bush", p);
+            }
+        }
+
+        private static TileBase Tile(string name) => AssetDatabase.LoadAssetAtPath<TileBase>(Tiles + name + ".asset");
+
+        private static void Prop(Transform parent, string name, string sprite, Vector2 position)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            go.AddComponent<SpriteRenderer>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Items + sprite + ".png");
+        }
+
+        // Забор: тайл забора, растянутый в длину (режим Tiled).
+        private static void Fence(Transform parent, string name, Vector2 center, float length)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = center;
+            SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
+            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Tilesets/TS_Aul.png"))
+            {
+                if (asset is Sprite s && s.name == "TS_Aul_2")
+                {
+                    renderer.sprite = s;
+                }
+            }
+            renderer.drawMode = SpriteDrawMode.Tiled;
+            renderer.size = new Vector2(length, 1f);
+        }
+
+        // Джип нарезать не надо: одна картинка, 16 px на юнит, опора внизу по центру (на колёсах).
+        private static void ImportJeep()
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(JeepPath);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+            importer.SetTextureSettings(settings);
+            importer.spritePixelsPerUnit = 16;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.SaveAndReimport();
+        }
+
+        private static Color WithAlpha(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);
+
+        private static Color Clear(Color color) => WithAlpha(color, 0f);
+
+        // ---------- сборка одной катсцены ----------
+        // Так же, как LevelCutscenesBuilder роли 4 (тот класс закрыт внутри её файла, поэтому здесь своя
+        // короткая копия) + Mover: актёр, который едет или идёт по точкам.
+        private sealed class CutsceneBuild
+        {
+            public readonly GameObject Root;
+            public readonly CutsceneCues Cues;
+
+            private readonly string id;
+            private readonly TimelineAsset timeline;
+            private readonly PlayableDirector director;
+            private readonly SignalReceiver receiver;
+            private readonly SignalTrack signals;
+            private readonly List<CutsceneCues.BubbleCue> bubbles = new List<CutsceneCues.BubbleCue>();
+            private int signalCount;
+
+            public CutsceneBuild(string id, float seconds)
+            {
+                this.id = id;
+                string timelinePath = Timelines + id + ".playable";
+                AssetDatabase.DeleteAsset(timelinePath);
+                timeline = ScriptableObject.CreateInstance<TimelineAsset>();
+                timeline.durationMode = TimelineAsset.DurationMode.FixedLength;
+                timeline.fixedDuration = seconds;
+                AssetDatabase.CreateAsset(timeline, timelinePath);
+
+                Root = new GameObject(id);
+                director = Root.AddComponent<PlayableDirector>();
+                director.playableAsset = timeline;
+                director.playOnAwake = false;
+                director.extrapolationMode = DirectorWrapMode.None;
+
+                CutsceneDirector cutscene = Root.AddComponent<CutsceneDirector>();
+                var so = new SerializedObject(cutscene);
+                so.FindProperty("cutsceneId").stringValue = id;
+                so.ApplyModifiedPropertiesWithoutUndo();
+
+                Cues = Root.AddComponent<CutsceneCues>();
+                receiver = Root.AddComponent<SignalReceiver>();
+                signals = timeline.CreateTrack<SignalTrack>(null, "Signals");
+                director.SetGenericBinding(signals, Root);
+            }
+
+            public void BubbleOver(Transform who, double time, BubbleType type, string beepId, params string[] icons)
+            {
+                string cueId = "bubble" + bubbles.Count;
+                bubbles.Add(new CutsceneCues.BubbleCue { id = cueId, who = who, type = type, icons = icons, beepId = beepId });
+                Call(time, Cues.ShowBubble, cueId);
+            }
+
+            public void Call(double time, UnityAction<string> method, string argument)
+            {
+                SignalAsset signal = ScriptableObject.CreateInstance<SignalAsset>();
+                signal.name = $"{id}_Signal{signalCount++}";
+                AssetDatabase.AddObjectToAsset(signal, timeline);
+                SignalEmitter emitter = signals.CreateMarker<SignalEmitter>(time);
+                emitter.asset = signal;
+                emitter.emitOnce = true;
+                var reaction = new UnityEvent();
+                UnityEventTools.AddStringPersistentListener(reaction, method, argument);
+                receiver.AddReaction(signal, reaction);
+            }
+
+            // Экран поверх игры: цвет плавно меняется между ключами (затемнение, закат, ночь).
+            public void Screen(params (double time, Color color)[] keys)
+            {
+                var canvasGo = new GameObject("Screen", typeof(RectTransform));
+                canvasGo.transform.SetParent(Root.transform, false);
+                Canvas canvas = canvasGo.AddComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 19; // под кнопкой «Пропустить» (20)
+                var imageGo = new GameObject("Tint", typeof(RectTransform));
+                imageGo.transform.SetParent(canvasGo.transform, false);
+                var rect = (RectTransform)imageGo.transform;
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = Vector2.zero;
+                rect.offsetMax = Vector2.zero;
+                Image image = imageGo.AddComponent<Image>();
+                image.color = Clear(keys[0].color);
+                image.raycastTarget = false;
+                Animator animator = imageGo.AddComponent<Animator>();
+
+                var clip = new AnimationClip { name = id + "_Screen" };
+                SetCurve(clip, "", typeof(Image), "m_Color.r", Keys(keys, c => c.r));
+                SetCurve(clip, "", typeof(Image), "m_Color.g", Keys(keys, c => c.g));
+                SetCurve(clip, "", typeof(Image), "m_Color.b", Keys(keys, c => c.b));
+                SetCurve(clip, "", typeof(Image), "m_Color.a", Keys(keys, c => c.a));
+                AddClip(clip, "Screen", animator);
+            }
+
+            // Актёр — картинка. spriteSuffix: нужный кадр листа по концу имени ("Side_0"); null — первый.
+            public GameObject Actor(string name, string path, string spriteSuffix, Vector2 position, bool flipX = false)
+            {
+                var go = new GameObject(name);
+                go.transform.SetParent(Root.transform, false);
+                go.transform.localPosition = position;
+                SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = FindSprite(path, spriteSuffix);
+                renderer.flipX = flipX;
+                return go;
+            }
+
+            // Актёр, который движется по точкам (время, позиция). Animator стоит на «держателе»,
+            // а двигается картинка внутри него — так Timeline не путает это с перемещением всего префаба.
+            public GameObject Mover(string name, string path, bool flipX, params (double time, Vector2 position)[] keys)
+            {
+                var holder = new GameObject(name);
+                holder.transform.SetParent(Root.transform, false);
+                Animator animator = holder.AddComponent<Animator>();
+                GameObject body = Actor("Body", path, null, keys[0].position, flipX);
+                body.transform.SetParent(holder.transform, false);
+
+                var clip = new AnimationClip { name = id + "_" + name };
+                SetCurve(clip, "Body", typeof(Transform), "m_LocalPosition.x", Keys(keys, p => p.x));
+                SetCurve(clip, "Body", typeof(Transform), "m_LocalPosition.y", Keys(keys, p => p.y));
+                AddClip(clip, name + "_Move", animator);
+                return holder;
+            }
+
+            // Объект виден только с start до start + duration.
+            public void Active(GameObject target, double start, double duration)
+            {
+                target.SetActive(false);
+                ActivationTrack track = timeline.CreateTrack<ActivationTrack>(null, target.name);
+                track.postPlaybackState = ActivationTrack.PostPlaybackState.Inactive;
+                TimelineClip clip = track.CreateDefaultClip();
+                clip.start = start;
+                clip.duration = duration;
+                director.SetGenericBinding(track, target);
+            }
+
+            public void Save()
+            {
+                var so = new SerializedObject(Cues);
+                SerializedProperty list = so.FindProperty("cues");
+                list.arraySize = bubbles.Count;
+                for (int i = 0; i < bubbles.Count; i++)
+                {
+                    SerializedProperty cue = list.GetArrayElementAtIndex(i);
+                    cue.FindPropertyRelative("id").stringValue = bubbles[i].id;
+                    cue.FindPropertyRelative("who").objectReferenceValue = bubbles[i].who;
+                    cue.FindPropertyRelative("type").enumValueIndex = (int)bubbles[i].type;
+                    cue.FindPropertyRelative("beepId").stringValue = bubbles[i].beepId;
+                    SerializedProperty icons = cue.FindPropertyRelative("icons");
+                    icons.arraySize = bubbles[i].icons.Length;
+                    for (int k = 0; k < bubbles[i].icons.Length; k++)
+                    {
+                        icons.GetArrayElementAtIndex(k).stringValue = bubbles[i].icons[k];
+                    }
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(timeline);
+                PrefabUtility.SaveAsPrefabAsset(Root, Prefabs + id + ".prefab");
+                Object.DestroyImmediate(Root);
+            }
+
+            private void AddClip(AnimationClip clip, string trackName, Animator animator)
+            {
+                AssetDatabase.AddObjectToAsset(clip, timeline);
+                AnimationTrack track = timeline.CreateTrack<AnimationTrack>(null, trackName);
+                TimelineClip timelineClip = track.CreateClip(clip);
+                timelineClip.start = 0;
+                timelineClip.duration = timeline.fixedDuration;
+                director.SetGenericBinding(track, animator);
+            }
+
+            private static (double, float)[] Keys<T>((double time, T value)[] keys, System.Func<T, float> pick)
+            {
+                var result = new (double, float)[keys.Length];
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    result[i] = (keys[i].time, pick(keys[i].value));
+                }
+                return result;
+            }
+
+            // Прямые линии между ключами: движение и смена цвета равномерные, без «отскоков».
+            private static void SetCurve(AnimationClip clip, string path, System.Type type, string property,
+                (double time, float value)[] keys)
+            {
+                var curve = new AnimationCurve();
+                foreach ((double time, float value) in keys)
+                {
+                    curve.AddKey((float)time, value);
+                }
+                for (int i = 0; i < curve.length; i++)
+                {
+                    AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+                    AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+                }
+                AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(path, type, property), curve);
+            }
+
+            private static Sprite FindSprite(string path, string suffix)
+            {
+                Sprite first = null;
+                foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+                {
+                    if (asset is Sprite sprite)
+                    {
+                        if (suffix == null || sprite.name.EndsWith(suffix))
+                        {
+                            return sprite;
+                        }
+                        first = first ?? sprite;
+                    }
+                }
+                if (first == null)
+                {
+                    Debug.LogWarning("PrologueBuilder: нет спрайтов в " + path);
+                }
+                return first;
+            }
+        }
+    }
+}
