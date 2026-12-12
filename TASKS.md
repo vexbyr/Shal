@@ -80,7 +80,7 @@
 | B3 | Спрайты животных: AN_Sheep, AN_Sheep_Lame, AN_Wolf (+ анимации), AN_Horse_Orlik | — | Art/Animals, Animations/Animals, Prefabs/Animals | готово (PR #25; анимации кадров нет — один кадр, поворот flipX) |
 | B4 | Спрайты объектов: сарай, ворота, камень, мазар, надгробие, костёр, дерево, палка, куст | — | Art/Items, Prefabs/Props | готово (PR #25; огонь костра — FX_Fire роли 2, не трогал) |
 | B9 | `UI_Credits` с именами овец | — | Prefabs/UI/UI_Credits, Scripts/UI/Credits* (+ Prefabs/UI/Resources/UI_Credits, Scripts/UI/Editor/CreditsPrefabBuilder, UIScreenId, Localization.csv) | готово (PR #45) |
-| B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | в работе: Даниял (решение капитана 12 дек: охотник в камуфляже) |
+| B10 | Спрайт CH_Hunter (охотник, для пролога) | — | Art/Characters | свободна — делает капитан (охотник в камуфляже, файл у него; Даниял вернул 12 дек) |
 | B11 | Анимации Касыма WalkSlow, Cry, Sleep, Fall | — | Art/Characters, Animations/Characters (+ Editor/KasymSpriteImporter, Editor/KasymAnimatorSetup, Scripts/Player/KasymActions) | готово (PR #46) |
 | B12 | Анимации животных по таблице «Животные» GDD: овца (Idle 2, Walk 4, Graze 2, Panic 4), хромая (Walk с прихрамыванием), волк (Idle 2, Run 4, Crouch 2, Lunge 3, Bite 2, Hurt 2, Dead 1), Орлик (Idle 2); оживить уровни: двери дома и сарая открываются рядом с Касымом, ставни на ветру, свет в окне, дым из трубы, ворота аула распахиваются (а не исчезают), сугроб тает | B3 | Art/Animals, Art/Items, Scripts/Animals/FrameAnimator, SheepAnimator, WolfAnimator (новые), Scripts/Levels, Prefabs/Animals (AN_Sheep, AN_Wolf), SCN_L1_Aul, SCN_L2_Mazar, SCN_L3_Revenge | готово (PR #32) |
 
