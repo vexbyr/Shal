@@ -359,6 +359,7 @@ namespace Shal
             DressCreatures();
             AnimateTrees();
             AddSnowTrail();
+            AddMazarRoof(map);
             // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
             AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
             SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
@@ -926,6 +927,36 @@ namespace Shal
             sr.sprite = sprite;
             sr.sortingOrder = 1; // внутри SortingGroup — поверх стены
             return sr;
+        }
+
+        // A49: крыша мазара (PROP_Mazar_Roof, PixelLab). Лежит на стенах от x −5,5 до 5,5 и от y 0,5
+        // до 8,5 — передняя стена с проёмом двери остаётся видна. Зона-триггер — комната внутри стен:
+        // Касым вошёл — MazarRoof прячет крышу.
+        private static void AddMazarRoof(Transform map)
+        {
+            Sprite sprite = Prop("PROP_Mazar_Roof");
+            if (sprite == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: нет PROP_Mazar_Roof — запусти Import Level Art");
+                return;
+            }
+            var zone = new GameObject("MazarRoof", typeof(BoxCollider2D), typeof(MazarRoof));
+            zone.transform.SetParent(map, false);
+            zone.transform.position = new Vector3(0f, 4f, 0f);
+            var box = zone.GetComponent<BoxCollider2D>();
+            box.isTrigger = true;
+            box.size = new Vector2(9f, 7f); // внутри стен, как SheepPen
+
+            var art = new GameObject("Roof", typeof(SpriteRenderer));
+            art.transform.SetParent(zone.transform, false);
+            art.transform.position = new Vector3(0f, 0.5f, 0f); // опора картинки — низ по центру
+            var sr = art.GetComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = 20; // над всем внутри мазара, но под снегом (50)
+
+            var so = new SerializedObject(zone.GetComponent<MazarRoof>());
+            so.FindProperty("roof").objectReferenceValue = sr;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // A28: следы Касыма на снегу. Один объект SnowTrail в LevelArt; повторный запуск его заменяет.
