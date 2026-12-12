@@ -16,7 +16,53 @@ MonoBehaviour:
   walkSpeed: 3
   deepSnowSpeed: 2
   sorrowSpeed: 1.5
-  dodgeDistance: 1.5
+  dodgeDistance: 0.7
   dodgeCooldown: 1
   invulnerabilityTime: 0.8
   interactRadius: 1.2
+  inventorySlots: 5
+  coldMax: 100
+  coldRateFog: 1
+  coldRateNight: 2
+  coldRateNearFire: 5
+  fireWarmRadius: 3
+  coldDamage: 1
+  coldDamageInterval: 3
+  torchSwings: 3
+  torchSwingTime: 0.6
+  wolfFleeTime: 3
+  torchDamage: 1
+  wolfHealth: 4
+  wolfRunSpeed: 4
+  wolfLungeSpeed: 9
+  wolfBiteDamage: 2
+  wolfTelegraphTime: 0.6
+  packAttackPause: 2.5
+  wolfCircleRadiusMin: 5
+  wolfCircleRadiusMax: 7
+  wolfFearTorchRadius: 2
+  wolfFearFireRadius: 3
+  sheepSpeed: 3
+  lameSpeedMultiplier: 0.7
+  sheepLostDistance: 6
+  sheepWanderChance: 0.02
+  lameWanderMultiplier: 2
+  fogWanderMultiplier: 2
+  sheepPanicWolfDistance: 4
+  duskTime: 120
+  dangerFillTime: 60
+  sacrificeAutoTime: 10
+  sorrowDuration: 15
+  sheepDeathsToLose: 2
+  wolfJumpDelay: 30
+  sheepFollowMin: 1
+  sheepFollowMax: 2
+  sheepGrazeDelay: 3
+  sheepNameShowDistance: 2
+  sheepWanderSpeedFactor: 0.5
+  sheepReturnDistance: 1.5
+  sheepSeparation: 0.6
+  sparkHitsToFire: 3
+  sparkMarkerSpeed: 1.2
+  sparkZoneWidth: 0.2
+  sticksForFire: 6

@@ -12,7 +12,8 @@ namespace Shal
         public float walkSpeed = 3f;
         public float deepSnowSpeed = 2f;
         public float sorrowSpeed = 1.5f;
-        public float dodgeDistance = 1.5f;
+        // A42 (решение капитана 12 дек): было 1,5 — прыжок на целый рост выглядел «по-супергеройски».
+        public float dodgeDistance = 0.7f;
         public float dodgeCooldown = 1f;
         public float invulnerabilityTime = 0.8f;
         public float interactRadius = 1.2f;
