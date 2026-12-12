@@ -20,6 +20,9 @@ TextureImporter:
   - first:
       213: 8141927986858538523
     second: TS_Aul_5
+  - first:
+      213: 3153260920357358166
+    second: TS_Aul_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -272,6 +275,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: TS_Aul_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a8502b912a2cb20800000000000000
+      internalID: 3153260920357358166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -292,6 +317,7 @@ TextureImporter:
       TS_Aul_3: -7222716546808379800
       TS_Aul_4: 5110275370566404712
       TS_Aul_5: 8141927986858538523
+      TS_Aul_6: 3153260920357358166
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
