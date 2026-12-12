@@ -8,6 +8,7 @@ namespace Shal
         Win,
         Lose,
         Objectives, // окно со списком целей уровня (A14)
-        Credits     // титры после финала (B9)
+        Credits,    // титры после финала (B9)
+        Dialogue    // окно диалога (A36)
     }
 }
