@@ -66,3 +66,13 @@ LOC_Credits_Orlik,Орлик,Орлик,Orlik
 LOC_Credits_Flock,Отар,Отара,The flock
 LOC_Credits_Team,Команда,Команда,Team
 LOC_Credits_Thanks,Рахмет!,Спасибо!,Thank you!
+LOC_Name_Kasym,Қасым,Касым,Kasym
+LOC_Name_Grandson,Немере,Внук,Grandson
+LOC_Name_Neighbor,Көрші апа,Соседка,Neighbor
+LOC_Name_Elder,Көрші ата,Старик-сосед,Old neighbor
+LOC_Name_Hunter,Аңшы,Охотник,Hunter
+LOC_Dialogue_Next,Әрі қарай,Дальше,Next
+LOC_Choice_Accept,Қабылдау,Принять,Accept
+LOC_Choice_Decline,Бас тарту,Отказать,Decline
+LOC_Dlg_Test_1,"Қасым, қозым жоғалып кетті. Ауылдың сыртынан өзің қарап келші, өтінемін.","Касым, у меня ягнёнок пропал. Посмотри, пожалуйста, за аулом, будь добр.","Kasym, my lamb is missing. Please look for it outside the village, will you?"
+LOC_Dlg_Test_2,"Жарайды, көрші. Қар қалыңдамай тұрып іздеп көрейін.","Хорошо, соседка. Поищу, пока снег не повалил.","All right, neighbor. I will look before the snow gets heavy."
