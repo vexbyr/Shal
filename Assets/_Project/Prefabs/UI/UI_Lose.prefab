@@ -164,7 +164,6 @@ GameObject:
   - component: {fileID: 353216614503749666}
   - component: {fileID: 5553646829449414447}
   - component: {fileID: 6782000879117533236}
-  - component: {fileID: 3159629472097357800}
   - component: {fileID: 1769246263947965087}
   m_Layer: 5
   m_Name: RetryButton
@@ -221,8 +220,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: b34bf5867ec69424fa1f486ecfc384a2, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -230,22 +229,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!114 &3159629472097357800
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1008396017479829030}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.105882354, g: 0.08627451, b: 0.12941177, a: 1}
-  m_EffectDistance: {x: 6, y: -6}
-  m_UseGraphicAlpha: 1
+  m_PixelsPerUnitMultiplier: 0.16666667
 --- !u!114 &1769246263947965087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568,6 +552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c7c81bdb78a7149bd818235abea034, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shal.SafeAreaFitter
+  symmetric: 0
 --- !u!1 &6564773843424197459
 GameObject:
   m_ObjectHideFlags: 0
