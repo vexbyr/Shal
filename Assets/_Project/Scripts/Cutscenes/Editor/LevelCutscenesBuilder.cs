@@ -74,18 +74,18 @@ namespace Shal
             cs.Screen((0, Clear(Night)), (3, Clear(Night)), (5, WithAlpha(Night, 0.45f)), (12, WithAlpha(Night, 0.45f)),
                 (14.5, Color.black), (15, Color.black));
 
-            // Камера едет к Орлику (Orlik_Placeholder в SCN_L2_Mazar стоит в 10,6; 10,2).
-            GameObject camera = cs.AddCamera("CM_Orlik", new Vector2(10.6f, 10.2f));
+            // Камера едет к Орлику: A50 — он привязан у дерева справа от входа в мазар (дерево 3,5; −1,8, конь 4,5; −2,1).
+            GameObject camera = cs.AddCamera("CM_Orlik", new Vector2(4.5f, -1.6f));
             cs.Active(camera, 3.0, 9.5);
 
-            // Глаза волков вокруг Орлика.
+            // Глаза волков вокруг Орлика (сдвинуты вместе с ним, A50).
             Sprite eyes = LoadPixelSprite(EyesPath);
             Material unlit = AssetDatabase.LoadAssetAtPath<Material>(UnlitMaterial);
             var eyesRoot = new GameObject("WolfEyes");
             eyesRoot.transform.SetParent(cs.Root.transform, false);
-            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(8.6f, 11.4f));
-            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(12.8f, 11.8f));
-            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(12.2f, 8.6f));
+            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(2.5f, -0.6f));
+            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(6.7f, -0.2f));
+            AddEyes(eyesRoot.transform, eyes, unlit, new Vector2(6.1f, -3.2f));
             cs.Active(eyesRoot, 8.5, 6.5);
             cs.Save();
         }

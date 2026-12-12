@@ -215,3 +215,4 @@ MonoBehaviour:
   - {fileID: 5046695301489969399, guid: e094d3d0ea16d6541845d285655f082c, type: 3}
   idleFrameTime: 0.6
   walkFrameTime: 0.12
+  startMounted: 0

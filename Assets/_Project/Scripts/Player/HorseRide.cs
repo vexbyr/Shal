@@ -8,19 +8,26 @@ namespace Shal
     //  - сам Касым (его спрайт) прячется, а Орлик каждый кадр встаёт на место Касыма
     //    и показывает картинку «Касым на коне»: стоит — кадры rideIdle, едет — rideWalk;
     //  - смотрит туда же, куда Касым (flipX берём у спрайта Касыма);
-    //  - слезть нельзя: весь уровень 1 Касым едет верхом (в уровне 2 Орлика привязывают, A50).
+    //  - слезть самому нельзя: весь уровень 1 Касым едет верхом;
+    //  - в уровне 2 (A50) Касым въезжает верхом (startMounted) и привязывает Орлика к дереву
+    //    у мазара — это делает HorseTie, вызывая Dismount().
     public class HorseRide : Interactable
     {
         [SerializeField] private Sprite[] rideIdle;
         [SerializeField] private Sprite[] rideWalk;
         [SerializeField] private float idleFrameTime = 0.6f;
         [SerializeField] private float walkFrameTime = 0.12f;
+        [SerializeField] private bool startMounted; // уровень 2: Касым уже верхом
 
         private SpriteRenderer horseSprite;
         private PlayerController rider;
         private SpriteRenderer riderSprite;
         private Rigidbody2D riderBody;
         private bool mounted;
+        private bool tied; // привязан к дереву — больше не садимся
+        private Sprite standingSprite;
+        private Vector3 standingArtPosition;
+        private bool standingFlip;
         private float frameTimer;
         private int frame;
 
@@ -29,12 +36,48 @@ namespace Shal
         private void Awake()
         {
             horseSprite = GetComponentInChildren<SpriteRenderer>();
+            standingSprite = horseSprite.sprite;
+            standingArtPosition = horseSprite.transform.localPosition;
+            standingFlip = horseSprite.flipX;
+        }
+
+        private void Start()
+        {
+            if (startMounted)
+            {
+                Mount();
+            }
         }
 
         // Пока Касым верхом, Орлик не предлагает «Сесть» — кнопка достаётся другим объектам.
-        public override bool CanInteract() => !mounted;
+        public override bool CanInteract() => !mounted && !tied;
 
         public override void Interact()
+        {
+            Mount();
+            AudioManager.Instance?.PlaySfx("SFX_Horse_Neigh");
+        }
+
+        // Слезть и оставить Орлика стоять в точке place (у дерева). Вызывает HorseTie.
+        public void Dismount(Vector3 place)
+        {
+            if (!mounted)
+            {
+                return;
+            }
+            mounted = false;
+            tied = true;
+            rider.SetSpeedMode(SpeedMode.Walk);
+            riderSprite.enabled = true;
+
+            transform.position = place;
+            horseSprite.sprite = standingSprite;
+            horseSprite.transform.localPosition = standingArtPosition;
+            horseSprite.flipX = standingFlip;
+            SetStandingParts(true);
+        }
+
+        private void Mount()
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player == null)
@@ -50,21 +93,24 @@ namespace Shal
             rider.SetSpeedMode(SpeedMode.Ride);
             riderSprite.enabled = false; // вместо Касыма рисуем «Касыма на коне»
 
-            // Фоновая «жизнь» Орлика (машет хвостом) больше не нужна — кадры ставим сами.
+            // Кадры «на коне» с опорой внизу — картинку ставим ровно на точку объекта.
+            horseSprite.transform.localPosition = Vector3.zero;
+            SetStandingParts(false);
+        }
+
+        // Стоящий Орлик машет хвостом (AmbientFrames) и не даёт пройти сквозь себя (коллайдер).
+        // Верхом это выключаем: кадры ставим сами, а конь — под Касымом.
+        private void SetStandingParts(bool standing)
+        {
             AmbientFrames ambient = GetComponentInChildren<AmbientFrames>();
             if (ambient != null)
             {
-                ambient.enabled = false;
+                ambient.enabled = standing;
             }
-            // Кадры «на коне» с опорой внизу — картинку ставим ровно на точку объекта.
-            horseSprite.transform.localPosition = Vector3.zero;
-            // Конь больше не препятствие: он теперь под Касымом.
             foreach (Collider2D c in GetComponentsInChildren<Collider2D>())
             {
-                c.enabled = false;
+                c.enabled = standing;
             }
-
-            AudioManager.Instance?.PlaySfx("SFX_Horse_Neigh");
         }
 
         private void LateUpdate()

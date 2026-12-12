@@ -332,20 +332,20 @@ namespace Shal
                 DressTiled(wall, "TS_Mazar_0");
             }
             DressProp("Tombstone", "PROP_Tombstone");
+            // A50: дерево для Орлика — у самого входа в мазар, справа от двери (было далеко, в (9; 11)).
+            Transform tieTree = GameObject.Find("Tree")?.transform;
+            if (tieTree != null)
+            {
+                tieTree.position = TieTreePosition;
+            }
             DressProp("Tree", "PROP_Tree");
             DressProp("FirePlace", "PROP_FirePit");
 
-            var avoid = new List<Rect> { new Rect(-7, -3, 14, 13), new Rect(7, 4, 5, 9) };
+            var avoid = new List<Rect> { new Rect(-7, -3, 14, 13) };
             Scatter(map, "PROP_Tree", 7, new Rect(-19, -19, 38, 38), avoid, 201);
             Scatter(map, "PROP_Bush", 10, new Rect(-19, -19, 38, 38), avoid, 202);
             AddSnowFall(map);
-            DressCenterArt("Orlik_Placeholder", AssetDatabase.LoadAssetAtPath<Sprite>(Animals + "AN_Horse_Orlik.png"), "M");
-            Transform orlik = GameObject.Find("Orlik_Placeholder")?.transform.Find(DressName);
-            if (orlik != null)
-            {
-                // Орлик живой: опускает голову и машет хвостом раз в несколько секунд.
-                Ambient(orlik.gameObject, orlik.GetComponent<SpriteRenderer>(), Frames(Animals + "SPR_Orlik_Idle.png"), 0.6f, 2f, 5f);
-            }
+            AddTieOrlik(tieTree);
             // Костёр у мазара: раньше после искры огня не было видно.
             // FX_Fire роли 2 загорается сам, когда SparkGame шлёт GameEvents.FireLit у FirePlace.
             GameObject firePlace = GameObject.Find("FirePlace");
@@ -363,6 +363,69 @@ namespace Shal
             // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
             AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
             SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
+        }
+
+        // Где стоит дерево для Орлика (A50). Камера CS_05 смотрит сюда же (LevelCutscenesBuilder).
+        public static readonly Vector3 TieTreePosition = new Vector3(3.5f, -1.8f, 0f);
+
+        // A50: Касым въезжает в уровень 2 верхом на Орлике (префаб A45, startMounted)
+        // и привязывает его к дереву у мазара (HorseTie на дереве, цель OBJ_L2_TieOrlik — первой в списке).
+        private static void AddTieOrlik(Transform tree)
+        {
+            GameObject placeholder = GameObject.Find("Orlik_Placeholder"); // старая картинка Орлика у дальнего дерева
+            if (placeholder != null)
+            {
+                Object.DestroyImmediate(placeholder);
+            }
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Animals/AN_Horse_Orlik.prefab");
+            GameObject kasym = GameObject.Find("CH_Kasym");
+            var objectives = Object.FindAnyObjectByType<ObjectiveManager>();
+            if (tree == null || prefab == null || kasym == null || objectives == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: для Орлика нет дерева, префаба AN_Horse_Orlik (Build Orlik Ride), Касыма или ObjectiveManager");
+                return;
+            }
+
+            GameObject horse = GameObject.Find("AN_Horse_Orlik");
+            if (horse == null)
+            {
+                horse = (GameObject)PrefabUtility.InstantiatePrefab(prefab, kasym.scene);
+            }
+            horse.transform.position = kasym.transform.position;
+            var ride = horse.GetComponent<HorseRide>();
+            var so = new SerializedObject(ride);
+            so.FindProperty("startMounted").boolValue = true;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var tie = tree.GetComponent<HorseTie>();
+            if (tie == null)
+            {
+                tie = tree.gameObject.AddComponent<HorseTie>();
+            }
+            so = new SerializedObject(tie);
+            so.FindProperty("promptKey").stringValue = "LOC_Act_Tie";
+            so.FindProperty("horse").objectReferenceValue = ride;
+            so.FindProperty("objectives").objectReferenceValue = objectives;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            so = new SerializedObject(objectives);
+            SerializedProperty list = so.FindProperty("objectives");
+            bool has = false;
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                has |= list.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == "OBJ_L2_TieOrlik";
+            }
+            if (!has)
+            {
+                list.InsertArrayElementAtIndex(0);
+                SerializedProperty o = list.GetArrayElementAtIndex(0);
+                o.FindPropertyRelative("id").stringValue = "OBJ_L2_TieOrlik";
+                o.FindPropertyRelative("textKey").stringValue = "LOC_Obj_L2_TieOrlik";
+                o.FindPropertyRelative("source").enumValueIndex = (int)ObjectiveSource.Manual;
+                o.FindPropertyRelative("itemId").stringValue = "";
+                o.FindPropertyRelative("required").intValue = 1;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         private static void BuildL3()
