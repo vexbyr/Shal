@@ -19,6 +19,9 @@ namespace Shal
 
         // По порядку: уровень 1, 2, 3. Уровень 4 добавить сюда, когда он будет готов.
         [SerializeField] private string[] levelScenes = { "SCN_L1_Aul", "SCN_L2_Mazar", "SCN_L3_Revenge" };
+        // B6: новая игра начинается с пролога (CS_01, CS_02), он сам грузит уровень 1.
+        // «Продолжить» пролог пропускает.
+        [SerializeField] private string prologueScene = "SCN_Prologue";
 
         private void Awake()
         {
@@ -63,16 +66,16 @@ namespace Shal
                 HideConfirm();
             }
             SaveSystem.DeleteGame();
-            Load(new GameData(), 0);
+            Load(new GameData(), prologueScene);
         }
 
         private void ContinueGame()
         {
             GameData data = SaveSystem.LoadGame();
-            Load(data, Mathf.Clamp(data.unlockedLevel - 1, 0, levelScenes.Length - 1));
+            Load(data, levelScenes[Mathf.Clamp(data.unlockedLevel - 1, 0, levelScenes.Length - 1)]);
         }
 
-        private void Load(GameData data, int level)
+        private void Load(GameData data, string sceneName)
         {
             if (GameManager.Instance == null)
             {
@@ -80,7 +83,7 @@ namespace Shal
                 return;
             }
             GameManager.Instance.Data = data;
-            GameManager.Instance.LoadScene(levelScenes[level]);
+            GameManager.Instance.LoadScene(sceneName);
         }
     }
 }
