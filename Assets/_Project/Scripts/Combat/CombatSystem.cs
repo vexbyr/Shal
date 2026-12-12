@@ -136,8 +136,21 @@ namespace Shal
 
             foreach (WolfAI wolf in WolfAI.All)
             {
-                if (wolf.State == WolfState.Dead ||
-                    Vector2.Distance(from, wolf.transform.position) >= balance.wolfFearTorchRadius)
+                if (wolf.State == WolfState.Dead)
+                {
+                    continue;
+                }
+
+                float distance = Vector2.Distance(from, wolf.transform.position);
+                bool inFearRadius = distance < balance.wolfFearTorchRadius;
+                // Красный контур — подсказка «махни сейчас»: волк, который готовится
+                // к рывку (Telegraph) или уже летит (Lunge), убегает и с большего расстояния.
+                // В дуэли (уровень 4) этого нет: урон получают только волки вплотную.
+                bool warningWolf = !duelMode
+                    && (wolf.State == WolfState.Telegraph || wolf.State == WolfState.Lunge)
+                    && distance < balance.wolfCircleRadiusMax;
+
+                if (!inFearRadius && !warningWolf)
                 {
                     continue;
                 }
