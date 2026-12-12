@@ -93,6 +93,7 @@ namespace Shal
         {
             GameEvents.OnShowDialogue += HandleShowDialogue;
             GameEvents.OnLanguageChanged += HandleLanguageChanged;
+            GameEvents.OnCutsceneEnd += HandleCutsceneEnd;
             SceneManager.sceneUnloaded += HandleSceneUnloaded;
         }
 
@@ -100,6 +101,7 @@ namespace Shal
         {
             GameEvents.OnShowDialogue -= HandleShowDialogue;
             GameEvents.OnLanguageChanged -= HandleLanguageChanged;
+            GameEvents.OnCutsceneEnd -= HandleCutsceneEnd;
             SceneManager.sceneUnloaded -= HandleSceneUnloaded;
         }
 
@@ -359,8 +361,14 @@ namespace Shal
             }
         }
 
-        // Уровень выгрузили посреди разговора: закрываемся молча.
-        private void HandleSceneUnloaded(Scene scene)
+        // Катсцену пропустили посреди разговора: её реплики больше не нужны.
+        private void HandleCutsceneEnd(string cutsceneId) => CloseSilently();
+
+        // Уровень выгрузили посреди разговора.
+        private void HandleSceneUnloaded(Scene scene) => CloseSilently();
+
+        // Закрыться без ответа и без DialogueEnded, очередь тоже забыть.
+        private void CloseSilently()
         {
             queue.Clear();
             if (IsOpen)
