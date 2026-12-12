@@ -9,6 +9,8 @@ namespace Shal
     // Логика — в SparkGame (роль 3). Бегунок едет по шкале; тап в зелёной зоне — попадание,
     // 3 попадания подряд — огонь. Промах гасит искру (счётчик с нуля), можно сразу снова.
     // Окно рисует шкалу и вызывает Tap() по большой кнопке.
+    // A43: сообщает игре ширину бегунка (попадание — как видит игрок), искры, звук и вспышка —
+    // в SparkWindowEffects (добавляется сам).
     public class SparkWindow : MonoBehaviour
     {
         [SerializeField] private GameObject panel;
@@ -25,12 +27,50 @@ namespace Shal
         private float nextSearch;
         private bool wasOpen;
         private Action backAction;
+        private SparkWindowEffects effects;
+        private SparkGame subscribed;
 
         private void Awake()
         {
             backAction = CloseGame;
             tapButton.onClick.AddListener(Tap);
             backButton.onClick.AddListener(CloseGame);
+            effects = gameObject.AddComponent<SparkWindowEffects>();
+            effects.Init((RectTransform)transform, FindRect("Flint"), FindRect("Knife"));
+        }
+
+        private void OnDestroy() => Subscribe(null);
+
+        // Картинки ножа и кремня в префабе ищем по имени, чтобы не менять префаб.
+        private RectTransform FindRect(string objectName)
+        {
+            foreach (RectTransform r in GetComponentsInChildren<RectTransform>(true))
+            {
+                if (r.name == objectName)
+                {
+                    return r;
+                }
+            }
+            return null;
+        }
+
+        private void Subscribe(SparkGame target)
+        {
+            if (subscribed == target)
+            {
+                return;
+            }
+            if (subscribed != null)
+            {
+                subscribed.Struck -= effects.Strike;
+                subscribed.OnSuccess -= effects.Flash;
+            }
+            subscribed = target;
+            if (subscribed != null)
+            {
+                subscribed.Struck += effects.Strike;
+                subscribed.OnSuccess += effects.Flash;
+            }
         }
 
         private void Start()
@@ -42,6 +82,7 @@ namespace Shal
         private void Update()
         {
             FindGameIfMissing();
+            Subscribe(game);
 
             bool open = game != null && game.IsOpen;
             if (open != wasOpen)
@@ -86,6 +127,10 @@ namespace Shal
             marker.anchorMin = new Vector2(position, 0.5f);
             marker.anchorMax = new Vector2(position, 0.5f);
             marker.anchoredPosition = Vector2.zero;
+
+            // Шкала — родитель зоны. Половина ширины бегунка в долях шкалы.
+            var bar = (RectTransform)zone.parent;
+            game.MarkerHalfWidth = bar.rect.width > 0f ? marker.rect.width * 0.5f / bar.rect.width : 0f;
 
             hitsText.text = LocKey.Format("LOC_Spark_Hits", "Попадания: {0}/{1}", game.Hits, game.HitsNeeded);
         }
