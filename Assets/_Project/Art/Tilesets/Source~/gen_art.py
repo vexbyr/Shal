@@ -502,6 +502,19 @@ def flame(frame):
     return c
 
 
+def torch_flame(frame):
+    """A33: головня в руке Касыма 7x13, 3 кадра. Низ палки — точка опоры (рука)."""
+    c = Canvas(7, 13)
+    sway = (-1, 0, 1)[frame]
+    c.rect(3, 6, 3, 12, "wood2")                              # палка
+    c.set(3, 6, "wood")
+    c.ellipse(3, 4.5, 2.5, 2.2, "fire3")                      # пламя: снизу тёмное
+    c.ellipse(3 + sway * 0.5, 3.5, 1.8, 2.5, "fire2")
+    c.ellipse(3 + sway, 3, 0.9, 1.6, "fire")                  # ярко-жёлтая серёдка
+    c.set(3 + sway, 0, "fire2")                               # кончик языка качается
+    return c
+
+
 # ---------- животные: кадры анимаций ----------
 # Все смотрят вправо (влево — flipX в игре). Земля (низ ног) всегда на одной линии,
 # двигается только тело: так при смене кадров контур не «прыгает» (арт-гайд).
@@ -789,5 +802,7 @@ if __name__ == "__main__":
     smoke().save(os.path.join(ROOT, "SPR_Smoke.png"))
     flame(0).save(os.path.join(ITEMS, "PROP_Flame_0.png"))
     flame(1).save(os.path.join(ITEMS, "PROP_Flame_1.png"))
+    os.makedirs(os.path.join(ITEMS, "Resources"), exist_ok=True)  # A33: грузится KasymTorch через Resources
+    strip([torch_flame(i) for i in range(3)]).save(os.path.join(ITEMS, "Resources", "PROP_TorchFlame.png"))
     for name, (w, h) in {"S": (14, 4), "M": (26, 6), "L": (58, 10)}.items():
         shadow(w, h).save(os.path.join(ROOT, "SPR_Shadow_" + name + ".png"))

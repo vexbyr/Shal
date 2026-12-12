@@ -207,6 +207,7 @@ namespace Shal
             if (file.StartsWith("PROP_House_Window") || file.StartsWith("PROP_Barn_Door")) return 16;
             if (file.StartsWith("PROP_Gate_Swing")) return 56;
             if (file.StartsWith("PROP_Tree_Sway")) return 40;
+            if (file.StartsWith("PROP_TorchFlame")) return 7;
             return 0;
         }
 
