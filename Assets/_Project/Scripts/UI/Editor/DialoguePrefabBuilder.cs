@@ -179,7 +179,43 @@ namespace Shal
 
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
+            ApplyTheme();
             Debug.Log("DialoguePrefabBuilder: готово — " + PrefabPath);
+        }
+
+        // Единый стиль окон (A34, роль 3): рамка UI_Frame у окна и таблички с именем,
+        // пиксельная кнопка UI_Button у ответов. Те же настройки, что в UiThemeBuilder:
+        // 9-slice, 1 пиксель картинки = 6 единиц холста (как пиксель игры).
+        private static void ApplyTheme()
+        {
+            Sprite frame = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/UI_Frame.png");
+            Sprite button = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/UI_Button.png");
+            if (frame == null || button == null)
+            {
+                Debug.LogWarning("DialoguePrefabBuilder: нет UI_Frame/UI_Button — сначала Shal → Role 3 → Apply UI Theme (A34)");
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            foreach (Image image in root.GetComponentsInChildren<Image>(true))
+            {
+                bool isFrame = image.name == "Box" || image.name == "NamePlate";
+                bool isChoice = image.name.StartsWith("Choice") && image.GetComponent<Button>() != null;
+                if (!isFrame && !isChoice)
+                {
+                    continue;
+                }
+                image.sprite = isFrame ? frame : button;
+                image.type = Image.Type.Sliced;
+                image.fillCenter = true;
+                image.pixelsPerUnitMultiplier = 1f / 6f;
+                if (isFrame)
+                {
+                    image.color = Color.white; // цвета уже в картинке рамки
+                }
+            }
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            PrefabUtility.UnloadPrefabContents(root);
         }
 
         // ---------- говорящие и тестовый диалог ----------
