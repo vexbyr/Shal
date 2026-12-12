@@ -86,3 +86,13 @@ LOC_Dlg_L1_Neighbor_No,"Жарайды… Көрсең, әкеле сал.",Ну
 LOC_Dlg_L1_Neighbor_Wait,Қозымды көрдің бе?,Не видел моего ягнёнка?,Seen my lamb?
 LOC_Dlg_L1_Neighbor_Thanks,"Таптың ба! Мә, бауырсақ ал — жолға.",Ты нашёл его! Возьми баурсак — в дорогу.,You found it! Take some baursak for the road.
 LOC_Dlg_L1_Neighbor_Done,"Рақмет саған, Қасым.","Спасибо тебе, Касым.","Thank you, Kasym."
+LOC_Dlg_CS01_1,"Сәлем, ақсақал! Қасқырлар қайда жүр?","Здорово, отец! Где тут волки?","Hey, old man! Where are the wolves?"
+LOC_Dlg_CS01_2,"Анау жақта, сайда. Тек бөлтіріктерге тиіспеңдер.","Вон там, в овраге. Только волчат не трогайте.","Over there, in the ravine. Just leave the cubs alone."
+LOC_Dlg_CS01_3,Ха! Бөлтірік те қасқыр ғой!,Ха! Волчонок — тоже волк!,Ha! A cub is still a wolf!
+LOC_Dlg_CS02_1,Неге оларға айттың? Олар бөлтіріктерді өлтіреді!,Зачем ты им сказал? Они убьют волчат!,Why did you tell them? They'll kill the cubs!
+LOC_Dlg_CS02_2,Олар уәде берді…,Они же обещали…,They promised…
+LOC_Dlg_CS03_1,Ауа райы бұзылды… Отарды тез жинау керек.,Погода портится… Надо скорее собрать отару.,The weather's turning… I must gather the flock.
+LOC_Dlg_CS07_1,"Кешір мені, жануарым… Сені алып жүре алмаймын.","Прости меня, родная… Я не могу тебя унести.","Forgive me, dear… I can't carry you."
+LOC_Dlg_CS10_1,"Ата! Ата, оян!","Ата! Ата, проснись!","Grandpa! Grandpa, wake up!"
+LOC_Dlg_CS10_2,"Балам… Отар үйде ме?","Балам… Отара дома?","Kid… Is the flock home?"
+LOC_Dlg_CS10_3,"Бәрі үйде. Кешір мені, ата.","Все дома. Прости меня, ата.","All home. I'm sorry, grandpa."
