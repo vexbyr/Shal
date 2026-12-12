@@ -54,6 +54,8 @@ LOC_Obj_L1_Mark,Барлық қойды белгіле,Пометить всех
 LOC_Obj_L1_OutGate,Қақпадан шық,Выйти за ворота,Go through the gate
 LOC_Obj_L1_Stone,Тасқа жет,Дойти до камня,Reach the stone
 LOC_Obj_L1_SeeMazar,Мазарды көр,Увидеть мазар,See the mazar
+LOC_Obj_L1_ReachMazar,Мазарға жет,Дойти до мазара,Reach the mazar
+LOC_Dlg_L1_Mazar,"Боран күшейіп барады. Мазарда күте тұрайық.","Буран усиливается. Переждём там, в мазаре.","The blizzard is getting worse. We'll wait it out in the mazar."
 LOC_Obj_L2_TieOrlik,Орлықты ағашқа байла,Привязать Орлика к дереву,Tie Orlik to the tree
 LOC_Obj_L2_Forgive,Қабір басында кешір,Простить у надгробия,Forgive at the tombstone
 LOC_Obj_L2_SheepInside,Қойды мазарға кіргіз,Завести овец в мазар,Bring the sheep inside

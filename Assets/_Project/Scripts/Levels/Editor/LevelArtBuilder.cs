@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
@@ -321,6 +323,7 @@ namespace Shal
             Scatter(map, "PROP_Tree", 10, new Rect(40, -19, 29, 38), avoid, 103);
             AddSnowFall(map);
             AddWeatherGradient(map);
+            AddMazarReveal();
             DressCreatures();
             AnimateTrees();
             AddSnowTrail();
@@ -432,6 +435,135 @@ namespace Shal
 
         // A50: Касым въезжает в уровень 2 верхом на Орлике (префаб A45, startMounted)
         // и привязывает его к дереву у мазара (HorseTie на дереве, цель OBJ_L2_TieOrlik — первой в списке).
+        // A48: мазар виден только в конце пути. Зона Mazar_Reveal (x = 50): камера 2 с показывает мазар,
+        // Касым «Переждём там» → цель «Увидеть мазар». Trigger_MazarVisible переезжает к самому мазару
+        // и даёт новую последнюю цель «Дойти до мазара» — после неё уровень 2.
+        private const float MazarRevealX = 50f;
+
+        // Компонент есть — вернуть его, нет — добавить. (Оператор ?? с компонентами Unity не работает.)
+        private static T Need<T>(GameObject go) where T : Component
+        {
+            T found = go.GetComponent<T>();
+            return found != null ? found : go.AddComponent<T>();
+        }
+
+        private static void AddMazarReveal()
+        {
+            GameObject mazar = GameObject.Find("Mazar_Far");
+            GameObject reach = GameObject.Find("Trigger_MazarVisible");
+            var objectives = Object.FindAnyObjectByType<ObjectiveManager>();
+            var follow = GameObject.Find("CM_Follow");
+            if (mazar == null || reach == null || objectives == null || follow == null)
+            {
+                Debug.LogWarning("LevelArtBuilder: для A48 нет Mazar_Far, Trigger_MazarVisible, ObjectiveManager или CM_Follow");
+                return;
+            }
+            Scene scene = mazar.scene;
+            Vector3 mazarPos = mazar.transform.position;
+
+            // Силуэт: тёмная копия картинки мазара поверх тумана (туман — порядок 50).
+            Transform art = mazar.transform.Find("_Art");
+            Transform sil = mazar.transform.Find("_Silhouette");
+            if (sil == null)
+            {
+                sil = new GameObject("_Silhouette").transform;
+                sil.SetParent(mazar.transform, false);
+            }
+            var silRenderer = Need<SpriteRenderer>(sil.gameObject);
+            if (art != null)
+            {
+                sil.localPosition = art.localPosition;
+                sil.localScale = art.localScale;
+                silRenderer.sprite = art.GetComponent<SpriteRenderer>().sprite;
+            }
+            silRenderer.sortingOrder = 51;
+            silRenderer.color = new Color(0.2f, 0.22f, 0.3f, 0f);
+
+            // Камера на мазар: включается скриптом, CinemachineBrain сам плавно переводит кадр.
+            GameObject camObject = GameObject.Find("CM_Mazar");
+            if (camObject == null)
+            {
+                camObject = new GameObject("CM_Mazar");
+                SceneManager.MoveGameObjectToScene(camObject, scene);
+            }
+            camObject.transform.position = new Vector3(mazarPos.x, mazarPos.y, -10f);
+            var cam = Need<CinemachineCamera>(camObject);
+            cam.Lens = follow.GetComponent<CinemachineCamera>().Lens;
+            cam.Priority.Value = 10;
+            if (camObject.GetComponent<CinemachinePixelPerfect>() == null)
+            {
+                camObject.AddComponent<CinemachinePixelPerfect>();
+            }
+
+            // Диалог «Переждём там».
+            const string dialoguePath = "Assets/_Project/Data/Dialogue/DLG_L1_Mazar.asset";
+            var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(dialoguePath);
+            if (dialogue == null)
+            {
+                dialogue = ScriptableObject.CreateInstance<DialogueData>();
+                AssetDatabase.CreateAsset(dialogue, dialoguePath);
+            }
+            var dso = new SerializedObject(dialogue);
+            dso.FindProperty("id").stringValue = "DLG_L1_Mazar";
+            SerializedProperty lines = dso.FindProperty("lines");
+            lines.arraySize = 1;
+            lines.GetArrayElementAtIndex(0).FindPropertyRelative("speaker").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<DialogueSpeaker>("Assets/_Project/Data/Dialogue/Speakers/CH_Kasym.asset");
+            lines.GetArrayElementAtIndex(0).FindPropertyRelative("textKey").stringValue = "LOC_Dlg_L1_Mazar";
+            dso.FindProperty("choiceKeys").arraySize = 0;
+            dso.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(dialogue);
+            AssetDatabase.SaveAssets();
+
+            // Зона, где мазар показывают.
+            GameObject zone = GameObject.Find("Mazar_Reveal");
+            if (zone == null)
+            {
+                zone = new GameObject("Mazar_Reveal");
+                SceneManager.MoveGameObjectToScene(zone, scene);
+            }
+            zone.transform.position = new Vector3(MazarRevealX, 0f, 0f);
+            var box = Need<BoxCollider2D>(zone);
+            box.isTrigger = true;
+            box.size = new Vector2(4f, 40f);
+            var reveal = Need<MazarReveal>(zone);
+            var so = new SerializedObject(reveal);
+            so.FindProperty("objectives").objectReferenceValue = objectives;
+            so.FindProperty("objectiveId").stringValue = "OBJ_L1_SeeMazar";
+            so.FindProperty("mazarCamera").objectReferenceValue = cam;
+            so.FindProperty("line").objectReferenceValue = dialogue;
+            so.FindProperty("silhouette").objectReferenceValue = silRenderer;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            // Старая зона «мазар виден» становится «дошёл до мазара»: прямоугольник вокруг мазара.
+            reach.transform.position = mazarPos + new Vector3(0f, 1f, 0f);
+            var reachBox = reach.GetComponent<BoxCollider2D>();
+            reachBox.size = new Vector2(10f, 9f);
+            so = new SerializedObject(reach.GetComponent<ObjectiveTrigger>());
+            so.FindProperty("objectiveId").stringValue = "OBJ_L1_ReachMazar";
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            so = new SerializedObject(objectives);
+            SerializedProperty list = so.FindProperty("objectives");
+            bool has = false;
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                has |= list.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == "OBJ_L1_ReachMazar";
+            }
+            if (!has)
+            {
+                int last = list.arraySize;
+                list.InsertArrayElementAtIndex(last);
+                SerializedProperty o = list.GetArrayElementAtIndex(last);
+                o.FindPropertyRelative("id").stringValue = "OBJ_L1_ReachMazar";
+                o.FindPropertyRelative("textKey").stringValue = "LOC_Obj_L1_ReachMazar";
+                o.FindPropertyRelative("source").enumValueIndex = (int)ObjectiveSource.Manual;
+                o.FindPropertyRelative("itemId").stringValue = "";
+                o.FindPropertyRelative("required").intValue = 1;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
         private static void AddTieOrlik(Transform tree)
         {
             GameObject placeholder = GameObject.Find("Orlik_Placeholder"); // старая картинка Орлика у дальнего дерева
