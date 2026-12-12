@@ -258,24 +258,37 @@ namespace Shal
 
         private static void BuildL1()
         {
+            WidenL1();
             Transform map = Begin(out Tilemap ground);
-            // Земля: аул слева, тропа от ворот к камню, осень → снег после x = 12.
-            Paint(ground, -74, 74, -36, 36, (x, y) =>
+            // A47: аул слева → открытая степь → пастбище у камня (x = 28) → оттепель → снег.
+            // Земля портится постепенно: от x = 4 в осенней траве всё больше пятен снега,
+            // за камнем — 6 колонок оттепели, дальше сплошной снег.
+            Paint(ground, -74, 94, -36, 36, (x, y) =>
             {
                 float h = Hash(x, y);
                 if (x >= -50 && x < -30 && y >= -12 && y < 12)
                 {
                     return T("TS_Aul_0");
                 }
-                if (x >= -30 && x <= 8 && Mathf.Abs(y + 0.5f - 1.5f * Mathf.Sin(x * 0.25f)) < 1f)
+                if (x >= -30 && x <= L1StoneX && Mathf.Abs(y + 0.5f - 1.5f * Mathf.Sin(x * 0.25f)) < 1f)
                 {
                     return T("TS_Steppe_Autumn_4");
                 }
                 // Плавный переход: 6 колонок TS_Steppe_Thaw (снега всё больше слева направо,
                 // градиент внутри тайла по пикселям — ступенек нет). 2 варианта, чтобы не повторялось.
-                int band = x - 12;
+                int band = x - (L1StoneX + 4);
                 if (band >= 6) return Snow(h, x, y);
                 if (band >= 0) return T("TS_Steppe_Thaw_" + (band + (h < 0.5f ? 0 : 6)));
+                // До оттепели — островки первого снега: шум Перлина даёт пятна, а не отдельные клетки.
+                // Ближе к камню порог ниже — островков больше и они крупнее. Край островка — трава из-под снега.
+                float start = Mathf.InverseLerp(0f, L1StoneX + 4f, x);
+                if (start > 0f)
+                {
+                    float noise = Mathf.PerlinNoise(x * 0.17f + 31.7f, y * 0.17f + 12.3f);
+                    float threshold = Mathf.Lerp(0.82f, 0.5f, start);
+                    if (noise > threshold + 0.07f) return Snow(h, x, y);
+                    if (noise > threshold) return T("TS_Steppe_Snow_3");
+                }
                 return Autumn(h, x, y);
             });
 
@@ -297,15 +310,16 @@ namespace Shal
 
             var avoid = new List<Rect>
             {
-                new Rect(-51, -13, 22, 26),  // аул
-                new Rect(-31, -3, 40, 6),    // тропа
-                new Rect(4, -3, 8, 6),       // камень
-                new Rect(40, -4, 10, 8),     // мазар
+                new Rect(-51, -13, 22, 26),          // аул
+                new Rect(-31, -3, 60, 6),            // тропа до камня
+                new Rect(L1StoneX - 7, -6, 14, 12),  // пастбище у камня — открытое место для отары
+                new Rect(60, -4, 10, 8),             // мазар
             };
-            Scatter(map, "PROP_Bush", 30, new Rect(-49, -19, 60, 38), avoid, 101);
-            Scatter(map, "PROP_Tree", 6, new Rect(-49, -19, 60, 38), avoid, 102);
-            Scatter(map, "PROP_Tree", 10, new Rect(20, -19, 29, 38), avoid, 103);
+            Scatter(map, "PROP_Bush", 40, new Rect(-49, -19, 80, 38), avoid, 101);
+            Scatter(map, "PROP_Tree", 8, new Rect(-49, -19, 80, 38), avoid, 102);
+            Scatter(map, "PROP_Tree", 10, new Rect(40, -19, 29, 38), avoid, 103);
             AddSnowFall(map);
+            AddWeatherGradient(map);
             DressCreatures();
             AnimateTrees();
             AddSnowTrail();
@@ -363,6 +377,53 @@ namespace Shal
             // День гаснет: DuskLight ведёт свет от dayIntensity к nightIntensity за 120 с.
             AddMood(map, 0.8f, new Color(0.88f, 0.88f, 0.96f));
             SetDusk(0.8f, 0.2f, new Color(0.45f, 0.52f, 0.8f));
+        }
+
+        // A47: камень (пастбище) уровня 1 после расширения степи.
+        private const int L1StoneX = 28;
+        private const float L1Widen = 20f; // на столько степь между аулом и камнем стала длиннее
+
+        // A47: степь между аулом и камнем длиннее на 20 юнитов. Всё, что за аулом (камень, сугроб,
+        // зоны, туман, катсцена CS_03, мазар), сдвигается вправо; восточная граница — тоже.
+        // Сдвиг делается один раз: признак — камень ещё стоит в старом месте (x = 8).
+        private static void WidenL1()
+        {
+            GameObject stone = GameObject.Find("Stone_Landmark");
+            if (stone == null || stone.transform.position.x > L1StoneX - 1)
+            {
+                return;
+            }
+            foreach (string name in new[] { "Stone_Landmark", "Snowdrift_Barrier", "Mazar_Far", "Zone_Stone", "Zone_Fog",
+                         "Trigger_MazarVisible", "CS_03_Weather", "Border_E" })
+            {
+                GameObject go = GameObject.Find(name);
+                if (go != null)
+                {
+                    go.transform.position += new Vector3(L1Widen, 0f, 0f);
+                }
+            }
+            // Северная и южная границы — длинные полосы по центру карты: удлиняем вправо.
+            foreach (string name in new[] { "Border_N", "Border_S" })
+            {
+                GameObject go = GameObject.Find(name);
+                if (go != null)
+                {
+                    go.transform.position += new Vector3(L1Widen / 2f, 0f, 0f);
+                    go.transform.localScale += new Vector3(L1Widen, 0f, 0f);
+                }
+            }
+        }
+
+        // A47: погода портится постепенно от ворот аула (x = −28) до полосы тумана (Zone_Fog).
+        private static void AddWeatherGradient(Transform root)
+        {
+            var go = new GameObject("WeatherGradient", typeof(WeatherGradient));
+            go.transform.SetParent(root, false);
+            GameObject fogZone = GameObject.Find("Zone_Fog");
+            var so = new SerializedObject(go.GetComponent<WeatherGradient>());
+            so.FindProperty("fromX").floatValue = -28f;
+            so.FindProperty("toX").floatValue = fogZone != null ? fogZone.transform.position.x : 38f;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // Где стоит дерево для Орлика (A50). Камера CS_05 смотрит сюда же (LevelCutscenesBuilder).

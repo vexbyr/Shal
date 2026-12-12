@@ -101,6 +101,31 @@ namespace Shal
             }
         }
 
+        // A47: снег усиливается постепенно (WeatherGradient). 0 — снега нет, 1 — как в тумане/ветре.
+        public void SetAmount(float amount)
+        {
+            if (amount <= 0.02f)
+            {
+                if (snow.isPlaying)
+                {
+                    snow.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                }
+                return;
+            }
+            Apply(new SnowSettings
+            {
+                perSecond = wind.perSecond * amount,
+                wind = wind.wind * Mathf.Lerp(0.3f, 1f, amount),
+                fall = wind.fall,
+                gusts = wind.gusts * amount,
+                stretch = 0f
+            });
+            if (!snow.isPlaying)
+            {
+                snow.Play();
+            }
+        }
+
         private void Apply(SnowSettings settings)
         {
             current = settings;
