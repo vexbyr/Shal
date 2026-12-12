@@ -18,7 +18,7 @@
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
 **Сейчас:** —
-**Меняю файлы/системы:** —
+**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (ревью PR #46 роли 4): в PlayerController рядом с animator.SetFloat("Speed", …) добавить animator.SetBool("Slow", speedMode != SpeedMode.Walk) — иначе медленная походка WalkSlow включается от слабого наклона стика. Параметр Slow в AC_Kasym добавит роль 4 (KasymAnimatorSetup)
@@ -66,8 +66,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** B10 спрайт CH_Hunter (камуфляж); дальше B6 пролог; A4 FPS — после сборки A2
-**Меняю файлы/системы:** —
+**Сейчас:** A32 уровень 3 проходим (волки и головня); B10 охотник ждёт файл от капитана; A4 FPS — после сборки A2
+**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [x] от роли 3 (A30, с твоего разрешения 11 дек): меняю в SheepAgent.cs следование — овца догоняет Касыма ×1,4, Wander 2–4 с и сама возвращается (потеряться — только в тумане). Ветка feature/role3-levels, посмотри PR → посмотрел (72b483d, уже в main через PR #50): догоняет до ×1,4 при отставании, через 2–4 с Wander сама в Follow; счёт потерянных в FlockController по расстоянию не сломан; замечаний нет
@@ -102,7 +102,7 @@
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
 **Сейчас:** — (A30, A31 в ветке feature/role3-levels, ждут PR и ревью)
-**Меняю файлы/системы:** —
+**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
 **Занял общие файлы:** —
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
@@ -146,7 +146,7 @@
 ## Роль 4 — Sound + UI + languages · Zhogibek Dariya
 
 **Сейчас:** — (A15, B8, B9, B11 слиты; B6 ждёт спрайт охотника B10)
-**Меняю файлы/системы:** —
+**Меняю файлы/системы:** Scripts/Animals/WolfAI.cs, Scripts/Combat/CombatSystem.cs (A32)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A31, с твоего разрешения 11 дек): заменяю SFX_Wolf_Howl/Growl/Bite/Yelp синтезированными звуками (mp3 → wav, GUID те же — AudioLibrary не трогаю). Ветка feature/role3-levels, послушай в PR
