@@ -107,7 +107,7 @@
 
 **Сейчас:** A45 Орлик верхом, A47 L1 шире + погода постепенно, A50 привязать Орлика у мазара, A52 CS_05 Касым засыпает, A33 факел в руке — одной веткой feature/role3-levels (A35–A34 слиты, PR #53)
 **Меняю файлы/системы:** Scripts/Player (верховая езда), Art/Characters (Касым на коне), Prefabs/Animals/AN_Horse_Orlik, SCN_L1_Aul, SCN_L2_Mazar, Scripts/Levels (WeatherZone, FogOverlay, SnowFall, LevelMood, KasymTorch), Prefabs/Cutscenes/CS_05 (только метод CS_05 в LevelCutscenesBuilder), LevelArtBuilder, gen_art.py
-**Занял общие файлы:** —
+**Занял общие файлы:** Data/Balance/BalanceConfig.cs (A45: одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
 - [x] от роли 2 (A22, после слияния): включена сортировка по высоте. Высокие постройки (мазар, дома, деревья — опора в центре картинки) сортируются по центру: если Касым встанет вплотную за стеной, он может нарисоваться поверх крыши. Поправить: у этих спрайтов Pivot = Bottom (в Sprite Editor) и у SpriteRenderer Sprite Sort Point = Pivot (и поднять объект в сцене на полвысоты). Проверь уровни на вид; персонажей и постройки держи на sortingOrder 0 → сделал капитан (A23): деревьям L1–L3 поставил Sprite Sort Point = Pivot; дома и мазар не требуют правки
