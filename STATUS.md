@@ -70,7 +70,7 @@
 
 **Сейчас:** A38, A39, A46, A56, A57 — одним PR (решение Данияла 12 дек); (A4 FPS — после сборки A2
 **Меняю файлы/системы:** Scripts/NPC, Data/Dialogue, Localization.csv (A38, A39), Data/Items/ITEM_Baursak, Art/Items (A39), Prefabs/Cutscenes/CS_01, CS_02, CS_03, CS_07, CS_10 + Timelines (A56, A57); docs/GDD.md — займу отдельно на время A46
-**Занял общие файлы:** docs/GDD.md (A46), Scripts/Core/GameEvents.cs (A39: событие HealPlayer)
+**Занял общие файлы:** Scripts/Core/GameEvents.cs (A39: событие HealPlayer) — освобожу после проверки; docs/GDD.md свободен (A46 сделан в ветке)
 **Входящие запросы:**
 - [x] от роли 3 (A30, с твоего разрешения 11 дек): меняю в SheepAgent.cs следование — овца догоняет Касыма ×1,4, Wander 2–4 с и сама возвращается (потеряться — только в тумане). Ветка feature/role3-levels, посмотри PR → посмотрел (72b483d, уже в main через PR #50): догоняет до ×1,4 при отставании, через 2–4 с Wander сама в Follow; счёт потерянных в FlockController по расстоянию не сломан; замечаний нет
 - [x] от роли 3 (A29, с твоего разрешения 11 дек): меняю в WolfAI.cs только рывок — волк доворачивает к цели во время Lunge, чтобы укус был точным. Ветка feature/role3-levels; посмотри PR, это твоя система на защите → код в ветке посмотрел (cf52bd8): меняется только рывок, по овце 360°/с, по Касыму 110°/с — от рывка по-прежнему можно уйти уклоном; замечаний нет, PR можно сливать
@@ -105,9 +105,9 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** — (A35, A43, A49, A40, A34 ждут ревью PR из feature/role3-levels)
-**Меняю файлы/системы:** — (до слияния PR не трогайте SCN_L1_Aul, SCN_L2_Mazar и Prefabs/UI — иначе конфликт)
-**Занял общие файлы:** —
+**Сейчас:** A45 Орлик верхом, A47 L1 шире + погода постепенно, A50 привязать Орлика у мазара, A52 CS_05 Касым засыпает, A33 факел в руке — одной веткой feature/role3-levels (A35–A34 слиты, PR #53)
+**Меняю файлы/системы:** Scripts/Player (верховая езда), Art/Characters (Касым на коне), Prefabs/Animals/AN_Horse_Orlik, SCN_L1_Aul, SCN_L2_Mazar, Scripts/Levels (WeatherZone, FogOverlay, SnowFall, LevelMood, KasymTorch), Prefabs/Cutscenes/CS_05 (только метод CS_05 в LevelCutscenesBuilder), LevelArtBuilder, gen_art.py
+**Занял общие файлы:** Data/Balance/BalanceConfig.cs (A45: одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
 - [x] от роли 2 (A22, после слияния): включена сортировка по высоте. Высокие постройки (мазар, дома, деревья — опора в центре картинки) сортируются по центру: если Касым встанет вплотную за стеной, он может нарисоваться поверх крыши. Поправить: у этих спрайтов Pivot = Bottom (в Sprite Editor) и у SpriteRenderer Sprite Sort Point = Pivot (и поднять объект в сцене на полвысоты). Проверь уровни на вид; персонажей и постройки держи на sortingOrder 0 → сделал капитан (A23): деревьям L1–L3 поставил Sprite Sort Point = Pivot; дома и мазар не требуют правки
