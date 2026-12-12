@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40cbe0ca564d9b6408b7f5bf234f8bba, type: 3}
+  m_Name: CH_Neighbor
+  m_EditorClassIdentifier: Assembly-CSharp::Shal.DialogueSpeaker
+  id: CH_Neighbor
+  nameKey: LOC_Name_Neighbor
+  portrait: {fileID: 21300000, guid: 61511a0d29d7fd544926548d0fd94a84, type: 3}
+  beepId: 
