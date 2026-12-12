@@ -40,6 +40,9 @@ LOC_Act_Fire,От жағу,Разжечь огонь,Light fire
 LOC_Act_Forgive,Кешіру,Простить,Forgive
 LOC_Act_Talk,Сөйлесу,Поговорить,Talk
 LOC_Act_Call,Шақыру,Позвать,Call
+LOC_Act_Ride,Атқа міну,Сесть на коня,Ride
+LOC_Act_Tie,Байлау,Привязать,Tie
+LOC_CS05_Asleep,Қасым ұйықтап кетті…,Касым уснул…,Kasym fell asleep…
 LOC_Item_Brand,Алау,Головня,Torch
 LOC_Item_Brush,Қылқалам,Кисть,Brush
 LOC_Item_Flint,Шақпақ тас,Кремень,Flint
@@ -51,6 +54,7 @@ LOC_Obj_L1_Mark,Барлық қойды белгіле,Пометить всех
 LOC_Obj_L1_OutGate,Қақпадан шық,Выйти за ворота,Go through the gate
 LOC_Obj_L1_Stone,Отарды жайылымға айда,Выгони отару на пастбище,Drive the flock to the pasture
 LOC_Obj_L1_SeeMazar,Мазарды көр,Увидеть мазар,See the mazar
+LOC_Obj_L2_TieOrlik,Орлықты ағашқа байла,Привязать Орлика к дереву,Tie Orlik to the tree
 LOC_Obj_L2_Forgive,Қабір басында кешір,Простить у надгробия,Forgive at the tombstone
 LOC_Obj_L2_SheepInside,Қойды мазарға кіргіз,Завести овец в мазар,Bring the sheep inside
 LOC_Obj_L2_Sticks,Таяқ жина,Собрать палки,Gather sticks
