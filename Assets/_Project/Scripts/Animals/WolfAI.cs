@@ -18,8 +18,9 @@ namespace Shal
         // Насколько дальше точки цели волк может пролететь в рывке.
         private const float LungeOvershoot = 1f;
         // A29: наведение в рывке — на сколько градусов в секунду волк доворачивает к цели.
-        // По овце — почти без промаха. По Касыму слабее: от рывка можно уйти уклоном в сторону.
-        private const float SheepTurnSpeed = 360f;
+        // По овце слабое: если её вовремя довели до отары, она успевает уйти.
+        // По Касыму ещё слабее: от рывка можно уйти уклоном в сторону.
+        private const float SheepTurnSpeed = 90f;
         private const float PlayerTurnSpeed = 110f;
         // С наведением путь длиннее прямой: запас дистанции рывка.
         private const float LungeRangeFactor = 1.4f;
