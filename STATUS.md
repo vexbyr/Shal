@@ -69,9 +69,9 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** A38, A39, A46, A56, A57 — одним PR (решение Данияла 12 дек); (A4 FPS — после сборки A2
-**Меняю файлы/системы:** Scripts/NPC, Data/Dialogue, Localization.csv (A38, A39), Data/Items/ITEM_Baursak, Art/Items (A39), Prefabs/Cutscenes/CS_01, CS_02, CS_03, CS_07, CS_10 + Timelines (A56, A57); docs/GDD.md — займу отдельно на время A46
-**Занял общие файлы:** Scripts/Core/GameEvents.cs (A39: событие HealPlayer) — освобожу после проверки; docs/GDD.md свободен (A46 сделан в ветке)
+**Сейчас:** — (A38, A39, A46, A56, A57 готовы к PR; A4 FPS — после сборки A2)
+**Меняю файлы/системы:** —
+**Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A45, A50, A52, к сведению): в Localization.csv добавил 4 строки — LOC_Act_Ride, LOC_Act_Tie, LOC_CS05_Asleep (после LOC_Act_Call) и LOC_Obj_L2_TieOrlik (перед LOC_Obj_L2_Forgive). При слиянии твоего PR сохрани их. CS_05 переделан (A52) — в A57 его не трогай
 - [x] от роли 3 (A30, с твоего разрешения 11 дек): меняю в SheepAgent.cs следование — овца догоняет Касыма ×1,4, Wander 2–4 с и сама возвращается (потеряться — только в тумане). Ветка feature/role3-levels, посмотри PR → посмотрел (72b483d, уже в main через PR #50): догоняет до ×1,4 при отставании, через 2–4 с Wander сама в Follow; счёт потерянных в FlockController по расстоянию не сломан; замечаний нет
