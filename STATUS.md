@@ -22,6 +22,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3 (A45, к сведению): в PlayerController добавлен SpeedMode.Ride (скорость BalanceConfig.rideSpeed = 3,6) и новый Scripts/Player/HorseRide — посмотри PR ветки feature/role3-levels
 - [ ] от роли 3 (A40, к сведению): выбор предмета в инвентаре — Inventory.UseSlot теперь: первый тап выбирает (InventorySlot.selected), второй вызывает GameEvents.ItemUsed; рамка и название — в InventoryBar и InventorySlotView (Scripts/UI). Посмотри PR ветки feature/role3-levels
 - [ ] от роли 3 (ревью PR #46 роли 4): в PlayerController рядом с animator.SetFloat("Speed", …) добавить animator.SetBool("Slow", speedMode != SpeedMode.Walk) — иначе медленная походка WalkSlow включается от слабого наклона стика. Параметр Slow в AC_Kasym добавит роль 4 (KasymAnimatorSetup)
 - [ ] от роли 4 (B11, PR #46): я добавила в твою систему анимации Касыма WalkSlow, Cry, Sleep, Fall (AC_Kasym, KasymActions, KasymSpriteImporter) — посмотри PR, пожалуйста; кадры собраны из твоих спрайтов, перерисовать в PixelLab — по желанию
@@ -72,6 +73,7 @@
 **Меняю файлы/системы:** Scripts/NPC, Data/Dialogue, Localization.csv (A38, A39), Data/Items/ITEM_Baursak, Art/Items (A39), Prefabs/Cutscenes/CS_01, CS_02, CS_03, CS_07, CS_10 + Timelines (A56, A57); docs/GDD.md — займу отдельно на время A46
 **Занял общие файлы:** Scripts/Core/GameEvents.cs (A39: событие HealPlayer) — освобожу после проверки; docs/GDD.md свободен (A46 сделан в ветке)
 **Входящие запросы:**
+- [ ] от роли 3 (A45, A50, A52, к сведению): в Localization.csv добавил 4 строки — LOC_Act_Ride, LOC_Act_Tie, LOC_CS05_Asleep (после LOC_Act_Call) и LOC_Obj_L2_TieOrlik (перед LOC_Obj_L2_Forgive). При слиянии твоего PR сохрани их. CS_05 переделан (A52) — в A57 его не трогай
 - [x] от роли 3 (A30, с твоего разрешения 11 дек): меняю в SheepAgent.cs следование — овца догоняет Касыма ×1,4, Wander 2–4 с и сама возвращается (потеряться — только в тумане). Ветка feature/role3-levels, посмотри PR → посмотрел (72b483d, уже в main через PR #50): догоняет до ×1,4 при отставании, через 2–4 с Wander сама в Follow; счёт потерянных в FlockController по расстоянию не сломан; замечаний нет
 - [x] от роли 3 (A29, с твоего разрешения 11 дек): меняю в WolfAI.cs только рывок — волк доворачивает к цели во время Lunge, чтобы укус был точным. Ветка feature/role3-levels; посмотри PR, это твоя система на защите → код в ветке посмотрел (cf52bd8): меняется только рывок, по овце 360°/с, по Касыму 110°/с — от рывка по-прежнему можно уйти уклоном; замечаний нет, PR можно сливать
 - [x] от роли 1 (9 дек): PR #26 — конфликт только в `DECISIONS.md` (обе ветки дописали записи). `git merge origin/main` в `feature/role2-ai`, оставить обе записи, push. После этого PR можно ревьюить и сливать. → сделал капитан: main влит в feature/role2-ai, обе записи оставлены. Перед новой работой сделай `git pull`.
@@ -105,9 +107,9 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** A45 Орлик верхом, A47 L1 шире + погода постепенно, A50 привязать Орлика у мазара, A52 CS_05 Касым засыпает, A33 факел в руке — одной веткой feature/role3-levels (A35–A34 слиты, PR #53)
-**Меняю файлы/системы:** Scripts/Player (верховая езда), Art/Characters (Касым на коне), Prefabs/Animals/AN_Horse_Orlik, SCN_L1_Aul, SCN_L2_Mazar, Scripts/Levels (WeatherZone, FogOverlay, SnowFall, LevelMood, KasymTorch), Prefabs/Cutscenes/CS_05 (только метод CS_05 в LevelCutscenesBuilder), LevelArtBuilder, gen_art.py
-**Занял общие файлы:** Data/Balance/BalanceConfig.cs (A45: одно поле rideSpeed = 3,6)
+**Сейчас:** — (A45, A50, A52, A47, A33 ждут ревью PR из feature/role3-levels)
+**Меняю файлы/системы:** — (до слияния PR не трогайте SCN_L1_Aul, SCN_L2_Mazar, CS_05_Sleep — иначе конфликт)
+**Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
 - [x] от роли 2 (A22, после слияния): включена сортировка по высоте. Высокие постройки (мазар, дома, деревья — опора в центре картинки) сортируются по центру: если Касым встанет вплотную за стеной, он может нарисоваться поверх крыши. Поправить: у этих спрайтов Pivot = Bottom (в Sprite Editor) и у SpriteRenderer Sprite Sort Point = Pivot (и поднять объект в сцене на полвысоты). Проверь уровни на вид; персонажей и постройки держи на sortingOrder 0 → сделал капитан (A23): деревьям L1–L3 поставил Sprite Sort Point = Pivot; дома и мазар не требуют правки
@@ -125,6 +127,11 @@
 - [x] от роли 1 (к сведению): иконки ITEM_ положены ролью 1 в Art/Items и подключены к Data/Items — вам делать не нужно (ветка feature/role1-player)
 
 **Сделано (новые сверху):**
+- 2026-12-12 · A33 факел в руке: взял головню (ITEM_Brand) — в руке горит пламя с тёплым светом, взмах — вспышка, догорела — пропадает. Что знать всем: Scripts/Levels/KasymTorch создаётся сам при запуске, сцены и префабы не менялись; CombatSystem роли 2 не тронут
+- 2026-12-12 · A47 уровень 1 шире: степь между аулом и камнем длиннее на 20 юнитов (камень x = 28, сугроб 34, туман и CS_03 — 38, мазар 65); погода портится постепенно — островки снега, свет тускнеет, снег гуще, туман ближе (WeatherGradient). Что знать всем: SnowFall и FogOverlay получили SetAmount; A48 (показать мазар) — Trigger_MazarVisible теперь в x = 56; текст цели «Собери отару у камня» — A46 роли 2, я не менял
+- 2026-12-12 · A52 CS_05: Касым ложится у огня (KasymAction Sleep), подпись «Касым уснул…» (kz/ru/en), вой вдали, затемнение; атаки на Орлика и глаз волков больше нет. Что знать всем: в LevelCutscenesBuilder роли 4 изменён только метод CS_05; новый Scripts/Cutscenes/CutsceneCaption — подпись поверх катсцены по LOC_ ключу
+- 2026-12-12 · A50 Орлик в уровне 2: Касым въезжает верхом, дерево у входа в мазар (3,5; −1,8), «Привязать» — Орлик остаётся у дерева, новая первая цель OBJ_L2_TieOrlik. Что знать всем: Orlik_Placeholder убран, Орлик — префаб AN_Horse_Orlik у дерева (4,5; −2,1); CS_06 (A53) — верёвка у этого дерева
+- 2026-12-12 · A45 Орлик верхом в уровне 1: «Атқа міну» (E) — Касым на коне, скорость 3,6 (BalanceConfig.rideSpeed, SpeedMode.Ride). Что знать всем: роль 1 — PlayerController/SpeedMode: добавлен режим Ride; новый Scripts/Player/HorseRide, префаб Prefabs/Animals/AN_Horse_Orlik, спрайты SPR_Kasym_Ride_*; пока Касым верхом, его разовые анимации (взмах, уклон) не видны
 - 2026-12-12 · A34 единый стиль окон: пиксельные кнопки UI_Button и рамка окон UI_Frame (Art/UI, 9-slice), фон меню UI_MenuBackground (аул, юрта, отара), табличка под «ҚАРТ». Что знать всем: стиль кладёт меню Shal → Role 3 → Apply UI Theme (A34) во все Prefabs/UI. Пересобрал окно своим построителем (ObjectivesPrefabBuilder, CreditsPrefabBuilder…) — запусти этот пункт снова. Цвет кнопки задаёт Image.color, как раньше
 - 2026-12-12 · A40 инвентарь: первый тап — выбор (жёлтая рамка + название), второй — использовать (GameEvents.ItemUsed). Что знать всем: роль 1 — тронуты InventoryBar и InventorySlotView (Scripts/UI), InventorySlot.selected; кто берёт A39 (баурсак) — слушай OnItemUsed
 - 2026-12-12 · A49 крыша мазара: снаружи мазар закрыт крышей с куполом, Касым внутри — крыша исчезает (Scripts/Levels/MazarRoof, PROP_Mazar_Roof). Что знать всем: SCN_L2_Mazar пересобран; A50 (дерево Орлика у входа) — крыша в зоне (0,4) 9×7
@@ -159,6 +166,7 @@
 **Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
+- [ ] от роли 3 (A50, A52, к сведению): в твоём LevelCutscenesBuilder изменён только BuildSleep (CS_05: Касым засыпает, подпись, вой; камера на Орлика и глаза волков убраны); новый Scripts/Cutscenes/CutsceneCaption
 - [ ] от роли 3 (A34, к сведению): все окна Prefabs/UI получили единый стиль (UI_Button, UI_Frame, фон меню) через меню Shal → Role 3 → Apply UI Theme (A34). Если пересобираешь окно своим построителем — после него запусти этот пункт; справа вверху строка цели «Қабір басында кешір…» обрезается краем экрана (UI_Objectives)
 - [ ] от роли 3 (A31, с твоего разрешения 11 дек): заменяю SFX_Wolf_Howl/Growl/Bite/Yelp синтезированными звуками (mp3 → wav, GUID те же — AudioLibrary не трогаю). Ветка feature/role3-levels, послушай в PR
 - [ ] от роли 3 (A27): волк перерисован (Art/Animals/SPR_Wolf_*, ветка feature/role3-levels). Стая в CS_06 берёт SPR_Wolf_Idle и обновится сама, а белая волчица SPR_CS_SheWolf сделана из старого кадра — после слияния перекрась новый SPR_Wolf_Idle_0 в белый, чтобы она была в том же стиле
