@@ -68,7 +68,7 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** A38, A39, A46, A56, A57 — одним PR (решение Данияла 12 дек); (A4 FPS A4 FPS — после сборки A2
+**Сейчас:** A38, A39, A46, A56, A57 — одним PR (решение Данияла 12 дек); (A4 FPS — после сборки A2
 **Меняю файлы/системы:** Scripts/NPC, Data/Dialogue, Localization.csv (A38, A39), Data/Items/ITEM_Baursak, Art/Items (A39), Prefabs/Cutscenes/CS_01, CS_02, CS_03, CS_07, CS_10 + Timelines (A56, A57); docs/GDD.md — займу отдельно на время A46
 **Занял общие файлы:** —
 **Входящие запросы:**
