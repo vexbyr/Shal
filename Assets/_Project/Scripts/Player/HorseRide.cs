@@ -7,7 +7,7 @@ namespace Shal
     // Как это устроено:
     //  - сам Касым (его спрайт) прячется, а Орлик каждый кадр встаёт на место Касыма
     //    и показывает картинку «Касым на коне»: стоит — кадры rideIdle, едет — rideWalk;
-    //  - смотрит туда же, куда Касым (flipX берём у спрайта Касыма);
+    //  - смотрит туда, куда едет по горизонтали; вверх-вниз — в последнюю сторону (A61);
     //  - слезть самому нельзя: весь уровень 1 Касым едет верхом;
     //  - в уровне 2 (A50) Касым въезжает верхом (startMounted) и привязывает Орлика к дереву
     //    у мазара — это делает HorseTie, вызывая Dismount().
@@ -28,6 +28,7 @@ namespace Shal
         private Sprite standingSprite;
         private Vector3 standingArtPosition;
         private bool standingFlip;
+        private bool facingLeft; // A61: последняя сторона, куда конь ехал по горизонтали
         private float frameTimer;
         private int frame;
 
@@ -92,6 +93,7 @@ namespace Shal
 
             rider.SetSpeedMode(SpeedMode.Ride);
             riderSprite.enabled = false; // вместо Касыма рисуем «Касыма на коне»
+            facingLeft = riderSprite.flipX; // сел — смотрим туда же, куда смотрел Касым
 
             // Кадры «на коне» с опорой внизу — картинку ставим ровно на точку объекта.
             horseSprite.transform.localPosition = Vector3.zero;
@@ -140,7 +142,15 @@ namespace Shal
                 frame++;
             }
             horseSprite.sprite = frames[frame % frames.Length];
-            horseSprite.flipX = riderSprite.flipX;
+            // A61: раньше брали flipX у Касыма, но при «влево + вверх» Касым смотрит вверх,
+            // его зеркало сбрасывается — и конь ехал влево мордой вправо. Теперь смотрим,
+            // куда конь реально едет по горизонтали; строго вверх-вниз — прежняя сторона.
+            float vx = riderBody != null ? riderBody.linearVelocity.x : 0f;
+            if (Mathf.Abs(vx) > 0.05f)
+            {
+                facingLeft = vx < 0f;
+            }
+            horseSprite.flipX = facingLeft;
         }
     }
 }
