@@ -116,7 +116,7 @@
 | A61 | Баг (нашёл Даниял 13 дек): верхом на Орлике при «влево + вверх/вниз» конь едет влево, а смотрит вправо (брал зеркало у спрайта Касыма, а тот при диагонали смотрит вверх/вниз). Конь смотрит туда, куда едет по горизонтали | — | Scripts/Player/HorseRide.cs (A45 роли 3 — маленькая правка) | готово (PR #58) |
 | A62 | Кнопка «Пропустить», окно диалога и HUD не уезжают за край экрана: SafeAreaFitter обрезает безопасную зону по границам экрана (редактор на 2160×1080 давал зону 2566×960 — кнопка пропуска катсцены пропадала) | — | Scripts/Player/SafeAreaFitter.cs | готово (PR #59) |
 | A63 | L3: когда волки выходят из засады (WolfAmbush), Касым говорит «Волки! Головню из костра!» — подсказка, что делать (идея роли 2 из ветки feature/role2-l3-draft) | A53 | Scripts/Levels/WolfAmbush.cs, Data/Dialogue, Localization.csv, Scripts/Levels/Editor/LevelArtBuilder.cs, SCN_L3_Revenge | свободна |
-| A64 | Исправления перед сборкой: название и компания в AndroidBuild, параметр Slow у Касыма, расходники квестов не переносятся на следующий уровень, оформление DECISIONS.md | — | Scripts/Levels/Editor/AndroidBuild.cs, Scripts/Player/PlayerController.cs, Scripts/Player/Inventory.cs, DECISIONS.md | в работе: Алмасбек |
+| A64 | Исправления перед сборкой: название и компания в AndroidBuild, параметр Slow у Касыма, расходники квестов не переносятся на следующий уровень, оформление DECISIONS.md | — | Scripts/Levels/Editor/AndroidBuild.cs, Scripts/Player/PlayerController.cs, Scripts/Player/Inventory.cs, DECISIONS.md | PR #60 |
 
 ## Б. Арт — делаем параллельно, сколько успеем до 11 дек (катсцены B5–B8 подняты в блок А)
 

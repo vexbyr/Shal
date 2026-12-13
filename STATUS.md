@@ -19,13 +19,13 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** A64 Исправления перед сборкой
-**Меняю файлы/системы:** AndroidBuild.cs, PlayerController.cs, Inventory.cs, DECISIONS.md
+**Сейчас:** —
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A45, к сведению): в PlayerController добавлен SpeedMode.Ride (скорость BalanceConfig.rideSpeed = 3,6) и новый Scripts/Player/HorseRide — посмотри PR ветки feature/role3-levels
 - [ ] от роли 3 (A40, к сведению): выбор предмета в инвентаре — Inventory.UseSlot теперь: первый тап выбирает (InventorySlot.selected), второй вызывает GameEvents.ItemUsed; рамка и название — в InventoryBar и InventorySlotView (Scripts/UI). Посмотри PR ветки feature/role3-levels
-- [ ] от роли 3 (ревью PR #46 роли 4): в PlayerController рядом с animator.SetFloat("Speed", …) добавить animator.SetBool("Slow", speedMode != SpeedMode.Walk) — иначе медленная походка WalkSlow включается от слабого наклона стика. Параметр Slow в AC_Kasym добавит роль 4 (KasymAnimatorSetup)
+- [x] от роли 3 (ревью PR #46 роли 4): в PlayerController рядом с animator.SetFloat("Speed", …) добавить animator.SetBool("Slow", speedMode != SpeedMode.Walk) — иначе медленная походка WalkSlow включается от слабого наклона стика. Параметр Slow в AC_Kasym добавит роль 4 (KasymAnimatorSetup)
 - [ ] от роли 4 (B11, PR #46): я добавила в твою систему анимации Касыма WalkSlow, Cry, Sleep, Fall (AC_Kasym, KasymActions, KasymSpriteImporter) — посмотри PR, пожалуйста; кадры собраны из твоих спрайтов, перерисовать в PixelLab — по желанию
 - [x] от роли 2: подсказку у кнопки «Действие» (текст по promptKey из OnInteractTargetChanged: «Взять головню», «Пометить»…) сейчас никто не выводит на экран — перевод уже есть: `LocKey.Get(promptKey, promptKey)` (A6, ветка feature/role2-ai) → сделано (A20): Scripts/UI/InteractPrompt + плашка в UI_HUD, ветка feature/role1-player, PR откроет роль 1
 - [x] от роли 3: главное меню в окне Game 2160×1080 стоит правее центра, а с 4 кнопками (после появления «Продолжить») нижняя «Выход» обрезана снизу — проверено в Play из SCN_Persistent → сделано (A21): причина — несимметричная безопасная зона (вырез/инсет) сдвигала меню, запаса по высоте не хватало; теперь по центру и целиком на 1280×720…2400×1080 и 2048×1536 (ветка feature/role1-player, PR откроет роль 1)
@@ -36,6 +36,7 @@
 - [x] от роли 3: событие OnLevelFailed(int level) в GameEvents (экран «Попробовать снова»; пока временно LevelController.LevelLost) → сделано: Scripts/Core/GameEvents.cs, вызывать `GameEvents.LevelFailed(level)`; ветка feature/role1-player
 
 **Сделано (новые сверху):**
+- 2026-12-13 · A64 перед сборкой (PR #60, ждёт слияния): в AndroidBuild компания Daniel Game Corporation и имя «Қарт»; WalkSlow только в глубоком снегу и горе; краска, палки и головня не переносятся на следующий уровень. Проверено в Play (меню, L1), на телефоне не проверено · Всем: сборку делать после слияния PR #60
 - 2026-12-10 · A16+A18: спрайты внука (+ спиной), соседки, старика и ягнёнка; все четверо стоят в SCN_L1_Aul, проверено в Play (ветка feature/role1-player, войдёт в PR с A23/A24) · Всем: цель OBJ_L1_Lamb в ObjectiveManager не добавлена (иначе стала бы обязательной) — при выполнении только сердце и звук. У соседки в сцене коллайдер уменьшен до ног, иначе ягнёнок не «доходил домой». Анимаций пока нет (один кадр). Общие файлы не менялись
 - 2026-12-10 · A24: в окне целей заголовок больше не наезжает на список (ветка feature/role1-player, войдёт в PR вместе с A23) · Роль 4: менял только вёрстку префаба UI_Objectives; если запустить ObjectivesPrefabBuilder заново — вернутся наезд и пустой doneSound
 - 2026-12-10 · A23 расстановка: UI_Objectives в SCN_Persistent; CS_03_Weather в SCN_L1_Aul; CS_04_Forbidden и CS_05_Sleep (endCutscene) в SCN_L2_Mazar; деревья в L1–L3 сортируются по низу ствола; политика — Daniel Game Corporation. Проверено в Play из SCN_Persistent, Console без ошибок (ветка feature/role1-player, PR ждёт открытия) · Всем: SCN_Persistent, L1–L3 менялись — подтяните main после слияния. Роль 3: «Build Level Art» пересоздаст деревья и сбросит им Sort Point = Pivot. Роль 4: в окне целей заголовок наезжает на первую строку (экран 2400×1080). Общие файлы не менялись
