@@ -70,7 +70,7 @@
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
 **Сейчас:** A53, A54, A55 — уровень 3 по новому сюжету, одним PR (A4 FPS — после сборки A2)
-**Меняю файлы/системы:** SCN_L3_Revenge, Prefabs/Cutscenes/CS_06, Art/Items/PROP_Jeep, Scripts/Cutscenes, Localization.csv — не трогайте до PR
+**Меняю файлы/системы:** Scripts/Animals/SheepAgent, FlockController (A59), SCN_L3_Revenge, Prefabs/Cutscenes/CS_06, Art/Items/PROP_Jeep, Scripts/Cutscenes, Localization.csv — не трогайте до PR
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A48, A51, к сведению): в Localization.csv добавлены LOC_Obj_L1_ReachMazar, LOC_Dlg_L1_Mazar, LOC_Dlg_L2_Forgive, LOC_Dlg_CS04_1/2; новые диалоги в Data/Dialogue (DLG_L1_Mazar, DLG_L2_Forgive, DLG_CS04_Forbidden). Окно диалога: на широком экране (2:1) длинная строка уходит за правый край — проверь перенос текста
@@ -109,7 +109,7 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** A53 начало L3 в мазаре, A54 джип охотников, A55 воспоминание волчицы — одной веткой feature/role3-levels
+**Сейчас:** A53–A55 готовы локально (ждут проверки); A59 овцы снова следуют за Касымом — ветка feature/role3-levels
 **Меняю файлы/системы:** SCN_L3_Revenge, Prefabs/Cutscenes/CS_06 (только метод CS_06 в LevelCutscenesBuilder), Art/Items/PROP_Jeep, Scripts/Levels, Localization.csv (новые строки), Data/Dialogue (новые диалоги)
 **Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
