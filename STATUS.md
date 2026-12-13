@@ -110,8 +110,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** A53–A55 готовы локально (ждут проверки); A59 овцы снова следуют за Касымом — ветка feature/role3-levels
-**Меняю файлы/системы:** SCN_L3_Revenge, Prefabs/Cutscenes/CS_06 (только метод CS_06 в LevelCutscenesBuilder), Art/Items/PROP_Jeep, Scripts/Levels, Localization.csv (новые строки), Data/Dialogue (новые диалоги)
+**Сейчас:** A53–A55 готовы локально (ждут проверки); A59 овцы снова следуют за Касымом; A62 SafeAreaFitter — ветка feature/role3-levels
+**Меняю файлы/системы:** Scripts/Player/SafeAreaFitter (A62), Scripts/Animals/SheepAgent (A59), SCN_L3_Revenge, Prefabs/Cutscenes/CS_06 (только метод CS_06 в LevelCutscenesBuilder), Art/Items/PROP_Jeep, Scripts/Levels, Localization.csv (новые строки), Data/Dialogue (новые диалоги)
 **Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [ ] от роли 2 (13 дек): заготовки к A53–A55 в ветке `feature/role2-l3-draft` (не в main, бери что нужно): `Scripts/Animals/WolfAmbush.cs` — зона, Касым зашёл → `WolfPack.Hunt()` + реплика «Волки! Головню из костра!» (для «сначала спокойно, потом нападают»: у WolfPack снять startHunting, волкам startLurking); `Scripts/Cutscenes/DialogueZone.cs` — зона-реплика один раз (джип A54); в Localization.csv строки LOC_Dlg_CS06_1–3 (утро, верёвка, «Орлика забрали волки»), LOC_CS06_Memory_1–3 (подписи воспоминания волчицы A55), LOC_Dlg_L3_Jeep_1–3 (джип, «Обещали ведь не трогать волчат»), LOC_Dlg_L3_Wolves. DLG-ассеты и сцену не делал.
