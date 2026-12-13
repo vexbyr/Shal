@@ -25,9 +25,13 @@ namespace Shal
                 slots[i] = new InventorySlot();
             }
 
-            foreach (ItemData item in startItems)
+            // A60: на 2-м и 3-м уровне Касым приходит с тем, что было в конце прошлого уровня.
+            if (!LoadFromGameData())
             {
-                Add(item, 1);
+                foreach (ItemData item in startItems)
+                {
+                    Add(item, 1);
+                }
             }
         }
 
@@ -38,10 +42,14 @@ namespace Shal
             GameEvents.RemoveItemRequest = Remove;
             GameEvents.UseSlotRequest = UseSlot;
             GameEvents.SlotsRequest = GetSlots;
+            GameEvents.OnLevelComplete += SaveToGameData; // A60
         }
 
         private void OnDisable()
         {
+            GameEvents.OnLevelComplete -= SaveToGameData; // A60
+
+
             // Если уже появился другой Касым (новый уровень), его подключение не трогаем.
             if (GameEvents.ItemCountRequest?.Target != (object)this)
             {
@@ -200,18 +208,66 @@ namespace Shal
 
         private int AddById(string id, int count)
         {
+            ItemData item = FindItem(id);
+            return item != null ? Add(item, count) : 0;
+        }
+
+        private IReadOnlyList<InventorySlot> GetSlots() => slots;
+
+        // A60: уровень пройден — запоминаем ячейки в GameData. LevelController сразу после
+        // этого сохраняет GameData на телефон, поэтому инвентарь переживает и выход из игры.
+        // «Попробовать снова» загружает это же сохранение — инвентарь как в начале уровня.
+        private void SaveToGameData(int level)
+        {
+            if (GameManager.Instance == null)
+            {
+                return; // уровень запущен прямо из редактора, без SCN_Persistent
+            }
+
+            GameData data = GameManager.Instance.Data;
+            data.inventory.Clear();
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (!slots[i].IsEmpty)
+                {
+                    data.inventory.Add(new ItemRecord { slot = i, id = slots[i].item.id, count = slots[i].count });
+                }
+            }
+            data.hasInventory = true;
+        }
+
+        // Возвращает false, если сохранённого инвентаря нет (новая игра) — тогда кладём стартовые предметы.
+        private bool LoadFromGameData()
+        {
+            GameData data = GameManager.Instance != null ? GameManager.Instance.Data : null;
+            if (data == null || !data.hasInventory)
+            {
+                return false;
+            }
+
+            foreach (ItemRecord record in data.inventory)
+            {
+                ItemData item = FindItem(record.id);
+                if (item != null && record.slot >= 0 && record.slot < slots.Length)
+                {
+                    slots[record.slot].item = item;
+                    slots[record.slot].count = Mathf.Min(record.count, item.maxStack);
+                }
+            }
+            return true;
+        }
+
+        private ItemData FindItem(string id)
+        {
             foreach (ItemData item in allItems)
             {
                 if (item.id == id)
                 {
-                    return Add(item, count);
+                    return item;
                 }
             }
-
             Debug.LogWarning("Inventory: нет предмета с id " + id);
-            return 0;
+            return null;
         }
-
-        private IReadOnlyList<InventorySlot> GetSlots() => slots;
     }
 }
