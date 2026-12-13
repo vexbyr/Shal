@@ -71,8 +71,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** — (A63 слит, PR #61; A4 FPS — после сборки A2)
-**Меняю файлы/системы:** —
+**Сейчас:** A65 новый конь + седло, A66 дом, A67 сарай — одним PR (A4 FPS — после сборки A2)
+**Меняю файлы/системы:** Art/Animals/SPR_Orlik_*, AN_Horse_Orlik, Art/Characters/SPR_Kasym_Ride_*, Art/Items/PROP_House*, PROP_Barn* — не перегенерируйте их gen_art.py
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A48, A51, к сведению): в Localization.csv добавлены LOC_Obj_L1_ReachMazar, LOC_Dlg_L1_Mazar, LOC_Dlg_L2_Forgive, LOC_Dlg_CS04_1/2; новые диалоги в Data/Dialogue (DLG_L1_Mazar, DLG_L2_Forgive, DLG_CS04_Forbidden). Окно диалога: на широком экране (2:1) длинная строка уходит за правый край — проверь перенос текста
