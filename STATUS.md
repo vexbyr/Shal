@@ -18,8 +18,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** A64 Исправления перед сборкой
+**Меняю файлы/системы:** AndroidBuild.cs, PlayerController.cs, Inventory.cs, DECISIONS.md
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A45, к сведению): в PlayerController добавлен SpeedMode.Ride (скорость BalanceConfig.rideSpeed = 3,6) и новый Scripts/Player/HorseRide — посмотри PR ветки feature/role3-levels
