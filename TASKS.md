@@ -118,6 +118,7 @@
 | A63 | L3: когда волки выходят из засады (WolfAmbush), Касым говорит «Волки! Головню из костра!» — подсказка, что делать (идея роли 2 из ветки feature/role2-l3-draft) | A53 | Scripts/Levels/WolfAmbush.cs, Data/Dialogue, Localization.csv, Scripts/Levels/Editor/LevelArtBuilder.cs, SCN_L3_Revenge | готово (PR #61) |
 | A64 | Исправления перед сборкой: название и компания в AndroidBuild, параметр Slow у Касыма, расходники квестов не переносятся на следующий уровень, оформление DECISIONS.md | — | Scripts/Levels/Editor/AndroidBuild.cs, Scripts/Player/PlayerController.cs, Scripts/Player/Inventory.cs, DECISIONS.md | PR #60 |
 | A69 | Баг пролога (B6, нашёл Ұлықпан 13 дек): переход CS_02 → уровень 1 рывком — в конце CS_02 снова виден двор, L1 грузится без затемнения (лаг виден), мелькает HUD. CS_02 заканчивается в чёрном, L1 грузится под чёрным экраном и плавно проявляется | B6 | Scripts/Levels/PrologueController.cs, Scripts/Levels/BlackScreen.cs (новый), Scripts/Levels/Editor/PrologueBuilder.cs, Prefabs/Cutscenes/CS_02_Family, Timelines/CS_02_Family | готово (PR #62) |
+| A70 | Внук ходит, а не скользит (нашёл Ұлықпан 13 дек): в CS_02 картинка внука едет к двери без шагов. Кадры ходьбы CH_Grandson (спиной и боком, 4 кадра, 12×18, PixelLab) и проигрывание их, пока внук идёт | A67 | Art/Characters/CH_Grandson*, Scripts/Levels/Editor/PrologueBuilder.cs (только CS_02), Prefabs/Cutscenes/CS_02_Family, Timelines/CS_02_Family | свободна |
 
 ## Б. Арт — делаем параллельно, сколько успеем до 11 дек (катсцены B5–B8 подняты в блок А)
 
