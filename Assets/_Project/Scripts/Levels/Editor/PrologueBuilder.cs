@@ -5,6 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 using UnityEngine.Timeline;
@@ -15,7 +16,7 @@ namespace Shal
     // B6: собирает пролог целиком. Меню: Shal → Role 3 → Build Prologue (B6). Можно запускать снова.
     //   1) катсцены CS_01_Hunters и CS_02_Family — префабы Prefabs/Cutscenes + Timeline в Timelines
     //      (так же, как катсцены роли 4: реплики и облачка — метками Signals, затемнения — экраном поверх игры);
-    //   2) сцену SCN_Prologue: двор у дома, дорога, камера, свет, обе катсцены и PrologueController.
+    //   2) сцену SCN_Prologue: аул из уровня 1, дорога, камера, свет, обе катсцены и PrologueController.
     // Касым, внук и джип в прологе — картинки-актёры внутри катсцен: управлять здесь некем.
     public static class PrologueBuilder
     {
@@ -24,7 +25,7 @@ namespace Shal
         private const string Timelines = "Assets/_Project/Timelines/";
         private const string DialogueFolder = "Assets/_Project/Data/Dialogue/";
         private const string Items = "Assets/_Project/Art/Items/";
-        private const string Tiles = "Assets/_Project/Art/Tilesets/Tiles/";
+        private const string AulScenePath = "Assets/_Project/Scenes/SCN_L1_Aul.unity";
         private const string Characters = "Assets/_Project/Art/Characters/";
         private const string KasymSheet = Characters + "SPR_Kasym_Idle.png";
         private const string GrandsonFront = Characters + "SPR_NPC_Placeholder_Grandson.png";
@@ -32,13 +33,20 @@ namespace Shal
         private const string JeepPath = Items + "PROP_Jeep.png";
         private const string CameraRigPath = "Assets/_Project/Prefabs/Characters/CameraRig.prefab";
 
-        // Где кто стоит (камера смотрит в (0; −0,5), видно 20 × 11,25 юнита).
-        private static readonly Vector2 KasymSpot = new Vector2(1.2f, -1.6f);
-        private static readonly Vector2 GrandsonSpot = new Vector2(-0.2f, -1.5f);
-        private static readonly Vector2 HouseDoor = new Vector2(-3.2f, 0.6f);
-        private const float RoadY = -3.9f;
-        private const float JeepStopX = 4.2f;
-        private const float JeepFarX = 14f;
+        // Двор пролога — это аул уровня 1, сдвинутый вправо на 38 юнитов (A67).
+        private static readonly Vector3 AulShift = new Vector3(38f, 0f, 0f);
+
+        // Где кто стоит. Камера в (4; 3): видны ворота (x = 8), дверь дома и двор. Касым и внук
+        // стоят выше окна диалога (на телефоне оно закрывает всё ниже y ≈ 1,25).
+        private static readonly Vector2 CameraSpot = new Vector2(4f, 3f);
+        private static readonly Vector2 KasymSpot = new Vector2(6.6f, 1.3f);
+        private static readonly Vector2 GrandsonSpot = new Vector2(5.3f, 1.4f);
+        private static readonly Vector2 HouseDoor = new Vector2(2.5625f, 6.5625f);
+        // Дорога из уровня 1 за воротами: где стоят колёса джипа.
+        private static readonly Vector2 JeepStop = new Vector2(11f, -1.0625f);
+        private static readonly Vector2 JeepMid = new Vector2(14f, 0f);
+        private static readonly Vector2 JeepBend = new Vector2(18f, 1.0625f);
+        private static readonly Vector2 JeepFar = new Vector2(23f, 0.75f);
 
         private static readonly Color Sunset = new Color(0.88f, 0.48f, 0.23f); // закат
         private static readonly Color Night = new Color(0.122f, 0.153f, 0.251f); // #1F2740
@@ -65,15 +73,18 @@ namespace Shal
             cs.Active(kasym, 0, 25);
             cs.Active(grandson, 0, 25);
 
+            // Приезжает справа по дороге и встаёт за воротами, уезжает туда же, развернувшись:
+            // это две картинки — «приехал» (смотрит влево) и «уезжает» (смотрит вправо).
             GameObject jeep = cs.Mover("Jeep", JeepPath, flipX: true,
-                (0, new Vector2(JeepFarX, RoadY)), (1.0, new Vector2(JeepFarX, RoadY)),
-                (5.0, new Vector2(JeepStopX, RoadY)), (20.5, new Vector2(JeepStopX, RoadY)),
-                (24.5, new Vector2(-JeepFarX, RoadY)));
-            cs.Active(jeep, 0, 25);
-            // Голова охотника в окне джипа (джип смотрит влево — окно слева от центра).
+                (0, JeepFar), (1.0, JeepFar), (2.3, JeepBend), (3.7, JeepMid), (5.0, JeepStop), (25, JeepStop));
+            cs.Active(jeep, 0, 20.5);
+            GameObject leaving = cs.Mover("JeepLeaving", JeepPath, flipX: false,
+                (0, JeepStop), (20.5, JeepStop), (21.8, JeepMid), (23.0, JeepBend), (24.5, JeepFar), (25, JeepFar));
+            cs.Active(leaving, 20.5, 4.5);
+            // Голова охотника в окне джипа (джип смотрит влево — переднее окно слева от центра).
             var hunter = new GameObject("HunterHead");
             hunter.transform.SetParent(jeep.transform.GetChild(0), false);
-            hunter.transform.localPosition = new Vector2(-0.2f, 1.1f);
+            hunter.transform.localPosition = new Vector2(-0.35f, 1.35f);
 
             cs.Call(1.0, cs.Cues.PlaySfx, "SFX_Jeep_Engine");
             cs.Dialogue(6.0, "DLG_CS01_Hunters"); // «где волки?» — «в овраге, волчат не трогайте» — смех
@@ -117,7 +128,7 @@ namespace Shal
 
             // Камера — та же, что в уровнях (Pixel Perfect, Cinemachine); следить ей не за кем — стоит.
             var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CameraRigPath));
-            rig.transform.position = new Vector3(0f, -0.5f, 0f);
+            rig.transform.position = new Vector3(CameraSpot.x, CameraSpot.y, 0f);
 
             var light = new GameObject("GlobalLight2D", typeof(Light2D));
             Light2D global = light.GetComponent<Light2D>();
@@ -137,70 +148,85 @@ namespace Shal
             EditorSceneManager.SaveScene(scene);
         }
 
-        // Двор аула: земля двора, вокруг осенняя степь, дорога внизу, дом, забор с проходом, деревья.
+        // Тот же аул, что в уровне 1: землю, дом, сарай, забор, ворота и деревья берём прямо из
+        // SCN_L1_Aul (её не меняем и не сохраняем). Поменяли аул — пересоберите пролог.
         private static void BuildYard()
         {
+            Scene prologue = SceneManager.GetActiveScene();
+            Scene aul = EditorSceneManager.OpenScene(AulScenePath, OpenSceneMode.Additive);
+            SceneManager.SetActiveScene(prologue);
+
+            Transform source = null;
+            foreach (GameObject root in aul.GetRootGameObjects())
+            {
+                if (root.name == "Map")
+                {
+                    source = root.transform;
+                }
+            }
+
             var map = new GameObject("Map", typeof(Grid));
-            var groundGo = new GameObject("Ground", typeof(Tilemap), typeof(TilemapRenderer));
-            groundGo.transform.SetParent(map.transform, false);
-            Tilemap ground = groundGo.GetComponent<Tilemap>();
-            groundGo.GetComponent<TilemapRenderer>().sortingOrder = -10;
-
-            TileBase yard = Tile("TS_Aul_0");
-            TileBase road = Tile("TS_Steppe_Autumn_4");
-            TileBase[] steppe = { Tile("TS_Steppe_Autumn_0"), Tile("TS_Steppe_Autumn_1"), Tile("TS_Steppe_Autumn_2") };
-            for (int x = -15; x < 15; x++)
+            CopyGround(source.Find("LevelArt/Ground").GetComponent<Tilemap>(), map.transform);
+            foreach (Transform item in source.Find("Aul"))
             {
-                for (int y = -10; y < 10; y++)
+                CopyPicture(item, map.transform);
+            }
+            foreach (Transform item in source.Find("LevelArt/Decor"))
+            {
+                Vector3 p = item.position + AulShift;
+                if (p.x > -18f && p.x < 23f && p.y > -10f && p.y < 14f)
                 {
-                    TileBase tile;
-                    if (y == -5 || y == -4) tile = road;                                   // дорога
-                    else if (x >= -9 && x < 9 && y >= -3 && y < 5) tile = yard;           // двор
-                    else tile = steppe[Mathf.Abs(x * 7 + y * 13) % steppe.Length];
-                    ground.SetTile(new Vector3Int(x, y, 0), tile);
+                    CopyPicture(item, map.transform);
                 }
             }
+            EditorSceneManager.CloseScene(aul, true);
+        }
 
-            Prop(map.transform, "House", "PROP_House", new Vector2(-3.2f, 0.4f));
-            Prop(map.transform, "Barn", "PROP_Barn", new Vector2(5.5f, 1.2f));
-            Fence(map.transform, "Fence_Left", new Vector2(-5f, -2.6f), 8f);   // от −9 до −1
-            Fence(map.transform, "Fence_Right", new Vector2(5f, -2.6f), 8f);   // от 1 до 9 (проход посередине)
-            foreach (Vector2 p in new[] { new Vector2(-8f, 3.5f), new Vector2(-11.5f, -1f), new Vector2(10.5f, 3f), new Vector2(12f, -1.5f) })
+        private static void CopyGround(Tilemap source, Transform parent)
+        {
+            var go = new GameObject("Ground", typeof(Tilemap), typeof(TilemapRenderer));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<TilemapRenderer>().sortingOrder = -10;
+            Tilemap ground = go.GetComponent<Tilemap>();
+            int shift = (int)AulShift.x;
+            for (int x = -18; x < 24; x++)
             {
-                Prop(map.transform, "Tree", "PROP_Tree", p);
-            }
-            foreach (Vector2 p in new[] { new Vector2(-6.5f, -6.5f), new Vector2(7.5f, -6.8f), new Vector2(-12f, 4f), new Vector2(2.5f, 4.2f) })
-            {
-                Prop(map.transform, "Bush", "PROP_Bush", p);
+                for (int y = -12; y < 15; y++)
+                {
+                    var from = new Vector3Int(x - shift, y, 0);
+                    var to = new Vector3Int(x, y, 0);
+                    ground.SetTile(to, source.GetTile(from));
+                    ground.SetTransformMatrix(to, source.GetTransformMatrix(from));
+                }
             }
         }
 
-        private static TileBase Tile(string name) => AssetDatabase.LoadAssetAtPath<TileBase>(Tiles + name + ".asset");
-
-        private static void Prop(Transform parent, string name, string sprite, Vector2 position)
+        // Копия только «картинки»: коллайдеры и игровые скрипты уровня в прологе не нужны.
+        private static void CopyPicture(Transform source, Transform parent)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            go.transform.localPosition = position;
-            go.AddComponent<SpriteRenderer>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Items + sprite + ".png");
-        }
+            GameObject copy = Object.Instantiate(source.gameObject);
+            copy.name = source.name;
+            copy.transform.position = source.position + AulShift;
+            copy.transform.SetParent(parent, true);
 
-        // Забор: тайл забора, растянутый в длину (режим Tiled).
-        private static void Fence(Transform parent, string name, Vector2 center, float length)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            go.transform.localPosition = center;
-            SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
-            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Tilesets/TS_Aul.png"))
+            foreach (MonoBehaviour script in copy.GetComponentsInChildren<MonoBehaviour>(true))
             {
-                if (asset is Sprite s && s.name == "TS_Aul_2")
+                if (!(script is Light2D) && !(script is AmbientFrames))
                 {
-                    renderer.sprite = s;
+                    Object.DestroyImmediate(script);
                 }
             }
-            renderer.drawMode = SpriteDrawMode.Tiled;
-            renderer.size = new Vector2(length, 1f);
+            foreach (Collider2D collider in copy.GetComponentsInChildren<Collider2D>(true))
+            {
+                Object.DestroyImmediate(collider);
+            }
+            foreach (SpriteRenderer renderer in copy.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (!renderer.enabled)
+                {
+                    Object.DestroyImmediate(renderer); // серые заглушки уровня
+                }
+            }
         }
 
         // Джип нарезать не надо: одна картинка, 16 px на юнит, опора внизу по центру (на колёсах).
@@ -350,6 +376,7 @@ namespace Shal
                 SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
                 renderer.sprite = FindSprite(path, spriteSuffix);
                 renderer.flipX = flipX;
+                renderer.spriteSortPoint = SpriteSortPoint.Pivot; // кто ниже — тот спереди
                 return go;
             }
 
