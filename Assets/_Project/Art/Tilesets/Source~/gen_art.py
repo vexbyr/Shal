@@ -786,6 +786,8 @@ def smoke():
 # A35: эти картинки дорисованы в PixelLab (вертикальный забор TS_Aul_6, труба на доме,
 # кадр ставни). Скрипт их больше не перезаписывает, иначе правки пропадут.
 PIXELLAB = {"TS_Aul.png", "PROP_House.png", "PROP_House_Window.png"}
+# A65: взрослый Орлик 40x32 нарисован не этим скриптом — его кадры тоже не перезаписываем.
+PIXELLAB |= {"AN_Horse_Orlik.png", "SPR_Orlik_Idle.png"}
 
 
 def keep(path):
@@ -813,11 +815,13 @@ if __name__ == "__main__":
     sheep["Idle"][0].save(os.path.join(ANIMALS, "AN_Sheep.png"))       # кадр по умолчанию в префабе
     lame["Idle"][0].save(os.path.join(ANIMALS, "AN_Sheep_Lame.png"))
     wolf["Idle"][0].save(os.path.join(ANIMALS, "AN_Wolf.png"))
-    an_horse().save(os.path.join(ANIMALS, "AN_Horse_Orlik.png"))
+    if not keep("AN_Horse_Orlik.png"):
+        an_horse().save(os.path.join(ANIMALS, "AN_Horse_Orlik.png"))
     for prefix, anims in (("SPR_Sheep_", sheep), ("SPR_SheepLame_", lame), ("SPR_Wolf_", wolf)):
         for anim, frames in anims.items():
             strip(frames).save(os.path.join(ANIMALS, prefix + anim + ".png"))
-    strip([an_horse(), an_horse(1, 1)]).save(os.path.join(ANIMALS, "SPR_Orlik_Idle.png"))
+    if not keep("SPR_Orlik_Idle.png"):
+        strip([an_horse(), an_horse(1, 1)]).save(os.path.join(ANIMALS, "SPR_Orlik_Idle.png"))
     strip(tree_sway()).save(os.path.join(ITEMS, "PROP_Tree_Sway.png"))
     strip([house_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_House_Door.png"))
     strip([barn_door(i) for i in range(3)]).save(os.path.join(ITEMS, "PROP_Barn_Door.png"))

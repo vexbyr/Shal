@@ -205,7 +205,7 @@ namespace Shal
             if (file.StartsWith("TS_")) return 16;
             if (file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")) return 16;
             if (file.StartsWith("SPR_Wolf_")) return 20;
-            if (file.StartsWith("SPR_Orlik_")) return 24;
+            if (file.StartsWith("SPR_Orlik_")) return 40; // A65: взрослый Орлик, кадр 40×32 (как в OrlikRideBuilder)
             if (file.StartsWith("PROP_House_Door")) return 10;
             if (file.StartsWith("PROP_House_Window") || file.StartsWith("PROP_Barn_Door")) return 16;
             if (file.StartsWith("PROP_Gate_Swing")) return 56;
