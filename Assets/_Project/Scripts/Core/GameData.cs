@@ -11,6 +11,11 @@ namespace Shal
         public string checkpointId = "";
         public List<SheepRecord> sheep = new List<SheepRecord>();
 
+        // A60: инвентарь, с которым Касым начинает следующий уровень. Записывает Inventory,
+        // когда уровень пройден. hasInventory = false — новая игра: берём стартовые предметы.
+        public bool hasInventory;
+        public List<ItemRecord> inventory = new List<ItemRecord>();
+
         public void MarkSheep(int index, string name)
         {
             GetOrAddSheep(index).name = name;
