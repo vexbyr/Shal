@@ -159,6 +159,8 @@ namespace Shal
             animator.SetFloat("MoveX", lastDirection.x);
             animator.SetFloat("MoveY", lastDirection.y);
             animator.SetFloat("Speed", moveInput.magnitude * CurrentSpeed);
+            // Медленная походка только в глубоком снегу и в горе, не от слабого наклона стика.
+            animator.SetBool("Slow", speedMode == SpeedMode.DeepSnow || speedMode == SpeedMode.Sorrow);
         }
 
         private void HandleCutsceneStart(string cutsceneId)
