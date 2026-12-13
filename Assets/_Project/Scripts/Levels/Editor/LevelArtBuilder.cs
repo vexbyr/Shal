@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -193,7 +194,7 @@ namespace Shal
                 return false;
             }
             return file.StartsWith("TS_") || file.StartsWith("PROP_") || file.StartsWith("AN_")
-                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint") || file.StartsWith("SPR_KneeSnow")
+                || file.StartsWith("SPR_Shadow_") || file.StartsWith("SPR_Smoke") || file.StartsWith("SPR_Snowflake") || file.StartsWith("SPR_Footprint") || file.StartsWith("SPR_KneeSnow") || file.StartsWith("SPR_WolfPaw")
                 || file.StartsWith("SPR_Sheep_") || file.StartsWith("SPR_SheepLame_")
                 || file.StartsWith("SPR_Wolf_") || file.StartsWith("SPR_Orlik_");
         }
@@ -209,7 +210,8 @@ namespace Shal
             if (file.StartsWith("PROP_House_Window") || file.StartsWith("PROP_Barn_Door")) return 16;
             if (file.StartsWith("PROP_Gate_Swing")) return 56;
             if (file.StartsWith("PROP_Tree_Sway")) return 40;
-            if (file.StartsWith("PROP_TorchFlame")) return 7; // A33: пламя головни, 3 кадра 7×13
+            if (file.StartsWith("PROP_TorchFlame")) return 7;
+            if (file.StartsWith("SPR_WolfPaw")) return 6; // A53: два отпечатка лапы 6×6 // A33: пламя головни, 3 кадра 7×13
             return 0;
         }
 
@@ -638,7 +640,12 @@ namespace Shal
                 Vector3 p = fire.transform.position;
                 Decor(map, "PROP_FirePit", new Vector3(p.x, p.y - 0.4f, 0f), -2);
             }
-            var avoid = new List<Rect> { new Rect(52, -21, 10, 42), new Rect(43, -21, 4, 42) };
+            var avoid = new List<Rect> { new Rect(52, -21, 10, 42), new Rect(43, -21, 4, 42),
+                new Rect(-60, -6, 12, 13),                                      // A53: мазар, дерево, отара на старте
+                new Rect(L3Jeep.x - 4, L3Jeep.y - 3, 8, 6),                     // A54: джип
+                new Rect(-46, 11, 12, 8) };                                     // холм волчицы (CS_06)
+            AddL3Start(map);
+            AddJeep(map);
             Scatter(map, "PROP_Tree", 18, new Rect(-59, -19, 110, 38), avoid, 301);
             Scatter(map, "PROP_Bush", 14, new Rect(-59, -19, 110, 38), avoid, 302);
             AddSnowFall(map);
@@ -651,6 +658,126 @@ namespace Shal
             AddMood(map, 0.9f, new Color(1f, 0.95f, 0.88f));
             SetStartWeather(WeatherType.FogOrWind);
             AddMorningSnow();
+            AddWolfAmbush();
+            PutObjectiveFirst("OBJ_L3_Ravine"); // A53: на экране сразу «Доведи отару домой»
+        }
+
+        // ---------- A53, A54: начало уровня 3 у мазара, брошенный джип, засада волков ----------
+
+        private static readonly Vector2 L3Mazar = new Vector2(-55f, 0.8f);      // Касым (−55; 0) стоит в дверях
+        private static readonly Vector2 L3TieTree = new Vector2(-53.75f, -1.44f); // здесь был привязан Орлик (верёвка CS_06)
+        private static readonly Vector2 L3Hill = new Vector2(-40f, 14f);        // холм волчицы
+        private static readonly Vector2 L3Jeep = new Vector2(-36f, -2f);        // брошенный джип у дороги
+        private const float L3AmbushX = -28f;                                   // дальше — нападают волки
+
+        // Цепочка следов «откуда → куда»: отпечаток каждые step юнитов, левый-правый по очереди.
+        // Картинки не поворачиваем (пиксели остались бы ровными), только чередуем кадры.
+        private static void Tracks(Transform root, string name, Sprite[] prints, Vector2 from, Vector2 to, float step)
+        {
+            var parent = new GameObject(name).transform;
+            parent.SetParent(root, false);
+            Vector2 line = to - from;
+            Vector2 side = new Vector2(-line.y, line.x).normalized * 0.12f;
+            int count = Mathf.FloorToInt(line.magnitude / step);
+            for (int i = 1; i < count; i++)
+            {
+                Vector2 p = from + line * (i / (float)count) + (i % 2 == 0 ? side : -side);
+                var go = new GameObject("Print", typeof(SpriteRenderer));
+                go.transform.SetParent(parent, false);
+                go.transform.position = new Vector3(Mathf.Round(p.x * 16f) / 16f, Mathf.Round(p.y * 16f) / 16f, 0f);
+                var sr = go.GetComponent<SpriteRenderer>();
+                sr.sprite = prints[i % prints.Length];
+                sr.sortingOrder = -3; // на земле, под предметами
+            }
+        }
+
+        // Предмет, сквозь который нельзя пройти: коллайдер только у основания (как у построек).
+        private static void SolidDecor(Transform root, string propName, Vector2 position, Vector2 baseSize)
+        {
+            Decor(root, propName, position);
+            Transform prop = root.Find("Decor").GetChild(root.Find("Decor").childCount - 1);
+            var box = prop.gameObject.AddComponent<BoxCollider2D>();
+            box.size = baseSize;
+            box.offset = new Vector2(0f, baseSize.y / 2f);
+        }
+
+        // A53: уровень начинается у мазара — Касым вышел из дверей; рядом дерево, где был привязан Орлик,
+        // от дерева к холму волчицы — волчьи следы (SPR_WolfPaw, PixelLab).
+        private static void AddL3Start(Transform map)
+        {
+            SolidDecor(map, "PROP_Mazar", L3Mazar, new Vector2(5f, 2.4f));
+            Decor(map, "PROP_Tree", L3TieTree);
+            Sprite[] paws = AssetDatabase.LoadAllAssetsAtPath(Items + "SPR_WolfPaw.png").OfType<Sprite>().OrderBy(s => s.name).ToArray();
+            Tracks(map, "WolfTracks", paws, L3TieTree + new Vector2(0.6f, 0f), L3Hill, 0.45f);
+        }
+
+        // A54: брошенный джип охотников (открытая дверь); подошёл — Касым вспоминает про волчат.
+        private static void AddJeep(Transform map)
+        {
+            SolidDecor(map, "PROP_Jeep_Abandoned", L3Jeep, new Vector2(2.4f, 0.6f));
+            // От открытой двери к холму ушли охотники — следы сапог (тот же отпечаток, что у Касыма).
+            var boot = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/SPR_Footprint.png");
+            Tracks(map, "HunterTracks", new[] { boot }, L3Jeep + new Vector2(0.2f, 0.3f), L3Hill, 0.5f);
+            var zone = new GameObject("Zone_Jeep", typeof(BoxCollider2D), typeof(DialogueZone));
+            zone.transform.SetParent(map, false);
+            zone.transform.position = L3Jeep + new Vector2(0f, 0.5f);
+            var box = zone.GetComponent<BoxCollider2D>();
+            box.isTrigger = true;
+            box.size = new Vector2(7f, 6f);
+            var so = new SerializedObject(zone.GetComponent<DialogueZone>());
+            so.FindProperty("dialogue").objectReferenceValue = MakeKasymLine("DLG_L3_Jeep", "LOC_Dlg_L3_Jeep_1", "LOC_Dlg_L3_Jeep_2");
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // A53: сначала спокойно — стая ждёт в засаде, охота начинается, когда Касым прошёл x = −28.
+        private static void AddWolfAmbush()
+        {
+            var pack = Object.FindAnyObjectByType<WolfPack>();
+            if (pack == null)
+            {
+                return;
+            }
+            var so = new SerializedObject(pack);
+            so.FindProperty("startHunting").boolValue = false;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            foreach (WolfAI wolf in pack.GetComponentsInChildren<WolfAI>(true))
+            {
+                var wolfSo = new SerializedObject(wolf);
+                wolfSo.FindProperty("startLurking").boolValue = true; // стоит в засаде, пока стая не позовёт
+                wolfSo.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            Transform root = GameObject.Find("Map").transform.Find(ArtRootName);
+            var zone = new GameObject("Zone_WolfAmbush", typeof(BoxCollider2D), typeof(WolfAmbush));
+            zone.transform.SetParent(root, false);
+            zone.transform.position = new Vector3(L3AmbushX, 0f, 0f);
+            var box = zone.GetComponent<BoxCollider2D>();
+            box.isTrigger = true;
+            box.size = new Vector2(2f, 40f);
+            so = new SerializedObject(zone.GetComponent<WolfAmbush>());
+            so.FindProperty("pack").objectReferenceValue = pack;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Цель с этим id — первой в списке (на экране показывается первая невыполненная).
+        private static void PutObjectiveFirst(string id)
+        {
+            var objectives = Object.FindAnyObjectByType<ObjectiveManager>();
+            if (objectives == null)
+            {
+                return;
+            }
+            var so = new SerializedObject(objectives);
+            SerializedProperty list = so.FindProperty("objectives");
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                if (list.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id)
+                {
+                    list.MoveArrayElement(i, 0);
+                    break;
+                }
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // ---------- правила выбора тайла ----------
@@ -1076,8 +1203,8 @@ namespace Shal
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        // Диалог из одной реплики Касыма (Data/Dialogue/<id>.asset). Есть — обновляет, нет — создаёт.
-        private static DialogueData MakeKasymLine(string id, string textKey)
+        // Диалог из реплик Касыма (Data/Dialogue/<id>.asset). Есть — обновляет, нет — создаёт.
+        private static DialogueData MakeKasymLine(string id, params string[] textKeys)
         {
             string path = "Assets/_Project/Data/Dialogue/" + id + ".asset";
             var dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(path);
@@ -1089,10 +1216,13 @@ namespace Shal
             var so = new SerializedObject(dialogue);
             so.FindProperty("id").stringValue = id;
             SerializedProperty lines = so.FindProperty("lines");
-            lines.arraySize = 1;
-            lines.GetArrayElementAtIndex(0).FindPropertyRelative("speaker").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<DialogueSpeaker>("Assets/_Project/Data/Dialogue/Speakers/CH_Kasym.asset");
-            lines.GetArrayElementAtIndex(0).FindPropertyRelative("textKey").stringValue = textKey;
+            var kasym = AssetDatabase.LoadAssetAtPath<DialogueSpeaker>("Assets/_Project/Data/Dialogue/Speakers/CH_Kasym.asset");
+            lines.arraySize = textKeys.Length;
+            for (int i = 0; i < textKeys.Length; i++)
+            {
+                lines.GetArrayElementAtIndex(i).FindPropertyRelative("speaker").objectReferenceValue = kasym;
+                lines.GetArrayElementAtIndex(i).FindPropertyRelative("textKey").stringValue = textKeys[i];
+            }
             so.FindProperty("choiceKeys").arraySize = 0;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(dialogue);

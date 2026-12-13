@@ -66,6 +66,13 @@ LOC_Obj_L2_Sticks,Таяқ жина,Собрать палки,Gather sticks
 LOC_Obj_L2_Fire,От жақ,Разжечь костёр,Light the fire
 LOC_Obj_L3_Farewell,Қоштас,Попрощаться,Say goodbye
 LOC_Obj_L3_Ravine,Отарды үйге жеткіз,Доведи отару домой,Bring the flock home
+LOC_Dlg_CS06_1,"Арқан үзіліп қалған… Қасқырдың іздері.","Верёвка порвана… Волчьи следы.","The rope is torn… Wolf tracks."
+LOC_Dlg_CS06_2,Орлықты қасқырлар алып кетті.,Орлика забрали волки.,The wolves took Orlik.
+LOC_CS06_Memory1,Аңшылар інге оқ атты…,Охотники стреляли в логово…,The hunters shot into the den…
+LOC_CS06_Memory2,…оның бөлтіріктері өлді.,…её волчата погибли.,…her cubs were killed.
+LOC_CS06_Memory3,Енді ана қасқыр кек алады.,Теперь волчица мстит.,Now the she-wolf wants revenge.
+LOC_Dlg_L3_Jeep_1,"Аңшылардың көлігі… Іші бос.","Джип охотников… Пустой.","The hunters' jeep… Empty."
+LOC_Dlg_L3_Jeep_2,"Бөлтіріктерге тимеңдер деп едім ғой…","Я же просил не трогать волчат…","I asked them not to touch the cubs…"
 LOC_Objectives_Title,Мақсаттар,Цели,Objectives
 LOC_Cutscene_Skip,Өткізу,Пропустить,Skip
 LOC_Credits_Based,"""Шал"" фильмі бойынша","По мотивам фильма ""Шал""","Based on the film ""Shal"""

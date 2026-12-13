@@ -139,19 +139,26 @@ namespace Shal
         }
 
         // Уровень 3, начало (25 с). Ставить никуда не надо: лежит в Resources, его запускает CS_Intro_L3.
-        // Координаты — как в SCN_L3_Revenge: Касым у CP_L3_Start (−55; 0), дерево (−53,75; −1,4), холм Hill_SheWolf (−40; 15).
+        // Координаты — как в SCN_L3_Revenge: Касым у CP_L3_Start (−55; 0) в дверях мазара, дерево (−53,75; −1,44),
+        // холм Hill_SheWolf (−40; 15).
+        // A53: утро, Касым просыпается у мазара → у дерева порванная верёвка и следы: «Орлика забрали волки».
+        // A55: камера на холм → стая и белая волчица → её воспоминание с подписями:
+        // охотники стреляют → волчата погибли → волчица мстит.
         private static void BuildRevenge()
         {
             var cs = new CutsceneBuild("CS_06_Revenge", 25f, IntroFolder);
-            cs.Screen((0, Color.black), (1.5, Clear(Color.black)), (25, Clear(Color.black))); // утро
+            cs.Screen((0, Color.black), (2.0, Clear(Color.black)), (25, Clear(Color.black))); // утро
             GameObject rope = cs.Actor("Rope", RopePath, null, new Vector2(-53.1f, -1.2f));
             cs.Active(rope, 0, 25);
-            cs.Call(1.0, cs.Cues.KasymAction, "Kneel");
-            cs.Bubble(2.0, BubbleType.Think, "SFX_Beep_Kasym_Sad", "ICON_Horse", "ICON_Tear");
+            cs.Call(0.0, cs.Cues.KasymAction, "Sleep");   // спал в мазаре
+            cs.Call(2.0, cs.Cues.KasymAction, "Stand");   // проснулся, вышел
+            cs.Dialogue(3.0, "DLG_CS06_Orlik");           // «Верёвка порвана… Волчьи следы.» → «Орлика забрали волки.»
+            cs.Call(3.5, cs.Cues.KasymAction, "Kneel");
+            cs.Bubble(4.0, BubbleType.Think, "SFX_Beep_Kasym_Sad", "ICON_Horse", "ICON_Tear");
 
             // Камера на холм: стая и белая волчица впереди.
             GameObject camera = cs.AddCamera("CM_Hill", new Vector2(-40f, 14.5f));
-            cs.Active(camera, 7.0, 14.0);
+            cs.Active(camera, 7.0, 12.0);
             var pack = new GameObject("Pack");
             pack.transform.SetParent(cs.Root.transform, false);
             cs.Actor("Wolf", Animals + "SPR_Wolf_Idle.png", "SPR_Wolf_Idle_0", new Vector2(-42.2f, 15.8f)).transform.SetParent(pack.transform, true);
@@ -159,12 +166,42 @@ namespace Shal
             cs.Actor("Wolf", Animals + "SPR_Wolf_Idle.png", "SPR_Wolf_Idle_0", new Vector2(-39.2f, 16.6f), true).transform.SetParent(pack.transform, true);
             GameObject sheWolf = cs.Actor("SheWolf", SheWolfPath, null, new Vector2(-40f, 14.4f));
             sheWolf.transform.SetParent(pack.transform, true);
-            cs.Active(pack, 6.0, 16.0);
+            cs.Active(pack, 6.0, 14.0);
             cs.Call(8.0, cs.Cues.PlaySfx, "SFX_Wolf_Howl");
-            // Воспоминание волчицы: ружьё → волчонок + «умер» → красный глаз.
+
+            // A55: воспоминание волчицы — картинки в облачке и подписи внизу экрана, по одной на картинку.
             cs.BubbleOver(sheWolf.transform, 10.0, BubbleType.Memory, "", "ICON_Gun", "ICON_WolfCub+ICON_DeadMark", "ICON_RedEye");
-            cs.Call(16.0, cs.Cues.PlaySfx, "SFX_Wolf_Growl");
+            Caption(cs, "LOC_CS06_Memory1", "Охотники стреляли в логово…", 10.0, 3.0);
+            Caption(cs, "LOC_CS06_Memory2", "…её волчата погибли.", 13.0, 3.0);
+            Caption(cs, "LOC_CS06_Memory3", "Теперь волчица мстит.", 16.0, 3.0);
+            cs.Call(16.5, cs.Cues.PlaySfx, "SFX_Wolf_Growl");
             cs.Save();
+        }
+
+        // Подпись внизу экрана (на холсте Screen катсцены) по LOC_ ключу: видна с start в течение duration секунд.
+        private static void Caption(CutsceneBuild cs, string key, string fallback, double start, double duration)
+        {
+            var caption = new GameObject("Caption_" + key, typeof(RectTransform));
+            caption.transform.SetParent(cs.Root.transform.Find("Screen"), false);
+            var rect = (RectTransform)caption.transform;
+            rect.anchorMin = new Vector2(0.08f, 0.08f);
+            rect.anchorMax = new Vector2(0.92f, 0.22f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            var text = caption.AddComponent<TMPro.TextMeshProUGUI>();
+            text.font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/_Project/Art/UI/Fonts/PressStart2P SDF.asset");
+            text.fontSize = 44;
+            text.alignment = TMPro.TextAlignmentOptions.Center;
+            text.color = new Color(0.957f, 0.965f, 0.973f); // #F4F6F8, как текст окон
+            text.outlineWidth = 0.25f;                      // читается и на белом снегу
+            text.outlineColor = new Color32(26, 22, 33, 255);
+            text.raycastTarget = false;
+            text.text = fallback;
+            var so = new SerializedObject(caption.AddComponent<CutsceneCaption>());
+            so.FindProperty("textKey").stringValue = key;
+            so.FindProperty("fallback").stringValue = fallback;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            cs.Active(caption, start, duration);
         }
 
         // Уровень 3, после «Оставить» (15 с): поставить в SCN_L3_Revenge в любое место и указать в поле
