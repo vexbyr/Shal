@@ -6,6 +6,10 @@ namespace Shal
     // Инвентарь Касыма. Другие роли обращаются к нему только через GameEvents.
     public class Inventory : MonoBehaviour
     {
+        // Предметы одного уровня: дальше не переносятся, иначе займут ячейки и на 3-м уровне
+        // не взять головню.
+        private static readonly string[] LevelOnlyItems = { "ITEM_Paint", "ITEM_Stick", "ITEM_Brand" };
+
         [SerializeField] private BalanceConfig balance;
         // Что лежит в ячейках с самого начала.
         [SerializeField] private ItemData[] startItems;
@@ -228,7 +232,7 @@ namespace Shal
             data.inventory.Clear();
             for (int i = 0; i < slots.Length; i++)
             {
-                if (!slots[i].IsEmpty)
+                if (!slots[i].IsEmpty && System.Array.IndexOf(LevelOnlyItems, slots[i].item.id) < 0)
                 {
                     data.inventory.Add(new ItemRecord { slot = i, id = slots[i].item.id, count = slots[i].count });
                 }
