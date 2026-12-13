@@ -69,9 +69,9 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** — (A53–A55 отдал Ұлықпану 13 дек; A4 FPS — после сборки A2; свободен для ревью PR)
-**Меняю файлы/системы:** —
-**Занял общие файлы:** —
+**Сейчас:** A60 — инвентарь сохраняется между уровнями (A4 FPS — после сборки A2)
+**Меняю файлы/системы:** Scripts/Player/Inventory.cs (система роли 1, баг A60)
+**Занял общие файлы:** Scripts/Core/GameData.cs (A60: поле инвентаря)
 **Входящие запросы:**
 - [ ] от роли 3 (A48, A51, к сведению): в Localization.csv добавлены LOC_Obj_L1_ReachMazar, LOC_Dlg_L1_Mazar, LOC_Dlg_L2_Forgive, LOC_Dlg_CS04_1/2; новые диалоги в Data/Dialogue (DLG_L1_Mazar, DLG_L2_Forgive, DLG_CS04_Forbidden). Окно диалога: на широком экране (2:1) длинная строка уходит за правый край — проверь перенос текста
 - [ ] от роли 3 (A45, A50, A52, к сведению): в Localization.csv добавил 4 строки — LOC_Act_Ride, LOC_Act_Tie, LOC_CS05_Asleep (после LOC_Act_Call) и LOC_Obj_L2_TieOrlik (перед LOC_Obj_L2_Forgive). При слиянии твоего PR сохрани их. CS_05 переделан (A52) — в A57 его не трогай
