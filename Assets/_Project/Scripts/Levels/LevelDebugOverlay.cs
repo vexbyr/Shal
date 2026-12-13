@@ -13,7 +13,9 @@ namespace Shal
 
         private void OnGUI()
         {
-            if (!Application.isEditor || objectives == null)
+            // A71: при обычном запуске (через SCN_Persistent) цели и так видны в HUD —
+            // белый список слева мешал. Рисуем, только когда уровень запущен отдельно.
+            if (!Application.isEditor || objectives == null || GameManager.Instance != null)
             {
                 return;
             }
