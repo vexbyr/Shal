@@ -692,13 +692,16 @@ namespace Shal
         }
 
         // Предмет, сквозь который нельзя пройти: коллайдер только у основания (как у построек).
+        // Капсула, а не прямоугольник: о скруглённые края овцы соскальзывают и обходят предмет,
+        // а не застревают в углу (A59 — овцы идут за Касымом напрямую).
         private static void SolidDecor(Transform root, string propName, Vector2 position, Vector2 baseSize)
         {
             Decor(root, propName, position);
             Transform prop = root.Find("Decor").GetChild(root.Find("Decor").childCount - 1);
-            var box = prop.gameObject.AddComponent<BoxCollider2D>();
-            box.size = baseSize;
-            box.offset = new Vector2(0f, baseSize.y / 2f);
+            var capsule = prop.gameObject.AddComponent<CapsuleCollider2D>();
+            capsule.direction = CapsuleDirection2D.Horizontal;
+            capsule.size = baseSize;
+            capsule.offset = new Vector2(0f, baseSize.y / 2f);
         }
 
         // A53: уровень начинается у мазара — Касым вышел из дверей; рядом дерево, где был привязан Орлик,
@@ -714,7 +717,8 @@ namespace Shal
         // A54: брошенный джип охотников (открытая дверь); подошёл — Касым вспоминает про волчат.
         private static void AddJeep(Transform map)
         {
-            SolidDecor(map, "PROP_Jeep_Abandoned", L3Jeep, new Vector2(2.4f, 0.6f));
+            // Без коллайдера, как деревья и кусты: овцы идут за Касымом напрямую и застревали бы у джипа.
+            Decor(map, "PROP_Jeep_Abandoned", L3Jeep);
             // От открытой двери к холму ушли охотники — следы сапог (тот же отпечаток, что у Касыма).
             var boot = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/SPR_Footprint.png");
             Tracks(map, "HunterTracks", new[] { boot }, L3Jeep + new Vector2(0.2f, 0.3f), L3Hill, 0.5f);
