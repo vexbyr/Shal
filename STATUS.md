@@ -69,8 +69,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** A53, A54, A55 — уровень 3 по новому сюжету, одним PR (A4 FPS — после сборки A2)
-**Меняю файлы/системы:** Scripts/Animals/SheepAgent, FlockController (A59), SCN_L3_Revenge, Prefabs/Cutscenes/CS_06, Art/Items/PROP_Jeep, Scripts/Cutscenes, Localization.csv — не трогайте до PR
+**Сейчас:** — (A53–A55 отдал Ұлықпану 13 дек; A4 FPS — после сборки A2; свободен для ревью PR)
+**Меняю файлы/системы:** —
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A48, A51, к сведению): в Localization.csv добавлены LOC_Obj_L1_ReachMazar, LOC_Dlg_L1_Mazar, LOC_Dlg_L2_Forgive, LOC_Dlg_CS04_1/2; новые диалоги в Data/Dialogue (DLG_L1_Mazar, DLG_L2_Forgive, DLG_CS04_Forbidden). Окно диалога: на широком экране (2:1) длинная строка уходит за правый край — проверь перенос текста
@@ -113,6 +113,7 @@
 **Меняю файлы/системы:** SCN_L3_Revenge, Prefabs/Cutscenes/CS_06 (только метод CS_06 в LevelCutscenesBuilder), Art/Items/PROP_Jeep, Scripts/Levels, Localization.csv (новые строки), Data/Dialogue (новые диалоги)
 **Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
+- [ ] от роли 2 (13 дек): заготовки к A53–A55 в ветке `feature/role2-l3-draft` (не в main, бери что нужно): `Scripts/Animals/WolfAmbush.cs` — зона, Касым зашёл → `WolfPack.Hunt()` + реплика «Волки! Головню из костра!» (для «сначала спокойно, потом нападают»: у WolfPack снять startHunting, волкам startLurking); `Scripts/Cutscenes/DialogueZone.cs` — зона-реплика один раз (джип A54); в Localization.csv строки LOC_Dlg_CS06_1–3 (утро, верёвка, «Орлика забрали волки»), LOC_CS06_Memory_1–3 (подписи воспоминания волчицы A55), LOC_Dlg_L3_Jeep_1–3 (джип, «Обещали ведь не трогать волчат»), LOC_Dlg_L3_Wolves. DLG-ассеты и сцену не делал.
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
 - [x] от роли 2 (A22, после слияния): включена сортировка по высоте. Высокие постройки (мазар, дома, деревья — опора в центре картинки) сортируются по центру: если Касым встанет вплотную за стеной, он может нарисоваться поверх крыши. Поправить: у этих спрайтов Pivot = Bottom (в Sprite Editor) и у SpriteRenderer Sprite Sort Point = Pivot (и поднять объект в сцене на полвысоты). Проверь уровни на вид; персонажей и постройки держи на sortingOrder 0 → сделал капитан (A23): деревьям L1–L3 поставил Sprite Sort Point = Pivot; дома и мазар не требуют правки
 - [x] от роли 4 (B7, после слияния PR #35 и PR #36): поставь катсцены из Prefabs/Cutscenes, в инспекторе ничего связывать не надо: **CS_03_Weather** — в SCN_L1_Aul в точку (18, 0), где Zone_Fog (полоса-триггер 1,5×40 поперёк дороги, Касым прошёл — катсцена, один раз; Zone_Fog можно оставить — туман включится и так). **CS_04_Forbidden** — в SCN_L2_Mazar в (0, 0) (триггер сам стоит в дверном проёме мазара (0; −1,5)). **CS_05_Sleep** — в SCN_L2_Mazar в (0, 0) и перетащи его в поле endCutscene у LevelController. Камера CS_05 смотрит на Орлика в (10,6; 10,2): если сдвинешь Orlik_Placeholder — скажи, перестрою → сделал капитан (A23): CS_03 в SCN_L1_Aul, CS_04 и CS_05 в SCN_L2_Mazar, endCutscene заполнен
