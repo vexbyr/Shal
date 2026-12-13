@@ -71,8 +71,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** — (A60, A61 готовы к PR; A4 FPS — после сборки A2)
-**Меняю файлы/системы:** —
+**Сейчас:** A63 — «Волки! Головню из костра!» при засаде в L3 (A4 FPS — после сборки A2)
+**Меняю файлы/системы:** SCN_L3_Revenge (только WolfAmbush), Scripts/Levels/WolfAmbush.cs, Data/Dialogue, Localization.csv (A63)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A48, A51, к сведению): в Localization.csv добавлены LOC_Obj_L1_ReachMazar, LOC_Dlg_L1_Mazar, LOC_Dlg_L2_Forgive, LOC_Dlg_CS04_1/2; новые диалоги в Data/Dialogue (DLG_L1_Mazar, DLG_L2_Forgive, DLG_CS04_Forbidden). Окно диалога: на широком экране (2:1) длинная строка уходит за правый край — проверь перенос текста
