@@ -15,7 +15,7 @@ namespace Shal
     public static class AndroidBuild
     {
         private const string PackageName = "com.shalgame.shal";
-        private const string CompanyName = "ShalTeam";
+        private const string CompanyName = "Daniel Game Corporation";
         private const string BuildFolder = "Builds";
 
         [MenuItem("Shal/Build/1. Apply Android Settings")]
@@ -24,7 +24,7 @@ namespace Shal
             NamedBuildTarget android = NamedBuildTarget.Android;
 
             PlayerSettings.companyName = CompanyName;
-            PlayerSettings.productName = "Shal";
+            PlayerSettings.productName = "Қарт";
             PlayerSettings.SetApplicationIdentifier(android, PackageName);
 
             // Только альбомная ориентация, в обе стороны.
