@@ -5,9 +5,7 @@ using UnityEngine;
 namespace Shal
 {
     // «Мозг» одной овцы: выбирает состояние и двигает овцу.
-    // Перегон (A41): овцы не идут за Касымом, а уходят от него — он гонит отару перед собой.
-    // Follow теперь значит «овца в отаре, её гонят» (имя состояния не меняли: его читают
-    // аниматор, волки и мини-игры).
+    // A59: овцы снова идут за Касымом (перегон A41 отменён — решение 13 дек, DECISIONS.md).
     [RequireComponent(typeof(Rigidbody2D))]
     public class SheepAgent : MonoBehaviour
     {
@@ -18,19 +16,8 @@ namespace Shal
         private static SheepAgent nearestToLeader;
         private static int nearestFrame = -1;
 
-        // A41: Касым ближе этого — овца уходит от него.
-        private const float PushRadius = 3f;
-        // Скорость на краю PushRadius (доля от Speed). Вплотную — полная Speed.
-        private const float PushMinPace = 0.3f;
-        // Из чего складывается направление бегства: от Касыма, по его ходу, к отаре.
-        private const float AwayWeight = 0.6f;
-        private const float LeaderMoveWeight = 0.4f;
-        private const float CohesionWeight = 0.3f;
-        // Касым далеко: овца подходит к центру отары, если отошла дальше этого, медленным шагом.
-        private const float HoldRadius = 1.5f;
-        private const float HoldPace = 0.4f;
-        // Медленнее этого считаем, что Касым стоит.
-        private const float LeaderMoveSpeed = 0.1f;
+        // Касым «стоит», пока не отошёл от точки остановки дальше этого.
+        private const float LeaderStillDistance = 0.05f;
         // Ближе этого считаем, что овца дошла до точки в загоне.
         private const float ArriveDistance = 0.05f;
         // Как часто овца меняет направление, секунды.
@@ -40,8 +27,11 @@ namespace Shal
         private const float PanicCenterWeight = 0.5f;
         // Скорость по X меньше этой не разворачивает спрайт (чтобы не мигал).
         private const float FlipSpeed = 0.05f;
-        // A30: сколько секунд овца гуляет в стороне.
-        // Догонялку A30 (ускорение вслед за Касымом) A41 убрал: овцы за ним больше не бегут.
+        // A30: отставшая овца догоняет Касыма быстрее, чем он идёт (иначе при равной скорости не догнать).
+        // Ускорение растёт от sheepFollowMax до sheepFollowMax + CatchUpRamp.
+        private const float CatchUpFactor = 1.4f;
+        private const float CatchUpRamp = 2f;
+        // A30: сколько секунд овца гуляет в стороне, потом сама идёт к отаре.
         private const float WanderTimeMin = 2f;
         private const float WanderTimeMax = 4f;
         // Паника проходит, только когда волк ушёл на столько дальше радиуса паники.
@@ -66,9 +56,10 @@ namespace Shal
         private WeatherType weather = WeatherType.Calm;
         private bool inCutscene;
 
-        private Rigidbody2D leaderBody;
-        private float leaderFarTime; // сколько секунд Касым дальше PushRadius
+        private Vector2 leaderStopPoint;
+        private float leaderStillTime;
         private float wanderRollTimer;
+        private bool catchingUp; // A59: овца отстала и догоняет Касыма
         private bool wentAway;
         private float wanderTimeLeft;
 
@@ -88,18 +79,14 @@ namespace Shal
         public Transform Leader
         {
             get => leader;
-            set
-            {
-                leader = value;
-                leaderBody = null; // возьмём заново у нового лидера
-            }
+            set => leader = value;
         }
 
-        // Центр отары поставит FlockController. Пока пусто — паника считает центром Касыма.
+        // Центр отары поставит FlockController. Пока пусто — центром считаем Касыма.
         public Vector2? FlockCenter { get; set; }
 
-        // Расстояние до центра остальных живых овец (считает FlockController). По нему
-        // решаем, отстала ли овца: от Касыма мерить нельзя, он ходит позади отары.
+        // Расстояние до центра остальных живых овец (считает FlockController).
+        // По нему отаре и волкам видно, что овца отстала.
         public float DistanceToFlock { get; set; }
 
         public float DistanceToLeader =>
@@ -161,7 +148,7 @@ namespace Shal
                 return;
             }
 
-            UpdateLeaderFar();
+            UpdateLeaderStill();
             UpdateState();
 
             Vector2 velocity = StateVelocity();
@@ -225,9 +212,20 @@ namespace Shal
         private bool IsFrozen() =>
             inCutscene || (GameManager.Instance != null && GameManager.Instance.IsPaused);
 
-        // Считаем, сколько секунд Касым не подходит к овце.
-        private void UpdateLeaderFar() =>
-            leaderFarTime = DistanceToLeader < PushRadius ? 0f : leaderFarTime + Time.fixedDeltaTime;
+        // Считаем, сколько секунд Касым стоит на месте.
+        private void UpdateLeaderStill()
+        {
+            Vector2 position = leader.position;
+            if (Vector2.Distance(position, leaderStopPoint) > LeaderStillDistance)
+            {
+                leaderStopPoint = position;
+                leaderStillTime = 0f;
+            }
+            else
+            {
+                leaderStillTime += Time.fixedDeltaTime;
+            }
+        }
 
         // Здесь все переходы между состояниями.
         private void UpdateState()
@@ -255,7 +253,11 @@ namespace Shal
                     TryReturn();
                     break;
                 default:
-                    State = leaderFarTime > balance.sheepGrazeDelay ? SheepState.Graze : SheepState.Follow;
+                    // A59: отстала дальше sheepLostDistance — догоняет, пока не подойдёт к Касыму
+                    // ближе sheepFollowMax. Только потом может пастись, когда Касым стоит.
+                    if (DistanceToLeader > balance.sheepLostDistance) catchingUp = true;
+                    else if (DistanceToLeader <= balance.sheepFollowMax) catchingUp = false;
+                    State = leaderStillTime > balance.sheepGrazeDelay && !catchingUp ? SheepState.Graze : SheepState.Follow;
                     TryStartWander();
                     break;
             }
@@ -264,6 +266,11 @@ namespace Shal
         // Раз в секунду «бросаем кубик»: не уйти ли в сторону.
         private void TryStartWander()
         {
+            if (catchingUp)
+            {
+                return; // A59: догоняя отару, в сторону не уходит
+            }
+
             wanderRollTimer += Time.fixedDeltaTime;
             if (wanderRollTimer < 1f)
             {
@@ -286,8 +293,9 @@ namespace Shal
 
         // Возвращаемся, только если овца уже отходила, а теперь Касым снова рядом.
         // Иначе овца, стоявшая у ног Касыма, вернулась бы в тот же миг.
-        // Погуляв 2–4 с, овца снова в отаре (Follow). За Касымом она не бежит (A41):
-        // стоит или медленно подходит к овцам, а пригнать отставшую — дело игрока.
+        // A30: погуляв 2–4 с, овца сама идёт обратно к отаре и догоняет её.
+        // Отстать надолго теперь можно только редко: хромая (медленнее Касыма)
+        // или овца, которую волк разогнал паникой далеко от Касыма.
         private void TryReturn()
         {
             wanderTimeLeft -= Time.fixedDeltaTime;
@@ -319,54 +327,25 @@ namespace Shal
             }
         }
 
-        private Vector2 FollowVelocity() =>
-            DistanceToLeader < PushRadius ? PushedVelocity() : HoldVelocity();
-
-        // Касым рядом: уходим от него и туда, куда он идёт, не теряя отару.
-        private Vector2 PushedVelocity()
+        private Vector2 FollowVelocity()
         {
-            Vector2 position = transform.position;
-            Vector2 direction = (position - (Vector2)leader.position).normalized * AwayWeight + Separation();
+            Vector2 toLeader = (Vector2)(leader.position - transform.position);
 
-            Vector2 leaderVelocity = LeaderVelocity();
-            if (leaderVelocity.magnitude > LeaderMoveSpeed)
+            // 0 на расстоянии Min и ближе, 1 на расстоянии Max и дальше, между — плавно.
+            float distance = toLeader.magnitude;
+            float pace = Mathf.InverseLerp(balance.sheepFollowMin, balance.sheepFollowMax, distance);
+            Vector2 move = toLeader.normalized * pace + Separation();
+
+            // Ближе Min овца отходит от Касыма, а не толкает его.
+            if (distance < balance.sheepFollowMin)
             {
-                direction += leaderVelocity.normalized * LeaderMoveWeight;
+                move -= toLeader.normalized * (1f - distance / balance.sheepFollowMin);
             }
 
-            if (FlockCenter.HasValue)
-            {
-                // Ближе 1 ю к центру тяга слабеет, иначе овца дрожала бы вокруг него.
-                direction += Vector2.ClampMagnitude(FlockCenter.Value - position, 1f) * CohesionWeight;
-            }
-
-            // Чем ближе Касым, тем быстрее.
-            float pace = Mathf.Lerp(1f, PushMinPace, DistanceToLeader / PushRadius);
-            return direction.normalized * (Speed * pace);
-        }
-
-        // Касым далеко: только держимся отары.
-        private Vector2 HoldVelocity()
-        {
-            Vector2 move = Separation();
-            if (FlockCenter.HasValue)
-            {
-                Vector2 toCenter = FlockCenter.Value - (Vector2)transform.position;
-                if (toCenter.magnitude > HoldRadius)
-                {
-                    move += toCenter.normalized;
-                }
-            }
-            return Vector2.ClampMagnitude(move, 1f) * (Speed * HoldPace);
-        }
-
-        private Vector2 LeaderVelocity()
-        {
-            if (leaderBody == null)
-            {
-                leaderBody = leader.GetComponent<Rigidbody2D>(); // берём один раз
-            }
-            return leaderBody != null ? leaderBody.linearVelocity : Vector2.zero;
+            // A30: отстала — бежит быстрее, чтобы догнать.
+            float catchUp = Mathf.Lerp(1f, CatchUpFactor,
+                Mathf.InverseLerp(balance.sheepFollowMax, balance.sheepFollowMax + CatchUpRamp, distance));
+            return Vector2.ClampMagnitude(move, 1f) * Speed * catchUp;
         }
 
         // Толчок в сторону от слишком близких овец: чем ближе, тем сильнее.
@@ -551,7 +530,7 @@ namespace Shal
 
         private void HandleCutsceneEnd(string cutsceneId) => inCutscene = false;
 
-        // Круги в редакторе, когда овца выделена: паника и радиус, с которого Касым её гонит.
+        // Круги в редакторе, когда овца выделена: паника и следование.
         private void OnDrawGizmosSelected()
         {
             if (balance == null)
@@ -562,7 +541,8 @@ namespace Shal
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, balance.sheepPanicWolfDistance);
             Gizmos.color = Color.green;
-            Gizmos.DrawWireSphere(transform.position, PushRadius);
+            Gizmos.DrawWireSphere(transform.position, balance.sheepFollowMin);
+            Gizmos.DrawWireSphere(transform.position, balance.sheepFollowMax);
         }
     }
 }
