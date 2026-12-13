@@ -760,6 +760,8 @@ namespace Shal
             box.size = new Vector2(2f, 40f);
             so = new SerializedObject(zone.GetComponent<WolfAmbush>());
             so.FindProperty("pack").objectReferenceValue = pack;
+            // A63: «Волки! Головню из костра!» — подсказка, что делать.
+            so.FindProperty("line").objectReferenceValue = MakeKasymLine("DLG_L3_Wolves", "LOC_Dlg_L3_Wolves");
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
