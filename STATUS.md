@@ -109,8 +109,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** пауза (A48, A58, A51 слиты, PR #57; новых задач не беру, пока Ұлықпан не вернётся)
-**Меняю файлы/системы:** —
+**Сейчас:** A53 начало L3 в мазаре, A54 джип охотников, A55 воспоминание волчицы — одной веткой feature/role3-levels
+**Меняю файлы/системы:** SCN_L3_Revenge, Prefabs/Cutscenes/CS_06 (только метод CS_06 в LevelCutscenesBuilder), Art/Items/PROP_Jeep, Scripts/Levels, Localization.csv (новые строки), Data/Dialogue (новые диалоги)
 **Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 4 (B8, после слияния PR #43 и #44): в SCN_L3_Revenge поставь два префаба из Prefabs/Cutscenes (место любое, например (0, 0) — в момент запуска они сами переезжают к Касыму): **CS_07_Farewell** → перетащи в поле farewellCutscene у LameSheepSacrifice; **CS_10_Found** → в поле endCutscene у LevelController. У LevelController уровня 3 nextScene пустой — после финала экран остаётся чёрным: поставь SCN_Menu (или титры, когда будет B9). CS_06 ставить не надо — она запускается сама
