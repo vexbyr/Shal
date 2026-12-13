@@ -19,8 +19,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** B10 спрайт охотника CH_Hunter (для пролога, ждёт роль 4 — B6)
+**Меняю файлы/системы:** Art/Characters (CH_Hunter*)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A45, к сведению): в PlayerController добавлен SpeedMode.Ride (скорость BalanceConfig.rideSpeed = 3,6) и новый Scripts/Player/HorseRide — посмотри PR ветки feature/role3-levels
