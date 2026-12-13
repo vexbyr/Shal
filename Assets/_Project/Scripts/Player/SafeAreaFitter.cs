@@ -35,10 +35,17 @@ namespace Shal
                 return;
             }
 
-            float left = appliedArea.xMin;
-            float right = appliedScreen.x - appliedArea.xMax;
-            float bottom = appliedArea.yMin;
-            float top = appliedScreen.y - appliedArea.yMax;
+            // A62: безопасная зона не может быть больше экрана. Редактор (и редкие телефоны)
+            // иногда отдают зону шире экрана — тогда кнопки уезжали за край. Отступ не меньше 0.
+            float left = Mathf.Max(0f, appliedArea.xMin);
+            float right = Mathf.Max(0f, appliedScreen.x - appliedArea.xMax);
+            float bottom = Mathf.Max(0f, appliedArea.yMin);
+            float top = Mathf.Max(0f, appliedScreen.y - appliedArea.yMax);
+            // Зона пустая или перевёрнутая — растягиваем на весь экран.
+            if (left + right >= appliedScreen.x || bottom + top >= appliedScreen.y)
+            {
+                left = right = bottom = top = 0f;
+            }
             if (symmetric)
             {
                 left = right = Mathf.Max(left, right);
