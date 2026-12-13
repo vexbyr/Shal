@@ -83,7 +83,7 @@ namespace Shal
         }
 
         // CS_02 (20 с): внук обижен, отворачивается и уходит в дом → Касым вздыхает →
-        // закат, ночь, утро → дальше уровень 1.
+        // закат, ночь → дальше уровень 1.
         private static void BuildFamily()
         {
             var cs = new CutsceneBuild("CS_02_Family", 20f);
@@ -99,8 +99,9 @@ namespace Shal
 
             cs.BubbleOver(kasym.transform, 8.5, BubbleType.Think, "SFX_Beep_Kasym_Sad", "ICON_Tear");
             cs.Screen((0, Clear(Sunset)), (11, Clear(Sunset)), (12.5, WithAlpha(Sunset, 0.4f)),
-                (14, WithAlpha(Night, 0.75f)), (15.5, Color.black), (17, Color.black), (19, Clear(Color.black)),
-                (20, Clear(Color.black)));
+                (14, WithAlpha(Night, 0.75f)), (15.5, Color.black), (20, Color.black));
+            // A69: заканчиваем в чёрном — уровень 1 грузится под чёрным экраном и проявляется сам
+            // (PrologueController). Раньше экран светлел и на секунду снова был виден двор.
             cs.Save();
         }
 
