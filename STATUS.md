@@ -71,8 +71,8 @@
 
 ## Роль 2 — Enemies + AI · Мейрам Даниял
 
-**Сейчас:** — (A60, A61 готовы к PR; A4 FPS — после сборки A2)
-**Меняю файлы/системы:** —
+**Сейчас:** A63 — «Волки! Головню из костра!» при засаде в L3 (A4 FPS — после сборки A2)
+**Меняю файлы/системы:** SCN_L3_Revenge (только WolfAmbush), Scripts/Levels/WolfAmbush.cs, Data/Dialogue, Localization.csv (A63)
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A48, A51, к сведению): в Localization.csv добавлены LOC_Obj_L1_ReachMazar, LOC_Dlg_L1_Mazar, LOC_Dlg_L2_Forgive, LOC_Dlg_CS04_1/2; новые диалоги в Data/Dialogue (DLG_L1_Mazar, DLG_L2_Forgive, DLG_CS04_Forbidden). Окно диалога: на широком экране (2:1) длинная строка уходит за правый край — проверь перенос текста
@@ -112,8 +112,8 @@
 
 ## Роль 3 — Levels + balance + saves · Айтқали Ұлықпан
 
-**Сейчас:** — (A53–A55, A59, A62 ждут ревью PR, ветка feature/role3-levels)
-**Меняю файлы/системы:** —
+**Сейчас:** A69 переход пролог → L1 (сделано локально, ждёт проверки; ветка feature/role3-levels)
+**Меняю файлы/системы:** PrologueController, PrologueBuilder, BlackScreen, CS_02_Family (A69; PrologueBuilder — только BuildFamily, BuildYard не трогаю — он в A67)
 **Занял общие файлы:** — (BalanceConfig освобождён: добавлено одно поле rideSpeed = 3,6)
 **Входящие запросы** (сюда же — «поставь мой префаб в сцену»):
 - [x] от роли 2 (13 дек): заготовки к A53–A55 в ветке `feature/role2-l3-draft` (не в main, бери что нужно): `Scripts/Animals/WolfAmbush.cs` — зона, Касым зашёл → `WolfPack.Hunt()` + реплика «Волки! Головню из костра!» (для «сначала спокойно, потом нападают»: у WolfPack снять startHunting, волкам startLurking); `Scripts/Cutscenes/DialogueZone.cs` — зона-реплика один раз (джип A54); в Localization.csv строки LOC_Dlg_CS06_1–3 (утро, верёвка, «Орлика забрали волки»), LOC_CS06_Memory_1–3 (подписи воспоминания волчицы A55), LOC_Dlg_L3_Jeep_1–3 (джип, «Обещали ведь не трогать волчат»), LOC_Dlg_L3_Wolves. DLG-ассеты и сцену не делал. → сделал роль 3 своим вариантом (PR из feature/role3-levels): `Scripts/Levels/WolfAmbush.cs` и `Scripts/Levels/DialogueZone.cs` — **те же имена классов**, поэтому `feature/role2-l3-draft` в main НЕ сливать (будет «класс объявлен дважды»), ветку лучше удалить. Реплики своего текста: LOC_Dlg_CS06_1–2, LOC_CS06_Memory1–3, LOC_Dlg_L3_Jeep_1–2. Реплики «Волки! Головню из костра!» у засады нет — задача A63 на доске
