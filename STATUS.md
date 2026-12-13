@@ -19,8 +19,8 @@
 
 ## Роль 1 — Player + controls · Балтабай Алмасбек
 
-**Сейчас:** —
-**Меняю файлы/системы:** —
+**Сейчас:** A67 пролог и джип (ветка feature/role1-prologue)
+**Меняю файлы/системы:** Art/Items/PROP_Jeep*, PrologueBuilder.cs, SCN_Prologue, CS_01, CS_02
 **Занял общие файлы:** —
 **Входящие запросы:**
 - [ ] от роли 3 (A45, к сведению): в PlayerController добавлен SpeedMode.Ride (скорость BalanceConfig.rideSpeed = 3,6) и новый Scripts/Player/HorseRide — посмотри PR ветки feature/role3-levels
