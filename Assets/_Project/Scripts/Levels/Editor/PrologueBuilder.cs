@@ -30,6 +30,7 @@ namespace Shal
         private const string KasymSheet = Characters + "SPR_Kasym_Idle.png";
         private const string GrandsonFront = Characters + "SPR_NPC_Placeholder_Grandson.png";
         private const string GrandsonBack = Characters + "SPR_NPC_Grandson_Back.png";
+        private const string GrandsonWalk = Characters + "SPR_NPC_Grandson_Walk.png"; // A70: 4 кадра 14×20, спиной
         private const string JeepPath = Items + "PROP_Jeep.png";
         private const string CameraRigPath = "Assets/_Project/Prefabs/Characters/CameraRig.prefab";
 
@@ -104,7 +105,8 @@ namespace Shal
             cs.Active(front, 0, 3.5);
             cs.Dialogue(0.5, "DLG_CS02_Family"); // внук: «зачем сказал?» — Касым: «обещали…»
 
-            GameObject back = cs.Mover("GrandsonBack", GrandsonBack, flipX: false,
+            // A70: идёт к двери шагами (4 кадра SPR_NPC_Grandson_Walk), а не скользит.
+            GameObject back = cs.Walker("GrandsonBack", GrandsonBack, GrandsonWalk, 0.15f,
                 (0, GrandsonSpot), (3.5, GrandsonSpot), (7.0, HouseDoor));
             cs.Active(back, 3.5, 3.6); // дошёл до двери — скрылся в доме
 
@@ -384,6 +386,19 @@ namespace Shal
             // а двигается картинка внутри него — так Timeline не путает это с перемещением всего префаба.
             public GameObject Mover(string name, string path, bool flipX, params (double time, Vector2 position)[] keys)
             {
+                return Move(name, path, flipX, null, 0f, keys);
+            }
+
+            // A70: то же, но пока актёр едет между точками, картинка перебирает кадры ходьбы
+            // из листа walkSheet (каждые frameTime с). Стоит — кадр path. Кадры ходьбы — в той же
+            // анимации, что и движение, поэтому «Пропустить» и перемотка их не ломают.
+            public GameObject Walker(string name, string path, string walkSheet, float frameTime, params (double time, Vector2 position)[] keys)
+            {
+                return Move(name, path, false, walkSheet, frameTime, keys);
+            }
+
+            private GameObject Move(string name, string path, bool flipX, string walkSheet, float frameTime, (double time, Vector2 position)[] keys)
+            {
                 var holder = new GameObject(name);
                 holder.transform.SetParent(Root.transform, false);
                 Animator animator = holder.AddComponent<Animator>();
@@ -393,6 +408,10 @@ namespace Shal
                 var clip = new AnimationClip { name = id + "_" + name };
                 SetCurve(clip, "Body", typeof(Transform), "m_LocalPosition.x", Keys(keys, p => p.x));
                 SetCurve(clip, "Body", typeof(Transform), "m_LocalPosition.y", Keys(keys, p => p.y));
+                if (walkSheet != null)
+                {
+                    SetWalkFrames(clip, FindSprite(path, null), WalkFrames(walkSheet), frameTime, keys);
+                }
                 AddClip(clip, name + "_Move", animator);
                 return holder;
             }
@@ -470,6 +489,52 @@ namespace Shal
                     AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
                 }
                 AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(path, type, property), curve);
+            }
+
+            // Кадры листа по порядку номера в имени (_0, _1, …).
+            private static Sprite[] WalkFrames(string path)
+            {
+                var frames = new List<Sprite>();
+                foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+                {
+                    if (asset is Sprite sprite)
+                    {
+                        frames.Add(sprite);
+                    }
+                }
+                frames.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+                return frames.ToArray();
+            }
+
+            // Между точками, где позиция меняется, — кадры ходьбы по кругу; в остальное время — stand.
+            private static void SetWalkFrames(AnimationClip clip, Sprite stand, Sprite[] walk, float frameTime,
+                (double time, Vector2 position)[] keys)
+            {
+                var refs = new List<ObjectReferenceKeyframe>();
+                void Put(double time, Sprite sprite)
+                {
+                    if (refs.Count > 0 && refs[refs.Count - 1].time >= (float)time - 0.0001f)
+                    {
+                        refs.RemoveAt(refs.Count - 1);
+                    }
+                    refs.Add(new ObjectReferenceKeyframe { time = (float)time, value = sprite });
+                }
+                Put(0, stand);
+                int frame = 0;
+                for (int i = 0; i + 1 < keys.Length && walk.Length > 0; i++)
+                {
+                    if (keys[i].position == keys[i + 1].position)
+                    {
+                        continue;
+                    }
+                    for (double time = keys[i].time; time < keys[i + 1].time - 0.001; time += frameTime)
+                    {
+                        Put(time, walk[frame++ % walk.Length]);
+                    }
+                    Put(keys[i + 1].time, stand);
+                }
+                var binding = EditorCurveBinding.PPtrCurve("Body", typeof(SpriteRenderer), "m_Sprite");
+                AnimationUtility.SetObjectReferenceCurve(clip, binding, refs.ToArray());
             }
 
             private static Sprite FindSprite(string path, string suffix)
