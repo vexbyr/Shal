@@ -105,3 +105,13 @@ LOC_Dlg_CS07_1,"Кешір мені, жануарым… Сені алып жү�
 LOC_Dlg_CS10_1,"Ата! Ата, оян!","Ата! Ата, проснись!","Grandpa! Grandpa, wake up!"
 LOC_Dlg_CS10_2,"Балам… Отар үйде ме?","Балам… Отара дома?","Kid… Is the flock home?"
 LOC_Dlg_CS10_3,"Бәрі үйде. Кешір мені, ата.","Все дома. Прости меня, ата.","All home. I'm sorry, grandpa."
+LOC_Dlg_CS06_1,Орлик?..,Орлик?..,Orlik?..
+LOC_Dlg_CS06_2,"Арқан үзілген… Қасқырдың іздері.","Верёвка порвана… Волчьи следы.","The rope is torn… Wolf tracks."
+LOC_Dlg_CS06_3,"Орликті қасқырлар әкетті… Отарды үйге жеткізу керек.","Орлика забрали волки… Надо довести отару домой.","The wolves took Orlik… I must bring the flock home."
+LOC_CS06_Memory_1,Аңшылар атты…,Охотники стреляли…,The hunters fired…
+LOC_CS06_Memory_2,"…оның бөлтіріктері өлді.","…её волчата погибли.","…her cubs were killed."
+LOC_CS06_Memory_3,Енді ол кек алады.,Теперь она мстит.,Now she wants revenge.
+LOC_Dlg_L3_Jeep_1,"Аңшылардың көлігі… Тастап кеткен.","Джип охотников… Брошен.","The hunters' jeep… Abandoned."
+LOC_Dlg_L3_Jeep_2,"Бөлтіріктерге тиіспейміз деген еді…","Обещали ведь не трогать волчат…","They promised to leave the cubs alone…"
+LOC_Dlg_L3_Jeep_3,"Сондықтан қасқырлар кек алып жүр.","Вот за что мстят волки.","That's why the wolves want revenge."
+LOC_Dlg_L3_Wolves,"Қасқырлар! Оттан шала ал!","Волки! Головню из костра!","Wolves! Grab a brand from the fire!"
